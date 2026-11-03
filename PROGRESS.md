@@ -1716,6 +1716,14 @@ proposto dal cliente: una riga in alto con il marchio e il nome a sinistra e il
 menu principale a destra (Home / Chi Sono / Il Mio Lavoro / Contattami), e
 sotto la riga del percorso.
 
+**Tranne la home.** Lì il menu non c'è: il nome lo porta già l'intestazione
+grande sopra i pannelli, e metterlo anche nella barra lo faceva comparire due
+volte nella stessa schermata. I tre pannelli sono già la navigazione. La home
+tiene quindi la barra di prima — logo e hamburger — riconoscibile da
+`.site-nav--semplice`, e il `<body>` ha la classe `.pagina-home` che riporta
+`--nav-height` a una riga sola (64px invece di 92), altrimenti sotto la barra
+resterebbe una striscia vuota.
+
 La voce della sezione corrente è sottolineata: `aria-current="page"` sul link,
 assegnato per pagina — `index` → Home, `chi-sono` → Chi Sono, `contattami` →
 Contattami, **tutto il resto** → Il Mio Lavoro.

@@ -104,6 +104,23 @@ button {
    e il menu principale, sotto il percorso. --nav-height resta la misura usata
    dal resto del CSS per non finire sotto la barra, aggiornata all'altezza
    complessiva delle due righe. */
+/* La home non ha il menu orizzontale: li' il nome lo porta l'intestazione
+   grande sopra i pannelli, e i pannelli stessi sono la navigazione. La sua
+   barra torna quindi a una riga sola, bassa e trasparente.
+   --nav-height e' la misura che tiene il contenuto sotto la barra fissa: sulla
+   home vale una riga, altrove due. */
+.pagina-home {
+  --nav-height: 64px;
+}
+
+.site-nav--semplice {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 var(--space-md);
+}
+
 .site-nav {
   position: fixed;
   top: 0;
@@ -273,7 +290,7 @@ button {
   color: #55555e;
 }
 
-.nav-right-non-usato {
+.nav-right {
   display: flex;
   align-items: center;
   gap: var(--space-sm);

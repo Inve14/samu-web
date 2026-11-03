@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
 </head>
-<body>
+<body class="pagina-home">
 
   <!-- Splash screen di benvenuto (vedi js/splash.js): il logo viene "ritagliato"
        fuori dal buio da due punti di luce che ne percorrono il perimetro, poi
@@ -30,21 +30,13 @@
   </div>
 
   <!-- Nav minimale: solo monogramma + hamburger (la landing è essa stessa il menu) -->
-  <header class="site-nav">
-    <div class="nav-top">
-      <a class="nav-marchio" href="index.html" aria-label="Torna alla home">
-        <span class="logo-sc"><img src="assets/logo-sc.png" alt=""></span>
-        <span class="nav-wordmark">
-          <span class="nav-nome">Samuele Casabianca</span>
-          <span class="nav-ruoli">Fotografo, Videomaker e Regia</span>
-        </span>
-      </a>
-      <nav class="nav-menu" aria-label="Menu principale">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="chi-sono.html">Chi Sono</a>
-        <a href="lavoro.html">Il Mio Lavoro</a>
-        <a href="contattami.html">Contattami</a>
-      </nav>
+  <!-- La home non ha il menu orizzontale né il nome nella barra: li porta già
+       l'intestazione grande sopra i pannelli, e i tre pannelli sono la
+       navigazione. Resta il logo (bersaglio del volo dello splash, vedi
+       js/splash.js) e l'hamburger, che apre l'elenco completo. -->
+  <header class="site-nav site-nav--semplice">
+    <a class="logo-sc" href="index.html" aria-label="Torna alla home"><img src="assets/logo-sc.png" alt="Samuele Casabianca — logo"></a>
+    <div class="nav-right">
       <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
