@@ -1729,7 +1729,12 @@ Contattami, **tutto il resto** → Il Mio Lavoro.
   c'era: `js/splash.js` ci fa atterrare il logo alla fine dello splash della
   home (cerca `.site-nav .logo-sc img`). Toglierlo romperebbe quell'animazione.
   Se lo si vuole eliminare davvero, va prima cambiato il bersaglio del volo.
-- Sotto i 768px il menu orizzontale sparisce e resta l'hamburger, che apre lo
+- **Il menu resta visibile fino a 560px**, non 768px. Nella prima stesura
+  spariva già a 768px lasciando solo l'hamburger: su una finestra di computer
+  anche di poco stretta il menu non c'era più, dando l'impressione che fosse
+  solo sulla home. Ora fra 768 e 560px si stringe (voci più piccole, meno
+  spazio fra loro) e sparisce il sottotitolo del marchio, che rubava
+  larghezza; sotto i 560px, dove davvero non ci sta, resta l'hamburger con lo
   stesso overlay di sempre. Il padding verticale della barra va conservato
   anche lì, altrimenti nome e percorso si schiacciano sui bordi.
 - La vecchia `.nav-contact` (il link Contattami isolato a destra) non è più

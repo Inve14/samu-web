@@ -1786,9 +1786,20 @@ body.menu-open .site-nav {
 }
 
 @media (max-width: 768px) {
-  /* Su schermi stretti il menu orizzontale non ci sta: resta il marchio e
-     l'hamburger, che apre lo stesso overlay di sempre */
+  /* Schermi stretti: il menu NON sparisce, si stringe. Prima spariva già a
+     768px e restava solo l'hamburger, che lo rendeva invisibile su mezzo
+     mondo di finestre. */
   .nav-menu {
+    gap: 0.75rem;
+  }
+
+  .nav-menu a {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Sotto i 768px il sottotitolo del marchio ruba larghezza al menu */
+  .nav-ruoli {
     display: none;
   }
 
@@ -1877,6 +1888,16 @@ body.menu-open .site-nav {
    colonne, così il mosaico irregolare sopravvive; si stringono solo gli spazi
    per lasciare più larghezza alle immagini. */
 @media (max-width: 560px) {
+  /* Qui il menu orizzontale non ci sta davvero: resta l'hamburger, che apre
+     lo stesso overlay con tutte le voci */
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-ruoli {
+    display: block;
+  }
+
   .masonry {
     column-gap: var(--space-xs);
   }
