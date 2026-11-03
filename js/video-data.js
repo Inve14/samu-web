@@ -41,43 +41,75 @@
    (stessa forma di VIDEO_DATA) perché il player reale compaia da solo.
    ========================================================================== */
 
-/* STREAM_DATA — PROTOTIPO, contenuti ancora da ricevere.
+/* STREAM_DATA — i ruoli della sezione Streaming.
 
-   `immagini/PORTFOLIO/STREAMING/` è tuttora vuota: queste voci sono segnaposto
-   che servono solo a far vedere come si comporta la pagina. Ogni voce ha:
-     tipo     'foto' | 'video' — decide se il riquadro mostra l'indicatore di
-              riproduzione e la durata
-     opzione  '1' | '2' | '3' — a cosa risponde il menu di selezione in cima
-              alla pagina. Le etichette sono provvisorie: i nomi veri delle
-              categorie li decideranno Carlo e Samuele guardando la pagina
-     forma    'alto' | 'largo' | 'quadrato' — solo per il prototipo, dà al
-              mosaico proporzioni varie come se i contenuti fossero reali.
-              Con i file veri la forma verrà dal contenuto, come nelle altre
-              gallerie
-   Quando arriveranno i contenuti: sostituire queste voci con quelle reali
-   (aggiungendo `poster` e, per i video, `youtube`) e togliere `forma`. */
-const STREAM_FILTRI = [
-  { valore: 'tutto', etichetta: 'Tutto' },
-  { valore: '1', etichetta: 'Opzione 1' },
-  { valore: '2', etichetta: 'Opzione 2' },
-  { valore: '3', etichetta: 'Opzione 3' },
-];
+   Diversa dalle altre sezioni: non è un elenco di contenuti ma di *competenze*,
+   ognuna con una descrizione, qualche esempio di produzione e alcune foto di
+   lavorazione. Struttura e testi vengono dal documento del cliente; la pagina
+   li impagina come nello schema che ha proposto Samuele (testo a sinistra,
+   foto a destra).
 
+   Campi:
+     slug         usato per la cartella delle foto in assets/foto/streaming/
+     titolo       nome del ruolo
+     descrizione  testo lungo. ATTENZIONE: per Regia e Operatore VMIX nel
+                  documento era vuota — quelle due sono BOZZE scritte partendo
+                  dagli esempi, da far correggere a Samuele
+     esempi       produzioni citate nel documento, mostrate come elenco
+     foto         [{file, alt}] dentro assets/foto/streaming/<slug>/   */
 const STREAM_DATA = [
-  { id: 1,  titolo: 'Contenuto 1',  tipo: 'video', opzione: '1', forma: 'largo',    durata: '2:14' },
-  { id: 2,  titolo: 'Contenuto 2',  tipo: 'foto',  opzione: '1', forma: 'alto' },
-  { id: 3,  titolo: 'Contenuto 3',  tipo: 'foto',  opzione: '2', forma: 'quadrato' },
-  { id: 4,  titolo: 'Contenuto 4',  tipo: 'video', opzione: '2', forma: 'alto',     durata: '0:48' },
-  { id: 5,  titolo: 'Contenuto 5',  tipo: 'foto',  opzione: '3', forma: 'largo' },
-  { id: 6,  titolo: 'Contenuto 6',  tipo: 'video', opzione: '1', forma: 'alto',     durata: '1:02' },
-  { id: 7,  titolo: 'Contenuto 7',  tipo: 'foto',  opzione: '2', forma: 'alto' },
-  { id: 8,  titolo: 'Contenuto 8',  tipo: 'video', opzione: '3', forma: 'largo',    durata: '3:27' },
-  { id: 9,  titolo: 'Contenuto 9',  tipo: 'foto',  opzione: '1', forma: 'quadrato' },
-  { id: 10, titolo: 'Contenuto 10', tipo: 'video', opzione: '2', forma: 'largo',    durata: '1:35' },
-  { id: 11, titolo: 'Contenuto 11', tipo: 'foto',  opzione: '3', forma: 'alto' },
-  { id: 12, titolo: 'Contenuto 12', tipo: 'video', opzione: '3', forma: 'alto',     durata: '0:52' },
-  { id: 13, titolo: 'Contenuto 13', tipo: 'foto',  opzione: '2', forma: 'largo' },
-  { id: 14, titolo: 'Contenuto 14', tipo: 'foto',  opzione: '1', forma: 'largo' },
+  {
+    slug: 'regia',
+    titolo: 'Regia',
+    bozza: true,
+    descrizione: 'Direzione della produzione live: scelta delle inquadrature in tempo reale, coordinamento degli operatori e gestione del mix video che va in onda.',
+    esempi: ['Engage', 'Webboh Awards', 'ODCEC Milano', 'Pallavolo Serie A maschile e femminile'],
+    foto: [
+      { file: '20261006-094414.jpg', alt: 'Postazione di regia con parete di monitor e mixer video' },
+      { file: '20260908-182132.jpg', alt: 'Regia mobile durante una produzione live' },
+      { file: '20260929-113901.jpg', alt: 'Monitor di regia con i segnali delle diverse camere' },
+      { file: '20251026-163952.jpg', alt: 'Regia di una partita di pallavolo con le inquadrature multicamera' },
+    ],
+  },
+  {
+    slug: 'operatore-video',
+    titolo: 'Operatore Video',
+    bozza: false,
+    descrizione: 'Riprese multicamera e gestione di camere broadcast per eventi live, produzioni in studio e broadcast TV. Operatività con camere spallate, da studio e cinematografiche, garantendo inquadrature stabili, dinamiche e un costante coordinamento con la regia.',
+    esempi: ['Camere broadcast e da studio', 'Produzione TV e show', 'Live event e corporate'],
+    foto: [
+      { file: '20261021-194344.jpg', alt: 'Set televisivo illuminato con camera broadcast in postazione' },
+      { file: '20251003-191000.jpg', alt: 'Ripresa di un\'intervista con camera a spalla' },
+      { file: '20260918-183055.jpg', alt: 'Camera broadcast in una sala eventi durante una serata' },
+      { file: '20250923-131549.jpg', alt: 'Camera e monitor di servizio in una produzione in studio' },
+      { file: '20260511-192447-0.jpg', alt: 'Camera su cavalletto a bordo campo prima di una diretta' },
+    ],
+  },
+  {
+    slug: 'operatore-vmix',
+    titolo: 'Operatore vMix',
+    bozza: true,
+    descrizione: 'Gestione della produzione live da software: mix delle sorgenti, grafiche, replay e invio del segnale in streaming, direttamente a bordo campo o in postazione dedicata.',
+    esempi: ['Kings League'],
+    foto: [
+      { file: '20251103-223015.jpg', alt: 'Interfaccia vMix con le sorgenti video di una diretta' },
+      { file: '20261019-221721.jpg', alt: 'Operatore vMix in postazione a bordo campo' },
+      { file: '20250923-111128.jpg', alt: 'Postazione di produzione con monitor multipli' },
+      { file: '20260726-191952.jpg', alt: 'Postazione a bordo campo durante una partita' },
+      { file: '20251027-145618.jpg', alt: 'Vista sul campo dalla postazione di produzione' },
+    ],
+  },
+  {
+    slug: 'operatore-ptz',
+    titolo: 'Operatore PTZ',
+    bozza: false,
+    descrizione: 'Gestione multicamera di camere PTZ controllate da remoto.',
+    esempi: ['Setup IP / Visca', 'Produzioni live, eventi e sport'],
+    // FOTO MANCANTI: la cartella OPERATORE PTZ su Drive non si era ancora
+    // sincronizzata sul Mac al momento dell'inserimento. Le 5 foto esistono:
+    // appena la cartella compare, passarle per la stessa pipeline e aggiungerle qui.
+    foto: [],
+  },
 ];
 
 /* Video reali, da `immagini/PORTFOLIO/VIDEO/<CATEGORIA>/` (vedi PROGRESS.md):

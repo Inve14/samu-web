@@ -341,62 +341,40 @@ function initVideoGallery() {
       </div>`).join('');
 }
 
-/* Griglia Streaming con menu di selezione (streaming.html).
+/* Sezione Streaming: un blocco per ruolo (streaming.html).
 
-   Foto e video stanno nello stesso mosaico; il menu in cima isola una delle
-   opzioni. I contenuti non corrispondenti NON vengono tolti dal DOM ma
-   oscurati (classe `is-filtered-out`): con una masonry a colonne, rimuoverli
-   farebbe risistemare tutta l'impaginazione a ogni click, mentre così i
-   riquadri restano al loro posto e si capisce a colpo d'occhio quanto pesa
-   l'opzione scelta sul totale.
+   Diversa dalle gallerie: non elenca contenuti ma competenze. Ogni ruolo ha un
+   testo e alcune foto di lavorazione, impaginati come nello schema proposto dal
+   cliente — testo a sinistra, foto a destra, alternati per non fare una colonna
+   monotona.
 
-   I riquadri oscurati escono anche dall'ordine di tabulazione e dai lettori di
-   schermo, altrimenti resterebbero raggiungibili pur non essendo visibili. */
+   Un ruolo senza foto (oggi Operatore PTZ, la cui cartella non si era ancora
+   sincronizzata) mostra solo il testo invece di lasciare un buco. */
 function initStreaming() {
-  const grid = document.getElementById('stream-grid');
-  const bar = document.getElementById('stream-filters');
-  if (!grid || !bar || typeof STREAM_DATA === 'undefined') return;
+  const root = document.getElementById('stream-ruoli');
+  if (!root || typeof STREAM_DATA === 'undefined') return;
 
-  const FORME = { alto: 'is-vertical', largo: '', quadrato: 'is-square' };
-
-  grid.innerHTML = STREAM_DATA.map((c) => {
-    const forma = FORME[c.forma] || '';
-    const durata = c.durata ? `<span class="video-tile-duration">${escapeHtml(c.durata)}</span>` : '';
-    const play = c.tipo === 'video' ? '<span class="video-tile-play" aria-hidden="true"></span>' : '';
+  root.innerHTML = STREAM_DATA.map((r, i) => {
+    const esempi = r.esempi && r.esempi.length
+      ? `<ul class="ruolo-esempi">${r.esempi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
+      : '';
+    const foto = r.foto && r.foto.length
+      ? `<div class="ruolo-foto">${r.foto.map((f) => `
+          <figure class="masonry-item" tabindex="0">
+            <img src="assets/foto/streaming/${escapeHtml(r.slug)}/${escapeHtml(f.file)}"
+                 alt="${escapeHtml(f.alt)}" loading="lazy">
+          </figure>`).join('')}</div>`
+      : '';
     return `
-      <figure class="video-tile ${forma}" data-opzione="${escapeHtml(c.opzione)}" tabindex="0">
-        <span class="ph">${escapeHtml(c.titolo)}</span>
-        ${play}
-        ${durata}
-      </figure>`;
+      <section class="ruolo${i % 2 ? ' ruolo--invertito' : ''}${foto ? '' : ' ruolo--solo-testo'}">
+        <div class="ruolo-testo">
+          <h2>${escapeHtml(r.titolo)}</h2>
+          <p>${escapeHtml(r.descrizione)}</p>
+          ${esempi}
+        </div>
+        ${foto}
+      </section>`;
   }).join('');
-
-  bar.innerHTML = STREAM_FILTRI.map((f, i) => `
-    <button type="button" class="chip${i === 0 ? ' is-active' : ''}" data-filter="${escapeHtml(f.valore)}" aria-pressed="${i === 0}">
-      ${escapeHtml(f.etichetta)}
-    </button>`).join('');
-
-  const tiles = Array.from(grid.children);
-  const chips = Array.from(bar.children);
-
-  bar.addEventListener('click', (event) => {
-    const chip = event.target.closest('.chip');
-    if (!chip) return;
-    const scelta = chip.dataset.filter;
-
-    chips.forEach((c) => {
-      const attivo = c === chip;
-      c.classList.toggle('is-active', attivo);
-      c.setAttribute('aria-pressed', String(attivo));
-    });
-
-    tiles.forEach((t) => {
-      const fuori = scelta !== 'tutto' && t.dataset.opzione !== scelta;
-      t.classList.toggle('is-filtered-out', fuori);
-      t.setAttribute('aria-hidden', String(fuori));
-      t.tabIndex = fuori ? -1 : 0;
-    });
-  });
 }
 
 /* ---------- Avvio ---------- */

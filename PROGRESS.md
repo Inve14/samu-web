@@ -1665,88 +1665,49 @@ giornate della stessa cosa, ma non si sa di quale evento", sono
 **Education and Sport 2026**: lo confermano i titoli su YouTube.
 
 
-## Streaming: prototipo con menu di selezione (branch `streaming-filtri`)
+## Streaming: una pagina per i quattro ruoli
 
-**Prototipo, non pubblicato.** Vive sul branch `streaming-filtri` e serve a far
-vedere a Samuele come funzionerebbe la pagina prima di decidere.
+Sostituisce il prototipo a mosaico filtrato (che resta sul branch
+`streaming-filtri`). La direzione è cambiata quando il cliente ha mandato
+struttura e materiali veri: **la sezione non elenca contenuti, elenca
+competenze**.
 
-L'idea del cliente: foto e clip di una stessa diretta nella **stessa pagina**,
-mescolate in un unico mosaico, con in cima un menu che isola una categoria
-oscurando il resto.
+Quattro ruoli — **Regia**, **Operatore Video**, **Operatore vMix**, **Operatore
+PTZ** — ognuno con descrizione, esempi di produzione e foto di lavorazione.
+Impaginazione come nello schema proposto da Samuele: testo da una parte, foto
+dall'altra, invertiti a righe alterne per non fare una colonna monotona. Sotto
+i 900px si impila e il testo torna sempre sopra le foto.
 
-### Com'è fatto
+Tutto è generato da `STREAM_DATA` in `js/video-data.js` tramite
+`initStreaming()`: per cambiare un testo o aggiungere una foto non si tocca né
+HTML né CSS.
 
-`streaming.html` non usa più la griglia uniforme ma la stessa masonry delle
-gallerie (`.masonry--video`), così foto e video condividono il ritmo
-irregolare del resto del sito. Sopra c'è `.stream-filters`, generato da
-`STREAM_FILTRI` in `js/video-data.js`; la logica è `initStreaming()` in
-`js/main.js`.
+### Le foto
 
-**I contenuti sono segnaposto grigi**: `immagini/PORTFOLIO/STREAMING/` è ancora
-vuota, quindi `STREAM_DATA` contiene 14 voci finte (8 foto, 6 video, ripartite
-3-5-5 fra le opzioni) con proporzioni diverse per far vedere il mosaico. Le
-etichette del menu sono **"Opzione 1/2/3"**: i nomi veri li decideranno Carlo e
-Samuele guardando la pagina.
+14 foto dalle cartelle Drive del cliente, passate per la pipeline del progetto
+(exif-transpose → 1800px → JPEG q82, nomi ripuliti): **da 39 MB a 4,1 MB**. Le
+HEIC — più della metà — sono state convertite con `pillow-heif`. Stanno in
+`assets/foto/streaming/<slug>/`.
 
-### Una scelta non ovvia
+Gli originali **non** sono in `immagini/`, a differenza del resto del progetto:
+arrivano dalla cartella Drive condivisa, collegata direttamente come cartella
+di lavoro. Se un domani quel collegamento sparisse, gli originali sarebbero
+solo su Drive.
 
-I contenuti esclusi dal filtro **non vengono rimossi dal DOM, ma oscurati**
-(`.is-filtered-out`: opacità 0.12 più scala di grigi). In una masonry a colonne
-toglierli farebbe risistemare l'intera impaginazione a ogni click; lasciandoli
-al loro posto i riquadri non ballano e si vede a colpo d'occhio quanto pesa la
-categoria scelta sul totale. I riquadri spenti escono anche dall'ordine di
-tabulazione e dai lettori di schermo (`tabindex="-1"`, `aria-hidden`),
-altrimenti resterebbero raggiungibili pur essendo invisibili.
-Se si preferisse farli sparire davvero, è una riga di CSS.
+### Due cose aperte
 
-### Quando arriveranno i contenuti veri
+**Le descrizioni di Regia e Operatore vMix sono bozze.** Nel documento del
+cliente il campo DESCRIZIONE era vuoto per tutti e quattro i ruoli; per
+Operatore Video e Operatore PTZ il testo è stato ripreso dallo schema grafico
+di Samuele, dove era scritto, mentre per gli altri due è stato scritto
+partendo dagli esempi citati. Quelle due voci hanno `bozza: true` nel dataset:
+**vanno fatte correggere a Samuele prima di pubblicare**.
 
-Sostituire le voci di `STREAM_DATA` con quelle reali, aggiungendo `poster` e,
-per i video, `youtube` — gli stessi campi di `VIDEO_DATA` — e togliere il campo
-`forma`, che esiste solo per dare varietà al prototipo. Nessuna modifica a
-HTML o CSS.
+**Operatore PTZ non ha foto.** La cartella esiste su Drive con 5 immagini, ma
+non si era ancora sincronizzata sul Mac al momento dell'inserimento. Il blocco
+si impagina a tutta larghezza invece di lasciare un buco; quando la cartella
+compare, stessa pipeline e si aggiungono al dataset.
 
-## Materiali di novembre: 17 video con sotto-categorie
-
-Nuova consegna via documento Google ("LINK VIDEO PER SITO"). Il dataset passa
-da 13 a **17 video** e acquisisce un livello di raggruppamento.
-
-### Cosa è arrivato
-
-Quattro video nuovi: **Mura Festival — Recap** (`LNJjocx08tE`) fra gli eventi
-pubblici, e tre di **calcio** — Milan-Hellas Verona, Rabiot Cam, Atalanta-Milan.
-
-### Sotto-categorie senza un livello in più
-
-Il documento divide Eventi in *Aziendali* / *Pubblici* e Sport in *Rugby* /
-*Calcio*. Scelta: i gruppi restano **nella stessa pagina**, separati da un
-titoletto (`.video-gruppo`), invece di diventare pannelli e pagine dedicate.
-Un click in meno per chi guarda e nessuna pagina nuova da mantenere.
-
-Tecnicamente: campo facoltativo `gruppo` nel dataset; `initVideoGallery()`
-raggruppa mantenendo l'ordine del dataset ed emette una `.masonry` per gruppo.
-Le voci senza `gruppo` (oggi solo Matrimoni) si elencano prima, senza
-intestazione, e il titoletto si tace quando il gruppo è uno solo. Il contenitore
-nelle tre pagine è passato da `.masonry.masonry--video` a `.video-gallery`,
-perché ora le masonry stanno dentro, una per gruppo.
-
-### I video di calcio non sono di Samuele
-
-**Da sapere prima di pubblicare.** I tre video di calcio stanno sul canale
-**ufficiale di AC Milan**, non su quello di Samuele: lo conferma `author_name`
-restituito da oEmbed. Incorporarli è lecito, ma la descrizione generica "Video
-realizzato da Samuele Casabianca" sarebbe un'attribuzione falsa su contenuti di
-un club.
-
-Quindi il campo `canale` di quelle tre voci dice **AC Milan** e la descrizione
-è `Ripresa per AC Milan. RUOLO DA CONFERMARE.` — **il segnaposto è voluto**:
-va sostituito con il ruolo reale di Samuele in quelle riprese, che è ancora da
-chiarire con lui. Non pubblicare prima di averlo fatto.
-
-### Nota sui cinque video "BLOCCATO"
-
-Nel documento cinque Short di rugby sono marcati BLOCCATO. Verificato con il
-cliente: restano online, la nota riguarda altro.
 
 ## Bugfix
 

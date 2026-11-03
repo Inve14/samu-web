@@ -870,62 +870,71 @@ body.menu-open .site-nav {
   max-width: 400px;
 }
 
-/* === Streaming: menu di selezione e mosaico misto ======================== */
+/* === Streaming: un blocco per ruolo ===================================== */
 
-.stream-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
+.ruolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-lg) 0;
+  border-top: 1px solid #1f1f24;
 }
 
-.chip {
-  padding: 0.45rem 1.1rem;
-  border: 1px solid var(--color-border-dash);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-text-muted);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+.ruolo:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* A righe alterne il testo passa a destra: evita la colonna monotona */
+.ruolo--invertito .ruolo-testo { order: 2; }
+.ruolo--invertito .ruolo-foto { order: 1; }
+
+/* Ruolo senza foto (oggi PTZ): il testo prende tutta la larghezza */
+.ruolo--solo-testo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ruolo-testo h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
   text-transform: uppercase;
-  cursor: pointer;
-  transition: color var(--transition-fast), border-color var(--transition-fast),
-    background var(--transition-fast);
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  margin-bottom: var(--space-sm);
 }
 
-.chip:hover,
-.chip:focus-visible {
-  color: var(--color-text);
-  border-color: var(--color-accent);
+.ruolo-testo p {
+  color: #cfcfd4;
+  max-width: 48ch;
 }
 
-.chip.is-active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
+.ruolo-esempi {
+  margin-top: var(--space-sm);
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
 }
 
-/* Riquadro quadrato: terza proporzione oltre a 16:9 e 9:16, così il mosaico
-   del prototipo non sembra fatto di due soli stampi */
-.video-tile.is-square {
-  aspect-ratio: 1 / 1;
+.ruolo-esempi li::before {
+  content: '·';
+  margin-right: 0.6rem;
+  color: var(--color-accent);
 }
 
-/* Contenuti esclusi dal filtro: restano al loro posto ma spenti. Niente
-   display:none — in una masonry a colonne toglierli farebbe risistemare tutta
-   l'impaginazione a ogni click. */
-.video-tile.is-filtered-out {
-  opacity: 0.12;
-  filter: grayscale(1);
-  pointer-events: none;
-  transition: opacity var(--transition-fast), filter var(--transition-fast);
+/* Foto di lavorazione: stesso mosaico irregolare delle gallerie */
+.ruolo-foto {
+  columns: 2;
+  column-gap: var(--space-sm);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .video-tile.is-filtered-out {
-    transition: none;
+@media (max-width: 900px) {
+  .ruolo {
+    grid-template-columns: minmax(0, 1fr);
   }
+  /* Impilati, il testo torna sempre sopra le foto */
+  .ruolo--invertito .ruolo-testo { order: 0; }
+  .ruolo--invertito .ruolo-foto { order: 0; }
 }
 
 /* Titoletto di sotto-categoria dentro una galleria video (Aziendali/Pubblici,

@@ -33,16 +33,12 @@
   <main class="page-content">
     <div class="page-heading">
       <h1>Streaming</h1>
-      <p>Foto e clip di una stessa diretta, insieme: scegli una voce qui sotto per isolare quello che ti interessa.</p>
+      <p>Produzioni live: regia, riprese multicamera e invio del segnale, dall'evento aziendale allo sport.</p>
     </div>
 
-    <!-- Menu di selezione: generato da STREAM_FILTRI, etichette provvisorie.
-         Filtra la griglia sotto senza ricaricare la pagina. -->
-    <div class="stream-filters" id="stream-filters" role="group" aria-label="Filtra i contenuti"></div>
-
-    <!-- Foto e video mescolati nello stesso mosaico, popolato da JS a partire
-         da STREAM_DATA (js/video-data.js) -->
-    <div class="masonry masonry--video" id="stream-grid"></div>
+    <!-- Un blocco per ruolo, generato da STREAM_DATA (js/video-data.js):
+         testo a sinistra, foto di lavorazione a destra. -->
+    <div id="stream-ruoli"></div>
   </main>
 
   <footer class="site-footer">
