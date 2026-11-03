@@ -360,9 +360,10 @@ function initStreaming() {
       : '';
     const foto = r.foto && r.foto.length
       ? `<div class="ruolo-foto">${r.foto.map((f) => `
-          <figure class="masonry-item" tabindex="0">
+          <figure class="ruolo-scatto">
             <img src="assets/foto/streaming/${escapeHtml(r.slug)}/${escapeHtml(f.file)}"
                  alt="${escapeHtml(f.alt)}" loading="lazy">
+            ${f.didascalia ? `<figcaption>${escapeHtml(f.didascalia)}</figcaption>` : ''}
           </figure>`).join('')}</div>`
       : '';
     return `

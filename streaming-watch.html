@@ -16,7 +16,24 @@
 <body>
 
   <header class="site-nav site-nav--solid">
-    <a class="logo-sc" href="index.html" aria-label="Torna alla home"><img src="assets/logo-sc.png" alt="Samuele Casabianca — logo"></a>
+    <div class="nav-top">
+      <a class="nav-marchio" href="index.html" aria-label="Torna alla home">
+        <span class="logo-sc"><img src="assets/logo-sc.png" alt=""></span>
+        <span class="nav-wordmark">
+          <span class="nav-nome">Samuele Casabianca</span>
+          <span class="nav-ruoli">Fotografo, Videomaker e Regia</span>
+        </span>
+      </a>
+      <nav class="nav-menu" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="chi-sono.html">Chi Sono</a>
+        <a href="lavoro.html" aria-current="page">Il Mio Lavoro</a>
+        <a href="contattami.html">Contattami</a>
+      </nav>
+      <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <nav class="breadcrumb" aria-label="Percorso">
       <a href="lavoro.html">Lavoro</a>
       <span class="sep">/</span>
@@ -24,12 +41,6 @@
       <span class="sep">/</span>
       <span aria-current="page" id="breadcrumb-title">Streaming</span>
     </nav>
-    <div class="nav-right">
-      <a class="nav-contact" href="contattami.html">Contattami</a>
-      <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
   </header>
 
   <main class="page-content">

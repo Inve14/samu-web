@@ -1709,6 +1709,50 @@ si impagina a tutta larghezza invece di lasciare un buco; quando la cartella
 compare, stessa pipeline e si aggiungono al dataset.
 
 
+## Barra di navigazione nuova (tutte le pagine)
+
+Sostituisce la vecchia barra su **tutte e 18 le pagine**, seguendo lo schema
+proposto dal cliente: una riga in alto con il marchio e il nome a sinistra e il
+menu principale a destra (Home / Chi Sono / Il Mio Lavoro / Contattami), e
+sotto la riga del percorso.
+
+La voce della sezione corrente è sottolineata: `aria-current="page"` sul link,
+assegnato per pagina — `index` → Home, `chi-sono` → Chi Sono, `contattami` →
+Contattami, **tutto il resto** → Il Mio Lavoro.
+
+### Dettagli che non si vedono ma contano
+
+- `--nav-height` è passata da 64px a **92px**: la barra ha due righe e quella
+  variabile è ciò che tiene il contenuto delle pagine sotto la barra fissa. Se
+  si cambia l'altezza della barra, va aggiornata lì.
+- **Il simbolo SC resta nella barra**, anche se nello schema del cliente non
+  c'era: `js/splash.js` ci fa atterrare il logo alla fine dello splash della
+  home (cerca `.site-nav .logo-sc img`). Toglierlo romperebbe quell'animazione.
+  Se lo si vuole eliminare davvero, va prima cambiato il bersaglio del volo.
+- Sotto i 768px il menu orizzontale sparisce e resta l'hamburger, che apre lo
+  stesso overlay di sempre. Il padding verticale della barra va conservato
+  anche lì, altrimenti nome e percorso si schiacciano sui bordi.
+- La vecchia `.nav-contact` (il link Contattami isolato a destra) non è più
+  usata da nessuna pagina: il menu la contiene.
+
+## Bugfix: la pagina di riproduzione mostrava un video a caso
+
+**Sintomo**: dalla galleria Sport, cliccando un video di calcio si apriva un
+video di eventi.
+
+**Causa**: `video-watch.html` faceva
+`VIDEO_DATA.find((v) => v.id === id) || VIDEO_DATA[0]`. Se l'id non si trovava,
+ripiegava **silenziosamente sul primo video dell'elenco** — che è un evento. La
+navigazione sembrava rotta invece di segnalare il problema. Succede con un link
+vecchio o, molto più spesso, con un `js/video-data.js` ancora in cache nel
+browser: gli id dei video di calcio (15-17) non esistevano nella versione
+precedente del dataset.
+
+**Correzione**: niente più ripiego. Se l'id non esiste, la pagina dice "Video
+non trovato" e offre il ritorno alla galleria della categoria, ricavata dal
+parametro `cat`. Un dato sbagliato ora si vede, invece di mascherarsi da
+contenuto plausibile.
+
 ## Bugfix
 
 Tre problemi emersi testando il sito dopo l'inserimento delle foto reali,

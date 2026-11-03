@@ -56,7 +56,8 @@
                   documento era vuota — quelle due sono BOZZE scritte partendo
                   dagli esempi, da far correggere a Samuele
      esempi       produzioni citate nel documento, mostrate come elenco
-     foto         [{file, alt}] dentro assets/foto/streaming/<slug>/   */
+     foto         [{file, alt, didascalia}] in assets/foto/streaming/<slug>/;
+                  la didascalia compare sotto la foto, come nello schema   */
 const STREAM_DATA = [
   {
     slug: 'regia',
@@ -65,10 +66,10 @@ const STREAM_DATA = [
     descrizione: 'Direzione della produzione live: scelta delle inquadrature in tempo reale, coordinamento degli operatori e gestione del mix video che va in onda.',
     esempi: ['Engage', 'Webboh Awards', 'ODCEC Milano', 'Pallavolo Serie A maschile e femminile'],
     foto: [
-      { file: '20261006-094414.jpg', alt: 'Postazione di regia con parete di monitor e mixer video' },
-      { file: '20260908-182132.jpg', alt: 'Regia mobile durante una produzione live' },
-      { file: '20260929-113901.jpg', alt: 'Monitor di regia con i segnali delle diverse camere' },
-      { file: '20251026-163952.jpg', alt: 'Regia di una partita di pallavolo con le inquadrature multicamera' },
+      { file: '20261006-094414.jpg', alt: 'Postazione di regia con parete di monitor e mixer video', didascalia: 'Regia multicamera' },
+      { file: '20260908-182132.jpg', alt: 'Regia mobile durante una produzione live', didascalia: 'Regia mobile' },
+      { file: '20260929-113901.jpg', alt: 'Monitor di regia con i segnali delle diverse camere', didascalia: 'Monitor di regia' },
+      { file: '20251026-163952.jpg', alt: 'Regia di una partita di pallavolo con le inquadrature multicamera', didascalia: 'Pallavolo Serie A' },
     ],
   },
   {
@@ -78,11 +79,11 @@ const STREAM_DATA = [
     descrizione: 'Riprese multicamera e gestione di camere broadcast per eventi live, produzioni in studio e broadcast TV. Operatività con camere spallate, da studio e cinematografiche, garantendo inquadrature stabili, dinamiche e un costante coordinamento con la regia.',
     esempi: ['Camere broadcast e da studio', 'Produzione TV e show', 'Live event e corporate'],
     foto: [
-      { file: '20261021-194344.jpg', alt: 'Set televisivo illuminato con camera broadcast in postazione' },
-      { file: '20251003-191000.jpg', alt: 'Ripresa di un\'intervista con camera a spalla' },
-      { file: '20260918-183055.jpg', alt: 'Camera broadcast in una sala eventi durante una serata' },
-      { file: '20250923-131549.jpg', alt: 'Camera e monitor di servizio in una produzione in studio' },
-      { file: '20260511-192447-0.jpg', alt: 'Camera su cavalletto a bordo campo prima di una diretta' },
+      { file: '20261021-194344.jpg', alt: 'Set televisivo illuminato con camera broadcast in postazione', didascalia: 'Studio TV' },
+      { file: '20251003-191000.jpg', alt: 'Ripresa di un\'intervista con camera a spalla', didascalia: 'Reporter e interviste' },
+      { file: '20260918-183055.jpg', alt: 'Camera broadcast in una sala eventi durante una serata', didascalia: 'Eventi e convention' },
+      { file: '20250923-131549.jpg', alt: 'Camera e monitor di servizio in una produzione in studio', didascalia: 'Produzioni in studio' },
+      { file: '20260511-192447-0.jpg', alt: 'Camera su cavalletto a bordo campo prima di una diretta', didascalia: 'Sport a bordo campo' },
     ],
   },
   {
@@ -92,11 +93,11 @@ const STREAM_DATA = [
     descrizione: 'Gestione della produzione live da software: mix delle sorgenti, grafiche, replay e invio del segnale in streaming, direttamente a bordo campo o in postazione dedicata.',
     esempi: ['Kings League'],
     foto: [
-      { file: '20251103-223015.jpg', alt: 'Interfaccia vMix con le sorgenti video di una diretta' },
-      { file: '20261019-221721.jpg', alt: 'Operatore vMix in postazione a bordo campo' },
-      { file: '20250923-111128.jpg', alt: 'Postazione di produzione con monitor multipli' },
-      { file: '20260726-191952.jpg', alt: 'Postazione a bordo campo durante una partita' },
-      { file: '20251027-145618.jpg', alt: 'Vista sul campo dalla postazione di produzione' },
+      { file: '20251103-223015.jpg', alt: 'Interfaccia vMix con le sorgenti video di una diretta', didascalia: 'Mix e grafiche live' },
+      { file: '20261019-221721.jpg', alt: 'Operatore vMix in postazione a bordo campo', didascalia: 'Postazione a bordo campo' },
+      { file: '20250923-111128.jpg', alt: 'Postazione di produzione con monitor multipli', didascalia: 'Controllo multi-sorgente' },
+      { file: '20260726-191952.jpg', alt: 'Postazione a bordo campo durante una partita', didascalia: 'Produzione live sportiva' },
+      { file: '20251027-145618.jpg', alt: 'Vista sul campo dalla postazione di produzione', didascalia: 'Kings League' },
     ],
   },
   {

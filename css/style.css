@@ -28,7 +28,7 @@
   --space-lg: 4rem;
 
   /* Varie */
-  --nav-height: 64px;
+  --nav-height: 92px;
   --social-row-height: 5.5rem;    /* riga social sotto i pannelli */
   --transition-fast: 0.3s ease;
   --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -100,19 +100,103 @@ button {
 /* ==========================================================================
    Barra di navigazione fissa
    ========================================================================== */
+/* Barra su due righe (schema proposto dal cliente): sopra il marchio col nome
+   e il menu principale, sotto il percorso. --nav-height resta la misura usata
+   dal resto del CSS per non finire sotto la barra, aggiornata all'altezza
+   complessiva delle due righe. */
 .site-nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--nav-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.7rem var(--space-md);
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.92), rgba(10, 10, 12, 0.55));
+}
+
+.nav-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
-  padding: 0 var(--space-md);
-  z-index: 100;
-  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0));
+  gap: var(--space-md);
+}
+
+/* Marchio: il simbolo resta perché lo splash della home ci fa atterrare il
+   logo (vedi js/splash.js, che cerca `.site-nav .logo-sc img`) */
+.nav-marchio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.nav-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.nav-nome {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.1vw, 1.45rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.nav-ruoli {
+  font-family: var(--font-body);
+  font-size: clamp(0.56rem, 1.05vw, 0.72rem);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 2.2rem);
+}
+
+.nav-menu a {
+  position: relative;
+  padding-bottom: 0.3rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  color: var(--color-text);
+}
+
+/* Pagina corrente: sottolineatura, come nello schema */
+.nav-menu a[aria-current] {
+  color: var(--color-text);
+}
+
+.nav-menu a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-text);
 }
 
 /* Su pagine con contenuto scrollabile la nav ha uno sfondo pieno */
@@ -189,7 +273,7 @@ button {
   color: #55555e;
 }
 
-.nav-right {
+.nav-right-non-usato {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -874,16 +958,16 @@ body.menu-open .site-nav {
 
 .ruolo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: var(--space-md);
-  align-items: start;
-  padding: var(--space-lg) 0;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.9fr);
+  gap: clamp(var(--space-md), 4vw, var(--space-lg));
+  align-items: center;
+  padding: clamp(var(--space-md), 5vw, var(--space-lg)) 0;
   border-top: 1px solid #1f1f24;
 }
 
 .ruolo:first-child {
   border-top: none;
-  padding-top: 0;
+  padding-top: var(--space-sm);
 }
 
 /* A righe alterne il testo passa a destra: evita la colonna monotona */
@@ -895,25 +979,34 @@ body.menu-open .site-nav {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.ruolo--solo-testo .ruolo-testo p {
+  max-width: 70ch;
+}
+
 .ruolo-testo h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(2rem, 5vw, 3.6rem);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
+  letter-spacing: 0.02em;
+  line-height: 1;
   margin-bottom: var(--space-sm);
 }
 
 .ruolo-testo p {
   color: #cfcfd4;
-  max-width: 48ch;
+  max-width: 44ch;
 }
 
 .ruolo-esempi {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-md);
   list-style: none;
   color: var(--color-text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.ruolo-esempi li {
+  padding: 0.25rem 0;
 }
 
 .ruolo-esempi li::before {
@@ -922,19 +1015,56 @@ body.menu-open .site-nav {
   color: var(--color-accent);
 }
 
-/* Foto di lavorazione: stesso mosaico irregolare delle gallerie */
+/* Le foto riempiono la metà larga: riquadri della stessa altezza affiancati,
+   con la didascalia sotto, come nello schema del cliente. Niente mosaico
+   irregolare qui — l'effetto voluto è ordinato e compatto. */
 .ruolo-foto {
-  columns: 2;
-  column-gap: var(--space-sm);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: var(--space-sm);
+}
+
+.ruolo-scatto {
+  margin: 0;
+  min-width: 0;
+}
+
+.ruolo-scatto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
+  transition: transform var(--transition-fast);
+}
+
+.ruolo-scatto:hover img {
+  transform: scale(1.02);
+}
+
+.ruolo-scatto figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 @media (max-width: 900px) {
   .ruolo {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
   }
   /* Impilati, il testo torna sempre sopra le foto */
   .ruolo--invertito .ruolo-testo { order: 0; }
   .ruolo--invertito .ruolo-foto { order: 0; }
+  .ruolo-testo p { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruolo-scatto:hover img { transform: none; }
 }
 
 /* Titoletto di sotto-categoria dentro una galleria video (Aziendali/Pubblici,
@@ -1656,8 +1786,16 @@ body.menu-open .site-nav {
 }
 
 @media (max-width: 768px) {
+  /* Su schermi stretti il menu orizzontale non ci sta: resta il marchio e
+     l'hamburger, che apre lo stesso overlay di sempre */
+  .nav-menu {
+    display: none;
+  }
+
+  /* La barra ha due righe: il padding verticale va conservato, altrimenti
+     il nome e il percorso si schiacciano contro i bordi */
   .site-nav {
-    padding: 0 var(--space-sm);
+    padding: 0.6rem var(--space-sm);
   }
 
   .breadcrumb {

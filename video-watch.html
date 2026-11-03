@@ -16,7 +16,24 @@
 <body>
 
   <header class="site-nav site-nav--solid">
-    <a class="logo-sc" href="index.html" aria-label="Torna alla home"><img src="assets/logo-sc.png" alt="Samuele Casabianca — logo"></a>
+    <div class="nav-top">
+      <a class="nav-marchio" href="index.html" aria-label="Torna alla home">
+        <span class="logo-sc"><img src="assets/logo-sc.png" alt=""></span>
+        <span class="nav-wordmark">
+          <span class="nav-nome">Samuele Casabianca</span>
+          <span class="nav-ruoli">Fotografo, Videomaker e Regia</span>
+        </span>
+      </a>
+      <nav class="nav-menu" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="chi-sono.html">Chi Sono</a>
+        <a href="lavoro.html" aria-current="page">Il Mio Lavoro</a>
+        <a href="contattami.html">Contattami</a>
+      </nav>
+      <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <nav class="breadcrumb" aria-label="Percorso">
       <a href="lavoro.html">Lavoro</a>
       <span class="sep">/</span>
@@ -27,12 +44,6 @@
       <span class="sep">/</span>
       <span aria-current="page" id="breadcrumb-title">Video</span>
     </nav>
-    <div class="nav-right">
-      <a class="nav-contact" href="contattami.html">Contattami</a>
-      <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
   </header>
 
   <main class="page-content">
@@ -61,7 +72,28 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = Number(params.get('v'));
-    const current = VIDEO_DATA.find((v) => v.id === id) || VIDEO_DATA[0];
+    const current = VIDEO_DATA.find((v) => v.id === id);
+
+    // Id inesistente: NON si ripiega sul primo video dell'elenco. Quel
+    // comportamento (`|| VIDEO_DATA[0]`) mostrava un video a caso — in
+    // pratica un evento, essendo il primo — facendo sembrare rotta la
+    // navigazione invece di segnalare il problema. Capita con un link vecchio
+    // o, più spesso, con un js/video-data.js ancora in cache nel browser.
+    if (!current) {
+      const cat = params.get('cat');
+      const dest = (typeof VIDEO_CATEGORIE !== 'undefined' && VIDEO_CATEGORIE[cat]) || null;
+      document.getElementById('watch-player-slot').innerHTML =
+        '<div class="watch-player"><span class="watch-player-label">Video non trovato</span></div>';
+      document.getElementById('watch-title').textContent = 'Video non trovato';
+      document.getElementById('watch-meta').textContent = '';
+      document.getElementById('watch-description').innerHTML = dest
+        ? `Questo video non esiste più o il link non è valido. <a href="${dest.pagina}">Torna a ${dest.nome}</a>.`
+        : 'Questo video non esiste più o il link non è valido. <a href="video.html">Torna ai video</a>.';
+      document.getElementById('breadcrumb-title').textContent = 'Video non trovato';
+      document.getElementById('watch-related-list').innerHTML = '';
+      throw new Error('video non trovato: v=' + id);
+    }
+
 
     document.getElementById('watch-player-slot').innerHTML = videoPlayerHtml(current);
     document.getElementById('watch-title').textContent = current.titolo;
