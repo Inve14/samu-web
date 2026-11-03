@@ -870,6 +870,64 @@ body.menu-open .site-nav {
   max-width: 400px;
 }
 
+/* === Streaming: menu di selezione e mosaico misto ======================== */
+
+.stream-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.chip {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-border-dash);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.chip.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Riquadro quadrato: terza proporzione oltre a 16:9 e 9:16, così il mosaico
+   del prototipo non sembra fatto di due soli stampi */
+.video-tile.is-square {
+  aspect-ratio: 1 / 1;
+}
+
+/* Contenuti esclusi dal filtro: restano al loro posto ma spenti. Niente
+   display:none — in una masonry a colonne toglierli farebbe risistemare tutta
+   l'impaginazione a ogni click. */
+.video-tile.is-filtered-out {
+  opacity: 0.12;
+  filter: grayscale(1);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-tile.is-filtered-out {
+    transition: none;
+  }
+}
+
 .video-gallery-empty {
   color: var(--color-text-muted);
 }

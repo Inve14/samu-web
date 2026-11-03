@@ -1665,6 +1665,47 @@ giornate della stessa cosa, ma non si sa di quale evento", sono
 **Education and Sport 2026**: lo confermano i titoli su YouTube.
 
 
+## Streaming: prototipo con menu di selezione (branch `streaming-filtri`)
+
+**Prototipo, non pubblicato.** Vive sul branch `streaming-filtri` e serve a far
+vedere a Samuele come funzionerebbe la pagina prima di decidere.
+
+L'idea del cliente: foto e clip di una stessa diretta nella **stessa pagina**,
+mescolate in un unico mosaico, con in cima un menu che isola una categoria
+oscurando il resto.
+
+### Com'è fatto
+
+`streaming.html` non usa più la griglia uniforme ma la stessa masonry delle
+gallerie (`.masonry--video`), così foto e video condividono il ritmo
+irregolare del resto del sito. Sopra c'è `.stream-filters`, generato da
+`STREAM_FILTRI` in `js/video-data.js`; la logica è `initStreaming()` in
+`js/main.js`.
+
+**I contenuti sono segnaposto grigi**: `immagini/PORTFOLIO/STREAMING/` è ancora
+vuota, quindi `STREAM_DATA` contiene 14 voci finte (8 foto, 6 video, ripartite
+3-5-5 fra le opzioni) con proporzioni diverse per far vedere il mosaico. Le
+etichette del menu sono **"Opzione 1/2/3"**: i nomi veri li decideranno Carlo e
+Samuele guardando la pagina.
+
+### Una scelta non ovvia
+
+I contenuti esclusi dal filtro **non vengono rimossi dal DOM, ma oscurati**
+(`.is-filtered-out`: opacità 0.12 più scala di grigi). In una masonry a colonne
+toglierli farebbe risistemare l'intera impaginazione a ogni click; lasciandoli
+al loro posto i riquadri non ballano e si vede a colpo d'occhio quanto pesa la
+categoria scelta sul totale. I riquadri spenti escono anche dall'ordine di
+tabulazione e dai lettori di schermo (`tabindex="-1"`, `aria-hidden`),
+altrimenti resterebbero raggiungibili pur essendo invisibili.
+Se si preferisse farli sparire davvero, è una riga di CSS.
+
+### Quando arriveranno i contenuti veri
+
+Sostituire le voci di `STREAM_DATA` con quelle reali, aggiungendo `poster` e,
+per i video, `youtube` — gli stessi campi di `VIDEO_DATA` — e togliere il campo
+`forma`, che esiste solo per dare varietà al prototipo. Nessuna modifica a
+HTML o CSS.
+
 ## Bugfix
 
 Tre problemi emersi testando il sito dopo l'inserimento delle foto reali,

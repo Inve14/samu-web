@@ -35,17 +35,43 @@
    (stessa forma di VIDEO_DATA) perché il player reale compaia da solo.
    ========================================================================== */
 
+/* STREAM_DATA — PROTOTIPO, contenuti ancora da ricevere.
+
+   `immagini/PORTFOLIO/STREAMING/` è tuttora vuota: queste voci sono segnaposto
+   che servono solo a far vedere come si comporta la pagina. Ogni voce ha:
+     tipo     'foto' | 'video' — decide se il riquadro mostra l'indicatore di
+              riproduzione e la durata
+     opzione  '1' | '2' | '3' — a cosa risponde il menu di selezione in cima
+              alla pagina. Le etichette sono provvisorie: i nomi veri delle
+              categorie li decideranno Carlo e Samuele guardando la pagina
+     forma    'alto' | 'largo' | 'quadrato' — solo per il prototipo, dà al
+              mosaico proporzioni varie come se i contenuti fossero reali.
+              Con i file veri la forma verrà dal contenuto, come nelle altre
+              gallerie
+   Quando arriveranno i contenuti: sostituire queste voci con quelle reali
+   (aggiungendo `poster` e, per i video, `youtube`) e togliere `forma`. */
+const STREAM_FILTRI = [
+  { valore: 'tutto', etichetta: 'Tutto' },
+  { valore: '1', etichetta: 'Opzione 1' },
+  { valore: '2', etichetta: 'Opzione 2' },
+  { valore: '3', etichetta: 'Opzione 3' },
+];
+
 const STREAM_DATA = [
-  { id: 1, titolo: 'Streaming placeholder 1', canale: 'Samuele Casabianca', durata: '1:12:40', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 2, titolo: 'Streaming placeholder 2', canale: 'Samuele Casabianca', durata: '0:48:15', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 3, titolo: 'Streaming placeholder 3', canale: 'Samuele Casabianca', durata: '2:03:22', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 4, titolo: 'Streaming placeholder 4', canale: 'Samuele Casabianca', durata: '0:35:50', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 5, titolo: 'Streaming placeholder 5', canale: 'Samuele Casabianca', durata: '1:29:05', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 6, titolo: 'Streaming placeholder 6', canale: 'Samuele Casabianca', durata: '0:52:18', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 7, titolo: 'Streaming placeholder 7', canale: 'Samuele Casabianca', durata: '1:41:37', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 8, titolo: 'Streaming placeholder 8', canale: 'Samuele Casabianca', durata: '0:59:12', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 9, titolo: 'Streaming placeholder 9', canale: 'Samuele Casabianca', durata: '1:17:44', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
-  { id: 10, titolo: 'Streaming placeholder 10', canale: 'Samuele Casabianca', durata: '0:41:29', descrizione: 'Descrizione placeholder dello streaming. Contenuto reale in arrivo.' },
+  { id: 1,  titolo: 'Contenuto 1',  tipo: 'video', opzione: '1', forma: 'largo',    durata: '2:14' },
+  { id: 2,  titolo: 'Contenuto 2',  tipo: 'foto',  opzione: '1', forma: 'alto' },
+  { id: 3,  titolo: 'Contenuto 3',  tipo: 'foto',  opzione: '2', forma: 'quadrato' },
+  { id: 4,  titolo: 'Contenuto 4',  tipo: 'video', opzione: '2', forma: 'alto',     durata: '0:48' },
+  { id: 5,  titolo: 'Contenuto 5',  tipo: 'foto',  opzione: '3', forma: 'largo' },
+  { id: 6,  titolo: 'Contenuto 6',  tipo: 'video', opzione: '1', forma: 'alto',     durata: '1:02' },
+  { id: 7,  titolo: 'Contenuto 7',  tipo: 'foto',  opzione: '2', forma: 'alto' },
+  { id: 8,  titolo: 'Contenuto 8',  tipo: 'video', opzione: '3', forma: 'largo',    durata: '3:27' },
+  { id: 9,  titolo: 'Contenuto 9',  tipo: 'foto',  opzione: '1', forma: 'quadrato' },
+  { id: 10, titolo: 'Contenuto 10', tipo: 'video', opzione: '2', forma: 'largo',    durata: '1:35' },
+  { id: 11, titolo: 'Contenuto 11', tipo: 'foto',  opzione: '3', forma: 'alto' },
+  { id: 12, titolo: 'Contenuto 12', tipo: 'video', opzione: '3', forma: 'alto',     durata: '0:52' },
+  { id: 13, titolo: 'Contenuto 13', tipo: 'foto',  opzione: '2', forma: 'largo' },
+  { id: 14, titolo: 'Contenuto 14', tipo: 'foto',  opzione: '1', forma: 'largo' },
 ];
 
 /* Video reali, da `immagini/PORTFOLIO/VIDEO/<CATEGORIA>/` (vedi PROGRESS.md):

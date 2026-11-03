@@ -33,11 +33,16 @@
   <main class="page-content">
     <div class="page-heading">
       <h1>Streaming</h1>
-      <p>Dirette e contenuti in streaming: sezione in costruzione, i video reali arriveranno presto.</p>
+      <p>Foto e clip di una stessa diretta, insieme: scegli una voce qui sotto per isolare quello che ti interessa.</p>
     </div>
 
-    <!-- Griglia stile piattaforma video: popolata da JS a partire da STREAM_DATA (js/video-data.js) -->
-    <div class="video-grid" id="video-grid"></div>
+    <!-- Menu di selezione: generato da STREAM_FILTRI, etichette provvisorie.
+         Filtra la griglia sotto senza ricaricare la pagina. -->
+    <div class="stream-filters" id="stream-filters" role="group" aria-label="Filtra i contenuti"></div>
+
+    <!-- Foto e video mescolati nello stesso mosaico, popolato da JS a partire
+         da STREAM_DATA (js/video-data.js) -->
+    <div class="masonry masonry--video" id="stream-grid"></div>
   </main>
 
   <footer class="site-footer">

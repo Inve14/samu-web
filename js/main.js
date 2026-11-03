@@ -320,6 +320,64 @@ function initVideoGallery() {
   }).join('');
 }
 
+/* Griglia Streaming con menu di selezione (streaming.html).
+
+   Foto e video stanno nello stesso mosaico; il menu in cima isola una delle
+   opzioni. I contenuti non corrispondenti NON vengono tolti dal DOM ma
+   oscurati (classe `is-filtered-out`): con una masonry a colonne, rimuoverli
+   farebbe risistemare tutta l'impaginazione a ogni click, mentre così i
+   riquadri restano al loro posto e si capisce a colpo d'occhio quanto pesa
+   l'opzione scelta sul totale.
+
+   I riquadri oscurati escono anche dall'ordine di tabulazione e dai lettori di
+   schermo, altrimenti resterebbero raggiungibili pur non essendo visibili. */
+function initStreaming() {
+  const grid = document.getElementById('stream-grid');
+  const bar = document.getElementById('stream-filters');
+  if (!grid || !bar || typeof STREAM_DATA === 'undefined') return;
+
+  const FORME = { alto: 'is-vertical', largo: '', quadrato: 'is-square' };
+
+  grid.innerHTML = STREAM_DATA.map((c) => {
+    const forma = FORME[c.forma] || '';
+    const durata = c.durata ? `<span class="video-tile-duration">${escapeHtml(c.durata)}</span>` : '';
+    const play = c.tipo === 'video' ? '<span class="video-tile-play" aria-hidden="true"></span>' : '';
+    return `
+      <figure class="video-tile ${forma}" data-opzione="${escapeHtml(c.opzione)}" tabindex="0">
+        <span class="ph">${escapeHtml(c.titolo)}</span>
+        ${play}
+        ${durata}
+      </figure>`;
+  }).join('');
+
+  bar.innerHTML = STREAM_FILTRI.map((f, i) => `
+    <button type="button" class="chip${i === 0 ? ' is-active' : ''}" data-filter="${escapeHtml(f.valore)}" aria-pressed="${i === 0}">
+      ${escapeHtml(f.etichetta)}
+    </button>`).join('');
+
+  const tiles = Array.from(grid.children);
+  const chips = Array.from(bar.children);
+
+  bar.addEventListener('click', (event) => {
+    const chip = event.target.closest('.chip');
+    if (!chip) return;
+    const scelta = chip.dataset.filter;
+
+    chips.forEach((c) => {
+      const attivo = c === chip;
+      c.classList.toggle('is-active', attivo);
+      c.setAttribute('aria-pressed', String(attivo));
+    });
+
+    tiles.forEach((t) => {
+      const fuori = scelta !== 'tutto' && t.dataset.opzione !== scelta;
+      t.classList.toggle('is-filtered-out', fuori);
+      t.setAttribute('aria-hidden', String(fuori));
+      t.tabIndex = fuori ? -1 : 0;
+    });
+  });
+}
+
 /* ---------- Avvio ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
@@ -327,4 +385,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initContactForm();
   initVideoGallery();
+  initStreaming();
 });
