@@ -1706,6 +1706,48 @@ per i video, `youtube` — gli stessi campi di `VIDEO_DATA` — e togliere il ca
 `forma`, che esiste solo per dare varietà al prototipo. Nessuna modifica a
 HTML o CSS.
 
+## Materiali di novembre: 17 video con sotto-categorie
+
+Nuova consegna via documento Google ("LINK VIDEO PER SITO"). Il dataset passa
+da 13 a **17 video** e acquisisce un livello di raggruppamento.
+
+### Cosa è arrivato
+
+Quattro video nuovi: **Mura Festival — Recap** (`LNJjocx08tE`) fra gli eventi
+pubblici, e tre di **calcio** — Milan-Hellas Verona, Rabiot Cam, Atalanta-Milan.
+
+### Sotto-categorie senza un livello in più
+
+Il documento divide Eventi in *Aziendali* / *Pubblici* e Sport in *Rugby* /
+*Calcio*. Scelta: i gruppi restano **nella stessa pagina**, separati da un
+titoletto (`.video-gruppo`), invece di diventare pannelli e pagine dedicate.
+Un click in meno per chi guarda e nessuna pagina nuova da mantenere.
+
+Tecnicamente: campo facoltativo `gruppo` nel dataset; `initVideoGallery()`
+raggruppa mantenendo l'ordine del dataset ed emette una `.masonry` per gruppo.
+Le voci senza `gruppo` (oggi solo Matrimoni) si elencano prima, senza
+intestazione, e il titoletto si tace quando il gruppo è uno solo. Il contenitore
+nelle tre pagine è passato da `.masonry.masonry--video` a `.video-gallery`,
+perché ora le masonry stanno dentro, una per gruppo.
+
+### I video di calcio non sono di Samuele
+
+**Da sapere prima di pubblicare.** I tre video di calcio stanno sul canale
+**ufficiale di AC Milan**, non su quello di Samuele: lo conferma `author_name`
+restituito da oEmbed. Incorporarli è lecito, ma la descrizione generica "Video
+realizzato da Samuele Casabianca" sarebbe un'attribuzione falsa su contenuti di
+un club.
+
+Quindi il campo `canale` di quelle tre voci dice **AC Milan** e la descrizione
+è `Ripresa per AC Milan. RUOLO DA CONFERMARE.` — **il segnaposto è voluto**:
+va sostituito con il ruolo reale di Samuele in quelle riprese, che è ancora da
+chiarire con lui. Non pubblicare prima di averlo fatto.
+
+### Nota sui cinque video "BLOCCATO"
+
+Nel documento cinque Short di rugby sono marcati BLOCCATO. Verificato con il
+cliente: restano online, la nota riguarda altro.
+
 ## Bugfix
 
 Tre problemi emersi testando il sito dopo l'inserimento delle foto reali,

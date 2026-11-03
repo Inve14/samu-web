@@ -16,6 +16,12 @@
      durata       'M:SS', letta dall'atomo mvhd del file MP4
      verticale    true se il file è girato in verticale (9:16): il player e la
                   miniatura si adattano invece di deformare l'immagine
+     gruppo       facoltativo: sotto-categoria mostrata come titoletto dentro
+                  la galleria (Aziendali/Pubblici per gli eventi,
+                  Rugby/Calcio per lo sport). Le voci senza `gruppo` si
+                  elencano prima, senza intestazione
+     canale       chi pubblica il video. NON e' sempre Samuele: i video di
+                  calcio sono sul canale ufficiale di AC Milan
      youtube      id del video su YouTube: il player usa l'embed. OGGI TUTTE LE
                   VOCI USANO QUESTO CAMPO, quindi la sezione video funziona
                   per intero anche sul sito pubblicato
@@ -77,24 +83,37 @@ const STREAM_DATA = [
 /* Video reali, da `immagini/PORTFOLIO/VIDEO/<CATEGORIA>/` (vedi PROGRESS.md):
    la categoria di ogni video viene dalla sottocartella in cui si trovava. */
 const VIDEO_DATA = [
-  // ---- Eventi ----
-  { id: 1, titolo: 'Festa 50 Anni Miar', categoria: 'eventi', canale: 'Samuele Casabianca', durata: '2:04', verticale: false, youtube: '--_EgvYigjA', poster: 'assets/video/poster/festa-50-anni-miar.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-  { id: 2, titolo: 'Video Emozionale — Miar', categoria: 'eventi', canale: 'Samuele Casabianca', durata: '1:42', verticale: false, youtube: 'gMEN3C5hZ-M', poster: 'assets/video/poster/video-emozionale.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-  { id: 3, titolo: 'Samec Cremona', categoria: 'eventi', canale: 'Samuele Casabianca', verticale: false, youtube: 'K96zFyIWVV8', poster: 'https://i.ytimg.com/vi/K96zFyIWVV8/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-  { id: 4, titolo: 'Samec x SRT Cuneo', categoria: 'eventi', canale: 'Samuele Casabianca', verticale: false, youtube: '4KUC6pT8ID0', poster: 'https://i.ytimg.com/vi/4KUC6pT8ID0/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-  { id: 5, titolo: 'Mura Festival — Lidia Cao', categoria: 'eventi', canale: 'Samuele Casabianca', verticale: true, youtube: 'PhGkrl7YK8E', poster: 'https://i.ytimg.com/vi/PhGkrl7YK8E/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+  // ---- Eventi / Aziendali ----
+  { id: 1, titolo: 'Festa 50 Anni Miar', categoria: 'eventi', gruppo: 'Aziendali', canale: 'Samuele Casabianca', durata: '2:04', verticale: false, youtube: '--_EgvYigjA', poster: 'assets/video/poster/festa-50-anni-miar.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+  { id: 2, titolo: 'Video Emozionale — Miar', categoria: 'eventi', gruppo: 'Aziendali', canale: 'Samuele Casabianca', durata: '1:42', verticale: false, youtube: 'gMEN3C5hZ-M', poster: 'assets/video/poster/video-emozionale.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+  { id: 3, titolo: 'Samec Cremona', categoria: 'eventi', gruppo: 'Aziendali', canale: 'Samuele Casabianca', verticale: false, youtube: 'K96zFyIWVV8', poster: 'https://i.ytimg.com/vi/K96zFyIWVV8/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+  { id: 4, titolo: 'Samec x SRT Cuneo', categoria: 'eventi', gruppo: 'Aziendali', canale: 'Samuele Casabianca', verticale: false, youtube: '4KUC6pT8ID0', poster: 'https://i.ytimg.com/vi/4KUC6pT8ID0/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+
+  // ---- Eventi / Pubblici ----
+  { id: 5, titolo: 'Mura Festival — Lidia Cao', categoria: 'eventi', gruppo: 'Pubblici', canale: 'Samuele Casabianca', verticale: true, youtube: 'PhGkrl7YK8E', poster: 'https://i.ytimg.com/vi/PhGkrl7YK8E/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
+  { id: 14, titolo: 'Mura Festival — Recap', categoria: 'eventi', gruppo: 'Pubblici', canale: 'Samuele Casabianca', verticale: false, youtube: 'LNJjocx08tE', poster: 'https://i.ytimg.com/vi/LNJjocx08tE/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
 
   // ---- Matrimoni ----
   { id: 6, titolo: 'Matrimonio Claudia & Ivan — 14 settembre 2024', categoria: 'matrimoni', canale: 'Samuele Casabianca', durata: '4:58', verticale: false, youtube: 'EWtwaJ0knOQ', poster: 'assets/video/poster/matrimonio-claudia-ivan-14-09-2024.jpg', descrizione: 'Video di matrimonio realizzato da Samuele Casabianca.' },
 
-  // ---- Sport (tutti Short verticali) ----
-  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 8, titolo: 'AU – CUS — 30 marzo', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:38', verticale: true, youtube: 'j4ac9Vh25Q0', poster: 'assets/video/poster/au-cus-30-marzo.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 11, titolo: 'AU – Settimo Torinese', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:30', verticale: true, youtube: '19W51NMPBBY', poster: 'assets/video/poster/au-settimo-torinese.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  // ---- Sport / Rugby (tutti Short verticali) ----
+  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 8, titolo: 'AU – CUS — 30 marzo', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:38', verticale: true, youtube: 'j4ac9Vh25Q0', poster: 'assets/video/poster/au-cus-30-marzo.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 11, titolo: 'AU – Settimo Torinese', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:30', verticale: true, youtube: '19W51NMPBBY', poster: 'assets/video/poster/au-settimo-torinese.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+
+  // ---- Sport / Calcio ----
+  // ATTENZIONE: questi tre sono sul canale UFFICIALE di AC Milan, non su quello
+  // di Samuele. Il campo `canale` lo dice, e la descrizione NON deve attribuirgli
+  // la paternità del montaggio: lui ha partecipato alle riprese.
+  // DA COMPLETARE: il ruolo esatto (operatore di che cosa) è ancora da
+  // confermare con Samuele — vedi il segnaposto nelle descrizioni.
+  { id: 15, titolo: 'Milan – Hellas Verona 3-0 — Serie A 2025/26', categoria: 'sport', gruppo: 'Calcio', canale: 'AC Milan', verticale: false, youtube: 'eAhf8ztRmtw', poster: 'https://i.ytimg.com/vi/eAhf8ztRmtw/hqdefault.jpg', descrizione: 'Ripresa per AC Milan. RUOLO DA CONFERMARE.' },
+  { id: 16, titolo: 'Rabiot Cam — il primo allenamento di Adrien', categoria: 'sport', gruppo: 'Calcio', canale: 'AC Milan', verticale: false, youtube: 'QkCuB5cYAcI', poster: 'https://i.ytimg.com/vi/QkCuB5cYAcI/hqdefault.jpg', descrizione: 'Ripresa per AC Milan. RUOLO DA CONFERMARE.' },
+  { id: 17, titolo: 'Atalanta – Milan 1-1 — Serie A 2025/26', categoria: 'sport', gruppo: 'Calcio', canale: 'AC Milan', verticale: false, youtube: 'oIN7drG86Oo', poster: 'https://i.ytimg.com/vi/oIN7drG86Oo/hqdefault.jpg', descrizione: 'Ripresa per AC Milan. RUOLO DA CONFERMARE.' },
 ];
 
 /* Categorie di VIDEO_DATA: nome mostrato e pagina galleria della categoria

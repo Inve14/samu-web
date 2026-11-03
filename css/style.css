@@ -928,6 +928,22 @@ body.menu-open .site-nav {
   }
 }
 
+/* Titoletto di sotto-categoria dentro una galleria video (Aziendali/Pubblici,
+   Rugby/Calcio): separa i gruppi senza aggiungere un livello di navigazione. */
+.video-gruppo {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.video-gallery > .masonry:first-child,
+.video-gruppo:first-child {
+  margin-top: 0;
+}
+
 .video-gallery-empty {
   color: var(--color-text-muted);
 }

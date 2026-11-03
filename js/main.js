@@ -297,16 +297,12 @@ function initVideoGallery() {
   const categoria = gallery.dataset.videoCategoria;
   const videos = VIDEO_DATA.filter((v) => v.categoria === categoria);
 
-  // Con un solo video (oggi Matrimoni) una colonna su quattro lascerebbe la
-  // pagina vuota a destra: il riquadro si allarga, con un tetto (vedi CSS)
-  gallery.classList.toggle('is-single', videos.length <= 1);
-
   if (videos.length === 0) {
     gallery.innerHTML = '<p class="video-gallery-empty">Video in arrivo.</p>';
     return;
   }
 
-  gallery.innerHTML = videos.map((v) => {
+  function riquadro(v) {
     const vertical = v.verticale ? ' is-vertical' : '';
     const thumb = v.poster
       ? `<img src="${escapeHtml(v.poster)}" alt="${escapeHtml(v.titolo)}" loading="lazy">`
@@ -317,7 +313,32 @@ function initVideoGallery() {
         <span class="video-tile-play" aria-hidden="true"></span>
         ${v.durata ? `<span class="video-tile-duration">${escapeHtml(v.durata)}</span>` : ''}
       </a>`;
-  }).join('');
+  }
+
+  // Sotto-categorie (campo `gruppo`): Eventi si divide in Aziendali/Pubblici e
+  // Sport in Rugby/Calcio. Restano nella stessa pagina, separate da un
+  // titoletto, senza aggiungere un livello di navigazione. I gruppi escono
+  // nell'ordine in cui compaiono nel dataset; le voci senza `gruppo` (oggi
+  // Matrimoni) si elencano prima, senza intestazione.
+  const gruppi = [];
+  const senzaGruppo = [];
+  videos.forEach((v) => {
+    if (!v.gruppo) { senzaGruppo.push(v); return; }
+    let g = gruppi.find((x) => x.nome === v.gruppo);
+    if (!g) { g = { nome: v.gruppo, voci: [] }; gruppi.push(g); }
+    g.voci.push(v);
+  });
+
+  // Un solo gruppo non è una suddivisione: l'intestazione si tace
+  const mostraTitoli = gruppi.length > 1;
+
+  gallery.innerHTML =
+    (senzaGruppo.length ? `<div class="masonry masonry--video">${senzaGruppo.map(riquadro).join('')}</div>` : '') +
+    gruppi.map((g) => `
+      ${mostraTitoli ? `<h2 class="video-gruppo">${escapeHtml(g.nome)}</h2>` : ''}
+      <div class="masonry masonry--video${g.voci.length <= 1 ? ' is-single' : ''}">
+        ${g.voci.map(riquadro).join('')}
+      </div>`).join('');
 }
 
 /* Griglia Streaming con menu di selezione (streaming.html).
