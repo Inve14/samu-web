@@ -113,14 +113,6 @@ button {
   --nav-height: 64px;
 }
 
-.site-nav--semplice {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--nav-height);
-  padding: 0 var(--space-md);
-}
-
 .site-nav {
   position: fixed;
   top: 0;
@@ -140,6 +132,22 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+}
+
+/* Barra della home: una riga sola. Due accortezze, entrambe imparate
+   sbagliando: va DOPO `.site-nav`, che imposta la colonna per le due righe
+   delle altre pagine (a parità di specificità vince l'ultima, e messa prima
+   veniva ignorata — logo tagliato e hamburger al centro); e usa due classi
+   invece di una, così vince anche sulle regole dentro le media query, che
+   altrimenti le rimetterebbero il padding verticale. */
+.pagina-home .site-nav,
+.site-nav--semplice {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  height: var(--nav-height);
+  padding: 0 var(--space-md);
 }
 
 /* Marchio: il simbolo resta perché lo splash della home ci fa atterrare il
