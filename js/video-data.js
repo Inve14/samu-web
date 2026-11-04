@@ -55,7 +55,12 @@
      descrizione  testo lungo. ATTENZIONE: per Regia e Operatore VMIX nel
                   documento era vuota — quelle due sono BOZZE scritte partendo
                   dagli esempi, da far correggere a Samuele
-     esempi       produzioni citate nel documento, mostrate come elenco
+     esempi       produzioni REALI citate nel documento del cliente (nomi di
+                  programmi, eventi, clienti), mostrate come elenco
+     competenze   facoltativo: cosa sa fare nel ruolo (attrezzature, tipi di
+                  produzione). Sono le voci generiche che stavano in `esempi`
+                  prese dallo schema grafico; le pagine le mostrano a parte,
+                  con la loro etichetta, per non confonderle con i nomi veri
      breve        nome corto del ruolo, per indici stretti (es. su telefono)
      foto         [{file, alt, didascalia}] in assets/foto/streaming/<slug>/;
                   la didascalia compare sotto la foto, come nello schema.
@@ -87,7 +92,8 @@ const STREAM_DATA = [
     breve: 'Video',
     bozza: false,
     descrizione: 'Riprese multicamera e gestione di camere broadcast per eventi live, produzioni in studio e broadcast TV. Operatività con camere spallate, da studio e cinematografiche, garantendo inquadrature stabili, dinamiche e un costante coordinamento con la regia.',
-    esempi: ['Camere broadcast e da studio', 'Produzione TV e show', 'Live event e corporate'],
+    esempi: ['Studio Champions League Prime', 'Eventi'],
+    competenze: ['Camere broadcast e da studio', 'Produzione TV e show', 'Live event e corporate'],
     foto: [
       { file: '20261021-194344.jpg', fuoco: '68% 50%', alt: 'Set televisivo illuminato con camera broadcast in postazione', didascalia: 'Studio TV' },
       { file: '20251003-191000.jpg', fuoco: '35% 40%', alt: 'Ripresa di un\'intervista con camera a spalla', didascalia: 'Reporter e interviste' },
@@ -117,7 +123,8 @@ const STREAM_DATA = [
     breve: 'PTZ',
     bozza: false,
     descrizione: 'Gestione multicamera di camere PTZ controllate da remoto.',
-    esempi: ['Setup IP / Visca', 'Produzioni live, eventi e sport'],
+    esempi: ['Corriere della Sera / Corriere della Salute', 'Evento Bracco'],
+    competenze: ['Setup IP / Visca', 'Produzioni live, eventi e sport'],
     // FOTO MANCANTI: la cartella OPERATORE PTZ su Drive non si era ancora
     // sincronizzata sul Mac al momento dell'inserimento. Le 5 foto esistono:
     // appena la cartella compare, passarle per la stessa pipeline e aggiungerle qui.

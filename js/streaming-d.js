@@ -84,12 +84,15 @@
         </div>`;
     }
 
-    const crediti = r.esempi && r.esempi.length
+    // Separatore a punto, non a barra: alcune voci contengono già una barra
+    // ("Corriere della Sera / Corriere della Salute") e sembrerebbero due
+    const blocco = (etichetta, voci) => voci && voci.length
       ? `<div class="riv-crediti">
-           <p class="riv-etichetta">Produzioni</p>
-           <p>${r.esempi.map(escapeHtml).join('<span aria-hidden="true"> / </span>')}</p>
+           <p class="riv-etichetta">${etichetta}</p>
+           <p>${voci.map(escapeHtml).join('<span aria-hidden="true"> · </span>')}</p>
          </div>`
       : '';
+    const crediti = blocco('Produzioni', r.esempi) + blocco('Competenze', r.competenze);
 
     return `
       <article class="riv-articolo${i % 2 ? ' riv-articolo--specchio' : ''}${foto.length ? '' : ' riv-articolo--senza-foto'}"

@@ -1022,8 +1022,17 @@ body.menu-open .site-nav {
   max-width: 44ch;
 }
 
-.ruolo-esempi {
+/* Etichetta sopra ciascun elenco: Produzioni (nomi reali) e Competenze */
+.ruolo-etichetta {
   margin-top: var(--space-md);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ruolo-esempi {
+  margin-top: 0.4rem;
   list-style: none;
   color: var(--color-text-muted);
   font-size: 0.85rem;

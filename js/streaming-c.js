@@ -69,9 +69,10 @@
 
   root.innerHTML = STREAM_DATA.map((r, i) => {
     const foto = r.foto || [];
-    const esempi = r.esempi && r.esempi.length
-      ? `<div><dt>Produzioni</dt><dd><ul>${r.esempi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul></dd></div>`
+    const riga = (etichetta, voci) => voci && voci.length
+      ? `<div><dt>${etichetta}</dt><dd><ul>${voci.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul></dd></div>`
       : '';
+    const esempi = riga('Produzioni', r.esempi) + riga('Competenze', r.competenze);
     const materiale = foto.length
       ? `<div><dt>Materiale</dt><dd>${foto.length} foto di lavorazione</dd></div>`
       : '';

@@ -358,9 +358,13 @@ function initStreaming() {
   if (intro && typeof STREAM_INTRO !== 'undefined') intro.textContent = STREAM_INTRO;
 
   root.innerHTML = STREAM_DATA.map((r, i) => {
-    const esempi = r.esempi && r.esempi.length
-      ? `<ul class="ruolo-esempi">${r.esempi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
+    // Produzioni reali e competenze generiche restano due elenchi distinti,
+    // ognuno con la sua etichetta: mescolati, i nomi veri perdono peso
+    const elenco = (etichetta, voci) => voci && voci.length
+      ? `<p class="ruolo-etichetta">${etichetta}</p>
+         <ul class="ruolo-esempi">${voci.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
       : '';
+    const esempi = elenco('Produzioni', r.esempi) + elenco('Competenze', r.competenze);
     const foto = r.foto && r.foto.length
       ? `<div class="ruolo-foto">${r.foto.map((f) => `
           <figure class="ruolo-scatto">

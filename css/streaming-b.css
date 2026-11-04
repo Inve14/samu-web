@@ -195,10 +195,21 @@
   line-height: 1.6;
 }
 
-.cine-esempi {
+.cine-elenco {
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
   border-top: 1px solid rgba(242, 242, 240, 0.18);
+}
+
+.cine-etichetta {
+  margin-bottom: 0.3rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.cine-esempi {
   list-style: none;
   font-size: 0.7rem;
   letter-spacing: 0.18em;

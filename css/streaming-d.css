@@ -133,6 +133,10 @@
   border-top: 1px solid #2c2c33;
 }
 
+.riv-crediti + .riv-crediti {
+  margin-top: var(--space-sm);
+}
+
 .riv-crediti p:last-child {
   margin-top: 0.5rem;
   font-size: 0.85rem;

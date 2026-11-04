@@ -46,9 +46,14 @@
          </div>`
       : '';
 
-    const esempi = r.esempi && r.esempi.length
-      ? `<ul class="cine-esempi">${r.esempi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
+    // Produzioni reali e competenze: due elenchi, ognuno con la sua etichetta
+    const elenco = (etichetta, voci) => voci && voci.length
+      ? `<div class="cine-elenco">
+           <p class="cine-etichetta">${etichetta}</p>
+           <ul class="cine-esempi">${voci.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+         </div>`
       : '';
+    const esempi = elenco('Produzioni', r.esempi) + elenco('Competenze', r.competenze);
 
     const pellicola = striscia.length
       ? `<div class="cine-striscia" role="list" aria-label="Altre foto: ${escapeHtml(r.titolo)}">
