@@ -1,0 +1,331 @@
+/* ==========================================================================
+   streaming-d.css — PROTOTIPO, variante D (editoriale) di Streaming.
+   Va con streaming-d.html e js/streaming-d.js; se la variante si scarta si
+   cancellano tutti e tre.
+   ========================================================================== */
+
+/* --- Testata --------------------------------------------------------------- */
+.riv-testata {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(var(--space-md), 5vw, 5rem);
+  align-items: end;
+  padding-bottom: clamp(var(--space-md), 4vw, var(--space-lg));
+  border-bottom: 1px solid #2c2c33;
+}
+
+.riv-testata h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4rem, 13vw, 12.5rem);
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-left: -0.04em;
+}
+
+.riv-sommario > p:first-child {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+  color: #cfcfd4;
+}
+
+.riv-etichetta {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.riv-sommario .riv-etichetta {
+  margin-top: var(--space-md);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #2c2c33;
+}
+
+.riv-sommario ol {
+  list-style: none;
+}
+
+.riv-sommario a {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #1f1f24;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.riv-sommario a span {
+  font-family: var(--font-display);
+  color: var(--color-text-muted);
+}
+
+.riv-sommario a:hover,
+.riv-sommario a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* --- Articolo -------------------------------------------------------------- */
+.riv-articolo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  padding: clamp(var(--space-lg), 8vw, 8rem) 0 0;
+  scroll-margin-top: var(--nav-height);
+}
+
+.riv-testa {
+  grid-column: 1 / span 7;
+  position: relative;
+}
+
+/* Il numero: enorme, solo contorno oro, il titolo ci si appoggia sopra */
+.riv-numero {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 24vw, 22rem);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+  user-select: none;
+}
+
+.riv-titolo {
+  position: relative;
+  margin-top: -0.42em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.riv-testo {
+  grid-column: 9 / span 4;
+  align-self: end;
+  padding-bottom: 0.6rem;
+}
+
+/* Attacco dell'articolo con capolettera */
+.riv-attacco {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+  color: #dcdce0;
+}
+
+.riv-attacco::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  line-height: 0.82;
+  color: var(--color-accent);
+}
+
+.riv-crediti {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid #2c2c33;
+}
+
+.riv-crediti p:last-child {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.riv-crediti span {
+  color: var(--color-accent);
+}
+
+/* Ruoli pari: numero e titolo a destra, testo a sinistra */
+.riv-articolo--specchio .riv-testa {
+  grid-column: 6 / span 7;
+  grid-row: 1;
+  text-align: right;
+}
+
+.riv-articolo--specchio .riv-testo {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+/* --- Collage sfalsato ------------------------------------------------------- */
+/* Due colonne di larghezza diversa (57% e 36%, come in js/streaming-d.js),
+   la stretta parte più in basso. Niente ritagli: altezza naturale. */
+.riv-collage {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: clamp(var(--space-md), 5vw, 5rem);
+}
+
+.riv-articolo--specchio .riv-collage {
+  flex-direction: row-reverse;
+}
+
+.riv-colonna {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-md), 4.5vw, 4.5rem);
+}
+
+.riv-colonna--larga { width: 57%; }
+.riv-colonna--stretta { width: 36%; margin-top: clamp(4rem, 12vw, 11rem); }
+
+.riv-foto {
+  margin: 0;
+}
+
+.riv-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Proporzione dichiarata (le foto sono 16:9 o 9:16): le foto caricate in
+     differita non spostano la pagina, e i salti dal sommario restano giusti.
+     Una foto con altra proporzione verrebbe appena rifilata, non deformata. */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.riv-foto.is-verticale img {
+  aspect-ratio: 9 / 16;
+}
+
+/* Variazioni di misura e rientro: l'occhio non trova mai la stessa riga */
+.riv-colonna--larga .riv-foto--2 { width: 80%; margin-left: auto; }
+.riv-colonna--larga .riv-foto--3 { width: 90%; margin-left: 4%; }
+.riv-colonna--stretta .riv-foto--2 { width: 84%; }
+.riv-colonna--stretta .riv-foto.is-verticale { width: 75%; margin-left: auto; }
+
+.riv-articolo--specchio .riv-colonna--larga .riv-foto--2 { margin-left: 0; }
+.riv-articolo--specchio .riv-colonna--stretta .riv-foto--2,
+.riv-articolo--specchio .riv-colonna--stretta .riv-foto.is-verticale { margin-left: auto; }
+
+.riv-foto figcaption {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.riv-foto figcaption span {
+  color: var(--color-accent);
+}
+
+/* --- Ruolo senza foto ------------------------------------------------------- */
+/* Solo tipografia: il filetto chiude l'articolo come in fondo a una pagina */
+.riv-articolo--senza-foto {
+  padding-bottom: var(--space-lg);
+}
+
+.riv-articolo--senza-foto::after {
+  content: '';
+  grid-column: 1 / -1;
+  height: 1px;
+  margin-top: var(--space-lg);
+  background: #2c2c33;
+}
+
+/* --- Comparsa (solo se il movimento è ammesso, vedi js) -------------------- */
+.riv-anima .riv-testa,
+.riv-anima .riv-testo,
+.riv-anima .riv-foto {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.riv-anima .riv-testo { transition-delay: 0.15s; }
+
+.riv-anima .is-visibile {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Tablet ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .riv-testata {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .riv-testa,
+  .riv-articolo--specchio .riv-testa {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .riv-testo,
+  .riv-articolo--specchio .riv-testo {
+    grid-column: 2 / -1;
+    grid-row: auto;
+    margin-top: var(--space-md);
+  }
+
+  .riv-articolo--specchio .riv-testo {
+    grid-column: 1 / span 11;
+  }
+}
+
+/* --- Telefono: una colonna a zig-zag, nell'ordine del dataset -------------- */
+@media (max-width: 600px) {
+  .riv-numero {
+    font-size: clamp(7rem, 42vw, 10rem);
+  }
+
+  .riv-titolo {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+
+  .riv-testo,
+  .riv-articolo--specchio .riv-testo {
+    grid-column: 1 / -1;
+  }
+
+  .riv-collage,
+  .riv-articolo--specchio .riv-collage {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .riv-colonna {
+    display: contents;
+  }
+
+  .riv-foto,
+  .riv-colonna .riv-foto--2,
+  .riv-colonna .riv-foto--3 {
+    width: 86%;
+  }
+
+  /* Annulla i rientri del collage a due colonne (selettore più forte di
+     quelli dello specchio) */
+  .riv-articolo .riv-collage .riv-colonna .riv-foto {
+    margin-left: 0;
+  }
+
+  .riv-foto.is-verticale,
+  .riv-colonna--stretta .riv-foto.is-verticale {
+    width: 64%;
+  }
+
+  /* Zig-zag: una a sinistra, una a destra, nell'ordine del dataset */
+  .riv-foto {
+    align-self: flex-start;
+  }
+
+  .riv-foto.is-destra {
+    align-self: flex-end;
+  }
+}
