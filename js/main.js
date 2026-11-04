@@ -354,6 +354,9 @@ function initStreaming() {
   const root = document.getElementById('stream-ruoli');
   if (!root || typeof STREAM_DATA === 'undefined') return;
 
+  const intro = document.getElementById('stream-intro');
+  if (intro && typeof STREAM_INTRO !== 'undefined') intro.textContent = STREAM_INTRO;
+
   root.innerHTML = STREAM_DATA.map((r, i) => {
     const esempi = r.esempi && r.esempi.length
       ? `<ul class="ruolo-esempi">${r.esempi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`

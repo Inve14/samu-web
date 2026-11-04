@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- PROTOTIPO, da togliere con la riga delle varianti -->
+  <link rel="stylesheet" href="css/varianti-prototipo.css">
   <!-- Favicon: logo su fondo pieno --color-bg, leggibile su tema chiaro e scuro (vedi PROGRESS.md) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
@@ -42,9 +44,20 @@
   </header>
 
   <main class="page-content">
+    <!-- PROTOTIPO — DA TOGLIERE quando si sceglie la variante definitiva di
+         Streaming: riga per saltare fra le impaginazioni A/B/C/D, con il suo
+         foglio css/varianti-prototipo.css (vedi PROGRESS.md). -->
+    <nav class="varianti-proto" aria-label="Varianti di impaginazione">
+      <span class="vp-etichetta">Variante</span>
+      <a href="streaming.html" aria-current="page" title="A — testo e foto alternati">A<span class="vp-nome">Alternata</span></a>
+      <a href="streaming-b.html" title="B — cinematografica">B<span class="vp-nome">Cinematografica</span></a>
+      <a href="streaming-c.html" title="C — indice fisso">C<span class="vp-nome">Indice fisso</span></a>
+      <a href="streaming-d.html" title="D — editoriale">D<span class="vp-nome">Editoriale</span></a>
+    </nav>
+
     <div class="page-heading">
       <h1>Streaming</h1>
-      <p>Produzioni live: regia, riprese multicamera e invio del segnale, dall'evento aziendale allo sport.</p>
+      <p id="stream-intro"></p>
     </div>
 
     <!-- Un blocco per ruolo, generato da STREAM_DATA (js/video-data.js):
@@ -59,16 +72,5 @@
 
   <script src="js/video-data.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    document.getElementById('video-grid').innerHTML = STREAM_DATA.map((v) => `
-      <a class="video-card" href="streaming-watch.html?v=${v.id}">
-        ${videoThumbHtml(v)}
-        <div class="video-info">
-          <div class="video-title">${escapeHtml(v.titolo)}</div>
-          <div class="video-meta">${escapeHtml(v.canale)} · ${escapeHtml(v.durata)}</div>
-        </div>
-      </a>
-    `).join('');
-  </script>
 </body>
 </html>
