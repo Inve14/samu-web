@@ -5,18 +5,46 @@ qualsiasi sessione futura (anche senza contesto) può riprendere da qui.
 
 ## Come avviare il progetto in locale
 
+> ### ⚠️ PRIMA DI TUTTO: il server di prova può far sembrare rotti i video
+>
+> **Il sintomo**: ogni pagina di riproduzione dice "Video non trovato".
+> **Non è un bug del sito**: è il server di sviluppo. Su Vercel non succede.
+> Ci abbiamo perso parecchio tempo, quindi:
+>
+> - **`python3 -m http.server` non supporta le richieste Range**: a una
+>   richiesta `Range: bytes=0-99` risponde `200` con il file intero invece di
+>   `206`. Sui video locali (`assets/video/`) lo spostamento sulla timeline non
+>   funziona. Le pagine con i parametri invece funzionano.
+> - **`npx serve` le Range le supporta** (risponde `206`), **ma di default
+>   accorcia gli indirizzi**: `video-watch.html?v=1&cat=eventi` viene
+>   rimandato con un 301 a `/video-watch` **senza la query string**, cioè
+>   senza il dato che dice alla pagina quale video mostrare. Da qui "Video non
+>   trovato".
+> - **Comando giusto** (dalla root del progetto):
+>
+>   ```bash
+>   echo '{"cleanUrls": false}' > /tmp/serve.json && npx serve -l 8000 -c /tmp/serve.json
+>   ```
+>
+>   Verificato con `serve` 14.2.6: `video-watch.html?v=1&cat=eventi` risponde
+>   `200` senza rinvii, e i video locali rispondono `206` alle richieste Range.
+>   **`npx serve -l 8000 --no-clean-urls` NON funziona**: quell'opzione non
+>   esiste e `serve` si ferma subito con "unknown or unexpected option". I clean
+>   URL si spengono solo da `serve.json`. Il file sta fuori dal repo di
+>   proposito, così non finisce online.
+> - **Chrome memorizza quei rinvii in modo permanente** (è un 301): anche dopo
+>   aver cambiato comando, il browser continua a rimandare `….html` all'indirizzo
+>   corto. Con `cleanUrls: false` l'indirizzo corto dà addirittura 404 (è
+>   successo anche con `streaming.html` → `/streaming`). **Se il sintomo
+>   resta, prova in una finestra in incognito**, oppure svuota la cache del sito.
+
 Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 
 - **Opzione 1**: aprire direttamente `index.html` nel browser (doppio click).
-- **Opzione 2** (consigliata): live server, es. `python3 -m http.server 8000`
-  dalla root del progetto e aprire `http://localhost:8000`, oppure l'estensione
-  Live Server di VS Code.
-- **Attenzione con `npx serve`**: di default fa i "clean URL" e reindirizza
-  `video-watch.html?v=12&cat=sport` a `/video-watch` **perdendo la query
-  string**, quindi ogni pagina di riproduzione mostra il primo video. È un
-  comportamento del server di sviluppo, non del sito (Vercel non ha un
-  `vercel.json` con `cleanUrls`). Per i test: `npx serve -l 8000 -c <file>` con
-  un `serve.json` fuori dal repo che contiene `{"cleanUrls": false}`.
+- **Opzione 2** (consigliata): il comando `npx serve` qui sopra, e aprire
+  `http://localhost:8000`. `python3 -m http.server 8000` va bene per tutto
+  tranne lo scorrimento dei video locali (l'estensione Live Server di VS Code
+  non è stata provata su questo punto).
 
 ## Stato attuale
 
@@ -1796,10 +1824,67 @@ questo schermo non arriva a 1440×900).
 - **Non verificato**: Safari e Firefox, un telefono vero, la preferenza di
   movimento ridotto impostata davvero dal sistema (solo simulata).
 
-**Nota sul server di sviluppo**: Chrome può aver memorizzato un redirect
-permanente `streaming.html → /streaming` da un `npx serve` con i clean URL; se
-poi si avvia il server con `cleanUrls: false`, `/streaming` dà 404. Non è un
-problema del sito: con `npx serve -l 8000` normale tutte le pagine si aprono.
+**Nota sul server di sviluppo**: vedi l'avviso in cima, "Come avviare il
+progetto in locale" — è lo stesso rinvio permanente memorizzato da Chrome.
+
+## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
+
+### VIDEO_DATA corrisponde alla lista ufficiale
+
+Confronto voce per voce, fatto con uno script, fra `VIDEO_DATA` e la lista
+del cliente: **17 video su 17**, stessi id YouTube, stesse categorie e
+sottogruppi (Eventi Aziendali 4 e Pubblici 2, Rugby 7, Calcio 3, Matrimoni 1),
+verticali dove il documento dice Short. Nessuno manca, nessuno è di troppo,
+nessun id è doppio. I tre di calcio hanno `canale: 'AC Milan'` e la
+descrizione col segnaposto "RUOLO DA CONFERMARE", che resta.
+
+Le **uniche differenze sono nei titoli**: il dataset è più ricco del documento
+(date, risultati, "Hellas"). Vengono dai titoli su YouTube, controllati con
+l'oEmbed pubblico: per esempio "AU vs PIACENZA 13 10 2024", "AC Milan 3-0
+Hellas Verona". Non è stato cambiato nulla.
+
+### I cinque video "BLOCCATO" non si vedono, neanche su YouTube
+
+AU vs Piacenza (`-2qaXyOJheM`), AU vs Lecco (`mAFzy_zPfL8`), CUS vs AU
+(`BF8hiFUey-Y`), Education and Sport Day 1 (`NkFm30vPViY`) e Day 2
+(`NTZT6TC8wmw`) restano nel dataset, come chiesto dal cliente. Ma, provato in
+Chrome il 4 novembre:
+
+- nella pagina di riproduzione l'embed mostra **"Video unavailable — This
+  video is not available"**;
+- **anche aprendoli direttamente su youtube.com** la pagina dice "Video
+  unavailable". Sono tutti "Non in elenco";
+- per controllo, AU vs CUS e AU vs Settimo Torinese, stesso canale e stesso
+  tipo, si caricano regolarmente.
+
+YouTube non dice il motivo. L'oEmbed risponde normalmente, quindi i video non
+sono stati cancellati né resi privati. La riproduzione è bloccata, almeno
+dall'Italia e con l'account usato per la prova. **Un link "guardalo su
+YouTube" non risolverebbe**: porta a una pagina che non parte nemmeno lei.
+Per questo il riquadro **non è stato cambiato**. Va deciso cosa mostrare (vedi
+"Prossimi passi") e va chiesto a Samuele perché YouTube li blocca.
+
+### Esempi dei ruoli: nomi veri al posto delle categorie
+
+In `STREAM_DATA` gli `esempi` di Operatore Video e Operatore PTZ venivano dallo
+schema grafico ed erano categorie generiche. Ora sono quelli del documento:
+
+- **Operatore Video**: Studio Champions League Prime, Eventi
+- **Operatore PTZ**: Corriere della Sera / Corriere della Salute, Evento Bracco
+
+Le categorie generiche non sono sparite: sono nel nuovo campo **`competenze`**
+(Operatore Video: camere broadcast e da studio, produzione TV e show, live
+event e corporate; Operatore PTZ: setup IP / Visca, produzioni live, eventi e
+sport). Tutte e quattro le varianti mostrano i due elenchi separati, ognuno con
+la sua etichetta, "Produzioni" e "Competenze": mescolati, i nomi veri
+perderebbero peso. Per questo A ha ora le due etichette sopra gli elenchi. Regia e
+Operatore vMix non hanno `competenze`, quindi mostrano solo "Produzioni".
+
+Da sapere: per **Operatore Video le competenze ripetono quasi alla lettera la
+descrizione** ("camere broadcast", "produzioni in studio e broadcast TV",
+"eventi live"). Per Operatore PTZ invece aggiungono informazioni (IP / Visca)
+che la descrizione non ha. Se la ripetizione disturba, basta togliere il campo
+`competenze` da Operatore Video.
 
 ## Barra di navigazione nuova (tutte le pagine)
 
@@ -2213,6 +2298,10 @@ nella riga social delle pagine a pannelli.
 
 ## Prossimi passi
 
+0. **Video "BLOCCATO"** (AU vs Piacenza, AU vs Lecco, CUS vs AU, Education and
+   Sport Day 1 e 2): non si riproducono né nell'embed né su YouTube. Va deciso
+   cosa mostra la loro pagina e va chiesto a Samuele il motivo del blocco —
+   vedi "Video e ruoli: verifica sul documento del cliente".
 1. Ricevere le foto mancanti (Brand, Gala, Calcio, Pallavolo) e inserirle con la
    stessa pipeline usata per le altre categorie (vedi "Immagini reali inserite").
 2. ~~Pubblicare i video~~ — fatto: tutti e 13 su YouTube. Per aggiungerne
