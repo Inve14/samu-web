@@ -88,6 +88,9 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Nuovo Instagram `@sc.fotoevideo`**, **nome in home come blocco unico** in
   Anton e **"Fotografo, Videomaker e Regia"** — vedi "Nuovo Instagram, nome in home
   a blocco unico, «Regia»"
+- [ ] **Streaming: scegliere UNA fra quattro impaginazioni** (A, B, C, D) e
+  buttare le altre — sono prototipi, vedi "Streaming: quattro varianti di
+  impaginazione da ridurre a una"
 - [ ] Contenuti reali di Streaming (struttura pronta, ma
   `immagini/PORTFOLIO/STREAMING/` è ancora **vuota**: nessun file arrivato)
 - [ ] **Video online**: i `.mp4` esistono solo in locale (esclusi dal repo), quindi
@@ -1708,6 +1711,95 @@ non si era ancora sincronizzata sul Mac al momento dell'inserimento. Il blocco
 si impagina a tutta larghezza invece di lasciare un buco; quando la cartella
 compare, stessa pipeline e si aggiungono al dataset.
 
+
+## Streaming: quattro varianti di impaginazione da ridurre a una
+
+> **PROTOTIPI.** `streaming-b.html`, `streaming-c.html` e `streaming-d.html`
+> esistono solo per scegliere, guardandole una dopo l'altra, come impaginare
+> la pagina Streaming. Scelta fatta, **ne resta una sola** e si toglie la riga
+> di confronto (vedi sotto, "Come si chiude il prototipo").
+
+La pagina `streaming.html` di prima resta intatta ed è la **variante A**, il
+riferimento approvato dal cliente. Accanto ce ne sono tre che fanno leggere la
+pagina in modo diverso, non tre colori della stessa idea:
+
+| | Pagina | Idea | Cosa la distingue |
+|---|---|---|---|
+| **A** | `streaming.html` | Alternata (approvata) | Testo da una parte e griglia di foto dall'altra, lati alternati. Sobria e compatta |
+| **B** | `streaming-b.html` | Cinematografica | Apertura come i titoli di testa; ogni ruolo è una fascia **alta quanto lo schermo** con la prima foto come sfondo, titolo enorme sovrapposto, testo in una colonna stretta, e un **mirino** disegnato (angoli, spia oro). Le altre foto scorrono in una striscia sotto, come una pellicola. È la più d'impatto, ma la più lunga da scorrere |
+| **C** | `streaming-c.html` | Indice fisso | A sinistra i quattro ruoli **restano fermi** mentre si scorre: si accende quello che si sta leggendo e una barra oro ne segna l'avanzamento. A destra ogni ruolo è una scheda tecnica (descrizione, produzioni, materiale su filetti) con una griglia di foto composta. Sotto i 900px l'indice diventa una barra fissa sotto il menu. La più "da studio", la più ordinata |
+| **D** | `streaming-d.html` | Editoriale | Testata da rivista con sommario; ogni ruolo si apre con il **numero enorme 01-04** a contorno oro su cui si appoggia il titolo, capolettera, produzioni come crediti; foto in un **collage sfalsato** su due colonne di larghezza diversa, specchiato a ruoli alterni. La più tipografica |
+
+### Regole comuni
+
+- **Un solo dataset.** Tutte leggono `STREAM_DATA` in `js/video-data.js`;
+  nell'HTML non c'è nessun testo dei ruoli. Campi aggiunti per le varianti:
+  `breve` (nome corto per l'indice di C su telefono), e per ogni foto
+  `verticale: true` e `fuoco` (il punto da tenere quando la foto viene
+  ritagliata, valore di `object-position`, scelto guardando le foto una per
+  una). La frase sotto il titolo è diventata `STREAM_INTRO`, letta anche da A.
+- **Ogni variante ha i suoi tre file**: `streaming-x.html`,
+  `css/streaming-x.css`, `js/streaming-x.js`, un commit ciascuna. `style.css` e
+  `main.js` non sono toccati, se non per `STREAM_INTRO` in `initStreaming()`.
+- **Ruolo senza foto (oggi Operatore PTZ)**: A lo mette a tutta larghezza; B
+  ne fa una fascia scura con il mirino e la griglia dei terzi; C mostra solo
+  la scheda di testo; D fa un'apertura solo tipografica chiusa da un filetto.
+  Nessuna lascia un buco. Quando arrivano le 5 foto, basta il dataset.
+- **Foto verticali (2 su 14)**: B e D non ritagliano mai (B: striscia ad
+  altezza fissa e larghezza naturale; D: proporzione naturale, verticali nella
+  colonna stretta). C le mette accanto alla foto d'apertura a tutta altezza,
+  ritagliate sul `fuoco`. B e D dichiarano la proporzione (16:9 o 9:16, quella
+  vera delle foto) perché il caricamento differito non sposti la pagina —
+  altrimenti i salti dal sommario finivano nel punto sbagliato.
+- **Movimento**: B (comparsa e zoom lento dello sfondo) e D (comparsa) animano
+  solo se `prefers-reduced-motion` non è `reduce`; il JS non aggiunge nemmeno
+  le classi. C non ha animazioni, solo lo stato dell'indice.
+- Le tre varianti hanno `<meta name="robots" content="noindex">`.
+
+### Bozze in evidenza
+
+Le descrizioni di **Regia** e **Operatore vMix** restano bozze
+(`bozza: true`), non riscritte. Pesano di più in **D**, dove la descrizione è
+il testo più grande dopo i titoli, con il capolettera, e in **B**, dove è
+l'unico testo sopra la foto a tutto schermo. Se si sceglie una delle due, vanno
+fatte correggere a Samuele prima di pubblicare.
+
+### Come si chiude il prototipo
+
+1. Si tiene la variante scelta. Se non è A, il suo HTML prende il posto di
+   `streaming.html` (link del menu, pannello di `lavoro.html` e breadcrumb
+   puntano lì) e si toglie il suo `noindex`.
+2. Si cancellano le altre: i loro tre file ciascuna (e, se A non è la scelta,
+   le regole `.ruolo*` in `style.css` e `initStreaming()` in `main.js`).
+3. Si toglie l'impalcatura: `css/varianti-prototipo.css`, il `<link>` che lo
+   carica e il blocco `<nav class="varianti-proto">`, tutti marcati con un
+   commento "PROTOTIPO — DA TOGLIERE".
+
+### Verifiche fatte in browser (Chrome, `npx serve -l 8000`)
+
+Misure esatte con iframe di 1440×900 e 375×800 (la finestra di Chrome su
+questo schermo non arriva a 1440×900).
+
+- **Link fra varianti**: giro completo A → B → C → D → A con click veri; in
+  ognuna è evidenziata la lettera giusta.
+- **Console**: nessun errore al caricamento in nessuna delle quattro (il
+  lettore della console è stato provato con un errore finto, che ha catturato).
+- **Immagini**: 14 foto per pagina, caricate tutte, nessuna rotta.
+- **Scroll orizzontale**: nessuno a 1440 e a 375 (C anche a 820 e 700, dove la
+  barra dell'indice esce dai margini della pagina).
+- **Ruolo senza foto**: guardato in tutte e quattro, a entrambe le misure.
+- **C**: l'indice accende il ruolo giusto scorrendo e dopo un click (anche
+  sull'ultimo, che è corto: verso il fondo la linea di lettura scende).
+- **Movimento ridotto**: simulato sostituendo `matchMedia` nella pagina — in B
+  e D niente classi di animazione e nessun elemento trasparente; senza la
+  simulazione le animazioni partono (controprova).
+- **Non verificato**: Safari e Firefox, un telefono vero, la preferenza di
+  movimento ridotto impostata davvero dal sistema (solo simulata).
+
+**Nota sul server di sviluppo**: Chrome può aver memorizzato un redirect
+permanente `streaming.html → /streaming` da un `npx serve` con i clean URL; se
+poi si avvia il server con `cleanUrls: false`, `/streaming` dà 404. Non è un
+problema del sito: con `npx serve -l 8000` normale tutte le pagine si aprono.
 
 ## Barra di navigazione nuova (tutte le pagine)
 
