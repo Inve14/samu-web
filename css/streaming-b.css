@@ -274,8 +274,16 @@
   display: block;
   height: clamp(9rem, 15vw, 13.5rem);
   width: auto;
+  /* Proporzione dichiarata: la striscia non cambia misura mentre le foto
+     arrivano (sono tutte 16:9 o 9:16) */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: var(--radius);
   transition: transform var(--transition-fast);
+}
+
+.cine-fotogramma.is-verticale img {
+  aspect-ratio: 9 / 16;
 }
 
 .cine-fotogramma:hover img {
