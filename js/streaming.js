@@ -1,5 +1,6 @@
 /* ==========================================================================
-   streaming-b.js — PROTOTIPO, variante B (cinematografica) di Streaming.
+   streaming.js — impaginazione cinematografica della pagina Streaming
+   (era la variante B del prototipo, scelta da Samuele).
 
    Ogni ruolo di STREAM_DATA diventa una fascia alta quanto lo schermo: la
    prima foto del ruolo fa da sfondo, il titolo ci sta sopra in grande e il

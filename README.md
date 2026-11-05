@@ -18,15 +18,17 @@ index.html          landing con pannelli verticali + splash screen
 chi-sono.html       bio
 lavoro.html         hub: Foto / Streaming / Video
 ├── foto.html       Celebrazioni / Eventi / Programmi TV / Sport
-├── streaming.html  griglia + streaming-watch.html
+├── streaming.html  i quattro ruoli (Regia, Operatore Video, vMix, PTZ)
 └── video.html      Eventi / Matrimoni / Sport
     └── video-eventi.html, video-matrimoni.html, video-sport.html
                     gallerie → video-watch.html
 
 css/style.css       tutto lo stile, variabili di tema in :root
+css/streaming.css   stile della sola pagina streaming.html
 js/panels.js        pannelli verticali: crossfade in hover, transizioni tra pagine
 js/splash.js        splash della home, con volo FLIP del logo verso la nav
 js/main.js          menu mobile, lightbox, form contatti, helper video
+js/streaming.js     impaginazione di streaming.html da STREAM_DATA
 js/video-data.js    dataset dei contenuti video
 assets/             foto ottimizzate per il web, miniature, logo, favicon
 ```

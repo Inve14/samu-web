@@ -116,9 +116,9 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Nuovo Instagram `@sc.fotoevideo`**, **nome in home come blocco unico** in
   Anton e **"Fotografo, Videomaker e Regia"** — vedi "Nuovo Instagram, nome in home
   a blocco unico, «Regia»"
-- [ ] **Streaming: scegliere UNA fra quattro impaginazioni** (A, B, C, D) e
-  buttare le altre — sono prototipi, vedi "Streaming: quattro varianti di
-  impaginazione da ridurre a una"
+- [x] **Streaming: scelta la variante B** (cinematografica), ora è
+  `streaming.html`; A, C e D e la riga di confronto sono state rimosse — vedi
+  "Streaming: scelta la variante B"
 - [ ] Contenuti reali di Streaming (struttura pronta, ma
   `immagini/PORTFOLIO/STREAMING/` è ancora **vuota**: nessun file arrivato)
 - [ ] **Video online**: i `.mp4` esistono solo in locale (esclusi dal repo), quindi
@@ -139,8 +139,8 @@ lavoro.html                     → 3 pannelli: Foto | Streaming | Video
 │   ├── eventi.html             → galleria diretta (come programmi-tv.html)
 │   ├── programmi-tv.html       → galleria diretta
 │   └── sport.html              → galleria diretta (come programmi-tv.html)
-├── streaming.html               → griglia stile YouTube/Twitch (in costruzione lato contenuti)
-│   └── streaming-watch.html     → pagina di riproduzione (?v=ID)
+├── streaming.html               → i quattro ruoli, impaginazione cinematografica (ex variante B)
+│   └── streaming-watch.html     → non collegata da nessuna pagina, oggi rotta (vedi "Streaming: scelta la variante B")
 └── video.html                   → 3 pannelli: Eventi | Matrimoni | Sport (come foto.html)
     ├── video-eventi.html        → galleria dei video 'eventi' (6)
     ├── video-matrimoni.html     → galleria dei video 'matrimoni' (1)
@@ -165,7 +165,7 @@ Video (con le 3 categorie annidate).
 |---|---|
 | `index.html` | Landing: hero col nome + 3 pannelli (Chi Sono / Il Mio Lavoro / Contattami) — foto reali; crossfade su Chi Sono e Contattami, collage a scorrimento continuo (`panel--scroll`) su Il Mio Lavoro |
 | `chi-sono.html` | Pagina statica bio: ritratto reale (`assets/foto/chi-sono/profilo.jpg`) a sinistra, testo a destra |
-| `lavoro.html` | Hub, 3 pannelli: Foto (foto reali) / Streaming (placeholder) / Video (fotogrammi reali) |
+| `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
 | `celebrazioni.html` | 2 pannelli con foto reali: Matrimoni / Feste Private |
 | `eventi.html` | Galleria diretta — 50 foto reali (ex Aziendali/Brand/Gala unite) |
@@ -173,8 +173,8 @@ Video (con le 3 categorie annidate).
 | `programmi-tv.html` | Galleria — 17 foto reali |
 | `celebrazioni-matrimoni.html` | Galleria — 47 foto reali |
 | `celebrazioni-feste-private.html` | Galleria — 28 foto reali |
-| `streaming.html` | Griglia stile YouTube/Twitch, 10 card placeholder (dati da `js/video-data.js`) |
-| `streaming-watch.html` | Pagina di riproduzione streaming (player placeholder + correlati), legge `?v=ID` |
+| `streaming.html` | I quattro ruoli di Streaming (Regia, Operatore Video, vMix, PTZ), impaginazione cinematografica: una fascia a tutto schermo per ruolo. Contenuti da `STREAM_DATA`, impaginati da `js/streaming.js`, stile in `css/streaming.css` |
+| `streaming-watch.html` | Vecchia pagina di riproduzione streaming: **nessuna pagina ci punta** e legge da `STREAM_DATA` campi che non esistono più (`id`, `canale`, `durata`) — mostra "undefined · undefined". Da decidere se toglierla |
 | `video.html` | 3 pannelli come `foto.html`: Eventi / Matrimoni / Sport, con i fotogrammi di copertina di ogni categoria |
 | `video-eventi.html` | Galleria masonry video — 6 video (generata da `VIDEO_DATA`) |
 | `video-matrimoni.html` | Galleria masonry video — 1 video (generata da `VIDEO_DATA`) |
@@ -182,6 +182,8 @@ Video (con le 3 categorie annidate).
 | `video-watch.html` | Pagina di riproduzione video: **`<video controls>` reale** + correlati, legge `?v=ID&cat=CATEGORIA`; breadcrumb "Lavoro / Video / Categoria / Titolo" |
 | `contattami.html` | Form contatti (mailto:) + email/Instagram/LinkedIn |
 | `css/style.css` | Tutto lo stile; variabili tema in `:root` in cima al file |
+| `css/streaming.css` | Stile della sola pagina `streaming.html` (fasce dei ruoli, mirino, striscia di foto) |
+| `js/streaming.js` | Impaginazione di `streaming.html` a partire da `STREAM_DATA` e `STREAM_INTRO` |
 | `js/panels.js` | `initVerticalPanels()`: crossfade slide solo-hover, collage `panel--scroll`, inquadratura per foto e `data-src` in `data-images`, transizioni animate tra pagine a pannelli |
 | `js/main.js` | Menu hamburger overlay, breadcrumb adattivo (`initBreadcrumb`), lightbox galleria, form mailto, gallerie video (`initVideoGallery`) — tutto in auto-init su DOMContentLoaded — + helper condivisi delle sezioni video (`escapeHtml`, `videoThumbHtml`, `videoPlayerHtml`) |
 | `js/splash.js` | Splash screen di benvenuto (incluso solo in `index.html`); anima il logo dallo splash alla nav (FLIP) all'uscita |
@@ -1742,6 +1744,11 @@ compare, stessa pipeline e si aggiungono al dataset.
 
 ## Streaming: quattro varianti di impaginazione da ridurre a una
 
+> **CHIUSO il 5 novembre 2026**: Samuele ha scelto la **B**. Le altre sono
+> state rimosse, vedi "Streaming: scelta la variante B" subito sotto. Questa
+> sezione resta come storia della scelta: i file che nomina non esistono più
+> (recuperabili dalla storia di git, commit precedenti a quello della scelta).
+
 > **PROTOTIPI.** `streaming-b.html`, `streaming-c.html` e `streaming-d.html`
 > esistono solo per scegliere, guardandole una dopo l'altra, come impaginare
 > la pagina Streaming. Scelta fatta, **ne resta una sola** e si toglie la riga
@@ -1826,6 +1833,67 @@ questo schermo non arriva a 1440×900).
 
 **Nota sul server di sviluppo**: vedi l'avviso in cima, "Come avviare il
 progetto in locale" — è lo stesso rinvio permanente memorizzato da Chrome.
+
+## Streaming: scelta la variante B (5 novembre 2026)
+
+Samuele ha scelto la **variante B, cinematografica**. Il prototipo è chiuso
+come previsto in "Come si chiude il prototipo":
+
+- **`streaming-b.html` è diventata `streaming.html`**, stesso nome di prima
+  perché menu, pannello di `lavoro.html` e breadcrumb puntano lì. Tolti il
+  `noindex` e i commenti "PROTOTIPO". I suoi file sono stati rinominati senza
+  lettera: `css/streaming.css` e `js/streaming.js`.
+- **Rimosse con `git rm`** (recuperabili dalla storia): la vecchia
+  `streaming.html` (variante A), `streaming-c.html`, `streaming-d.html`,
+  `css/streaming-c.css`, `css/streaming-d.css`, `js/streaming-c.js`,
+  `js/streaming-d.js` e `css/varianti-prototipo.css`, con il suo `<link>` e la
+  riga `<nav class="varianti-proto">` (anche le due regole
+  `.cine > .varianti-proto` dentro il CSS di B).
+- **Codice della variante A rimosso**: le regole `.ruolo*` in `style.css` e
+  `initStreaming()` in `main.js` (con la sua chiamata all'avvio).
+  `streaming-watch.html` non le usava: non ha `#stream-ruoli` né classi
+  `.ruolo`. B imposta da sola la frase `STREAM_INTRO`.
+- **Pannello Streaming di `lavoro.html` con le foto**: 5 foto orizzontali di
+  lavorazione (2 Regia, 1 Operatore Video, 2 Operatore vMix) in `data-images`,
+  crossfade come gli altri pannelli. Tolti la nota "Contenuti in arrivo", il
+  commento "sezione in costruzione" e la regola `.panel-note` in `style.css`,
+  rimasta senza uso. Il ripiego a slide grigie di `panels.js` resta, per un
+  pannello nuovo ancora senza foto.
+- **Pannello Video di `lavoro.html`**: ora si apre su una sportiva,
+  `au-settimo-torinese.jpg`, poi matrimonio Claudia e Ivan, video emozionale,
+  festa 50 anni MIAR, Day 1. AU vs Piacenza è uscito dalla rotazione per
+  tenerne cinque. Il poster di Settimo è verticale (720×1280): il ritaglio
+  centrato andava bene su desktop, ma nella striscia bassa del telefono
+  (343×180) tagliava le teste dei giocatori. Ha quindi l'inquadratura
+  `center 40%` in `data-images`, la stessa sintassi del pannello Chi Sono:
+  così le teste restano dentro sia su telefono sia su desktop. Le alternative
+  `au-cus-30-marzo.jpg` e `cus-vs-au-08-12-2024.jpg` non sono servite.
+
+### Da sapere: `streaming-watch.html` è rotta, ma da prima
+
+Nessuna pagina ci punta più e legge da `STREAM_DATA` i campi `id`, `canale` e
+`durata`, che non ci sono più da quando il dataset contiene i ruoli. Aperta
+direttamente mostra il ruolo "Regia" con il sottotitolo "undefined · undefined"
+e nessun correlato. Non dipende dalla rimozione di `initStreaming()`. Va
+deciso se toglierla o rifarla per i ruoli.
+
+### Verifiche fatte (Chrome, `python3 -m http.server 8001`)
+
+- `grep` su tutto il progetto: nessun riferimento residuo a `streaming-b`,
+  `streaming-c`, `streaming-d` o `varianti-prototipo` (escluso questo file e
+  `_to_delete/`). Tutti i `src`, `href` e `data-images` locali delle pagine
+  puntano a file esistenti.
+- **`lavoro.html`**: tre pannelli con foto, nessuna slide grigia; in hover
+  Streaming fa il giro di tutte e 5 le foto. Ritaglio del poster di Settimo
+  controllato a 1360 (normale e in hover), a 1280×720 e a 375 di larghezza.
+- **Home**: Chi Sono (4 foto) e Contattami (5) in dissolvenza; Il Mio Lavoro
+  resta il collage a scorrimento (24 riquadri), come da progetto.
+- **Click sul pannello Streaming** → `streaming.html`: 4 ruoli, 4 voci nel
+  cartello d'apertura, 16 immagini tutte caricate, nessun errore in console,
+  nessuno scroll orizzontale, niente `noindex` e niente riga delle varianti.
+- **Video**: i 17 link delle tre gallerie aprono `video-watch.html` con il
+  player YouTube e nessun "Video non trovato". I cinque "BLOCCATO" restano
+  bloccati da YouTube, come prima.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 
@@ -2285,7 +2353,6 @@ descritta lì prima di collegarle):
 **Streaming** (sostituire l'array `STREAM_DATA` in `js/video-data.js`):
 - 10 voci placeholder per `streaming.html`/`streaming-watch.html`; la cartella
   sorgente `immagini/PORTFOLIO/STREAMING/` è ancora vuota
-- Pannello "Streaming" su `lavoro.html` (badge "Contenuti in arrivo")
 
 > *Nota*: `VIDEO_DATA` **non** è più un placeholder — contiene i 22 video reali
 > con `src` e `poster`. Vedi "Video reali: 22 file inseriti".

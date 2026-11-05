@@ -46,8 +46,8 @@
    Diversa dalle altre sezioni: non è un elenco di contenuti ma di *competenze*,
    ognuna con una descrizione, qualche esempio di produzione e alcune foto di
    lavorazione. Struttura e testi vengono dal documento del cliente; la pagina
-   li impagina come nello schema che ha proposto Samuele (testo a sinistra,
-   foto a destra).
+   streaming.html li impagina con js/streaming.js (una fascia a tutto schermo
+   per ruolo, la prima foto come sfondo e le altre in una striscia sotto).
 
    Campi:
      slug         usato per la cartella delle foto in assets/foto/streaming/
@@ -67,8 +67,8 @@
                   `verticale: true` sulle foto in verticale; `fuoco` è il
                   punto da tenere nell'inquadratura quando la foto viene
                   ritagliata (valore di object-position, es. '65% 50%')   */
-/* Frase di apertura della pagina Streaming, sotto il titolo. Sta qui e non
-   nell'HTML perché la leggono tutte le varianti di impaginazione. */
+/* Frase di apertura della pagina Streaming, sotto il titolo, letta da
+   js/streaming.js: così tutti i testi della pagina stanno nel dataset. */
 const STREAM_INTRO = 'Produzioni live: regia, riprese multicamera e invio del segnale, dall\'evento aziendale allo sport.';
 
 const STREAM_DATA = [

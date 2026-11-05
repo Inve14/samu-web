@@ -564,7 +564,7 @@ body.menu-open .site-nav {
   height: calc(var(--montage-unit) * 2 + var(--montage-gap));
 }
 
-/* Variante placeholder della slide (pannelli senza foto, oggi solo Streaming):
+/* Variante placeholder della slide (pannelli senza data-images; oggi nessuno):
    solo il bordo tratteggiato, nessuna etichetta. */
 .panel-slide.ph {
   border: none;
@@ -621,20 +621,6 @@ body.menu-open .site-nav {
 .panel:hover .panel-title::after,
 .panel:focus-visible .panel-title::after {
   width: 60%;
-}
-
-/* Etichetta "sezione in costruzione" sotto il titolo del pannello (es. Streaming) */
-.panel-note {
-  position: relative;
-  z-index: 2;
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--color-accent);
 }
 
 /* ---------- Riga social sotto i pannelli ---------- */
@@ -977,128 +963,6 @@ body.menu-open .site-nav {
 
 .masonry--video.is-single .video-tile.is-vertical {
   max-width: 400px;
-}
-
-/* === Streaming: un blocco per ruolo ===================================== */
-
-.ruolo {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.9fr);
-  gap: clamp(var(--space-md), 4vw, var(--space-lg));
-  align-items: center;
-  padding: clamp(var(--space-md), 5vw, var(--space-lg)) 0;
-  border-top: 1px solid #1f1f24;
-}
-
-.ruolo:first-child {
-  border-top: none;
-  padding-top: var(--space-sm);
-}
-
-/* A righe alterne il testo passa a destra: evita la colonna monotona */
-.ruolo--invertito .ruolo-testo { order: 2; }
-.ruolo--invertito .ruolo-foto { order: 1; }
-
-/* Ruolo senza foto (oggi PTZ): il testo prende tutta la larghezza */
-.ruolo--solo-testo {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.ruolo--solo-testo .ruolo-testo p {
-  max-width: 70ch;
-}
-
-.ruolo-testo h2 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  margin-bottom: var(--space-sm);
-}
-
-.ruolo-testo p {
-  color: #cfcfd4;
-  max-width: 44ch;
-}
-
-/* Etichetta sopra ciascun elenco: Produzioni (nomi reali) e Competenze */
-.ruolo-etichetta {
-  margin-top: var(--space-md);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.ruolo-esempi {
-  margin-top: 0.4rem;
-  list-style: none;
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-}
-
-.ruolo-esempi li {
-  padding: 0.25rem 0;
-}
-
-.ruolo-esempi li::before {
-  content: '·';
-  margin-right: 0.6rem;
-  color: var(--color-accent);
-}
-
-/* Le foto riempiono la metà larga: riquadri della stessa altezza affiancati,
-   con la didascalia sotto, come nello schema del cliente. Niente mosaico
-   irregolare qui — l'effetto voluto è ordinato e compatto. */
-.ruolo-foto {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-  gap: var(--space-sm);
-}
-
-.ruolo-scatto {
-  margin: 0;
-  min-width: 0;
-}
-
-.ruolo-scatto img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-  border-radius: var(--radius);
-  transition: transform var(--transition-fast);
-}
-
-.ruolo-scatto:hover img {
-  transform: scale(1.02);
-}
-
-.ruolo-scatto figcaption {
-  margin-top: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-@media (max-width: 900px) {
-  .ruolo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
-  }
-  /* Impilati, il testo torna sempre sopra le foto */
-  .ruolo--invertito .ruolo-testo { order: 0; }
-  .ruolo--invertito .ruolo-foto { order: 0; }
-  .ruolo-testo p { max-width: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ruolo-scatto:hover img { transform: none; }
 }
 
 /* Titoletto di sotto-categoria dentro una galleria video (Aziendali/Pubblici,

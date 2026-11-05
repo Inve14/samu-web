@@ -341,50 +341,6 @@ function initVideoGallery() {
       </div>`).join('');
 }
 
-/* Sezione Streaming: un blocco per ruolo (streaming.html).
-
-   Diversa dalle gallerie: non elenca contenuti ma competenze. Ogni ruolo ha un
-   testo e alcune foto di lavorazione, impaginati come nello schema proposto dal
-   cliente — testo a sinistra, foto a destra, alternati per non fare una colonna
-   monotona.
-
-   Un ruolo senza foto (oggi Operatore PTZ, la cui cartella non si era ancora
-   sincronizzata) mostra solo il testo invece di lasciare un buco. */
-function initStreaming() {
-  const root = document.getElementById('stream-ruoli');
-  if (!root || typeof STREAM_DATA === 'undefined') return;
-
-  const intro = document.getElementById('stream-intro');
-  if (intro && typeof STREAM_INTRO !== 'undefined') intro.textContent = STREAM_INTRO;
-
-  root.innerHTML = STREAM_DATA.map((r, i) => {
-    // Produzioni reali e competenze generiche restano due elenchi distinti,
-    // ognuno con la sua etichetta: mescolati, i nomi veri perdono peso
-    const elenco = (etichetta, voci) => voci && voci.length
-      ? `<p class="ruolo-etichetta">${etichetta}</p>
-         <ul class="ruolo-esempi">${voci.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
-      : '';
-    const esempi = elenco('Produzioni', r.esempi) + elenco('Competenze', r.competenze);
-    const foto = r.foto && r.foto.length
-      ? `<div class="ruolo-foto">${r.foto.map((f) => `
-          <figure class="ruolo-scatto">
-            <img src="assets/foto/streaming/${escapeHtml(r.slug)}/${escapeHtml(f.file)}"
-                 alt="${escapeHtml(f.alt)}" loading="lazy">
-            ${f.didascalia ? `<figcaption>${escapeHtml(f.didascalia)}</figcaption>` : ''}
-          </figure>`).join('')}</div>`
-      : '';
-    return `
-      <section class="ruolo${i % 2 ? ' ruolo--invertito' : ''}${foto ? '' : ' ruolo--solo-testo'}">
-        <div class="ruolo-testo">
-          <h2>${escapeHtml(r.titolo)}</h2>
-          <p>${escapeHtml(r.descrizione)}</p>
-          ${esempi}
-        </div>
-        ${foto}
-      </section>`;
-  }).join('');
-}
-
 /* ---------- Avvio ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
@@ -392,5 +348,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initContactForm();
   initVideoGallery();
-  initStreaming();
 });

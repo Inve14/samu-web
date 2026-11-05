@@ -1,17 +1,11 @@
 /* ==========================================================================
-   streaming-b.css — PROTOTIPO, variante B (cinematografica) di Streaming.
-   Va con streaming-b.html e js/streaming-b.js; se la variante si scarta si
-   cancellano tutti e tre.
+   streaming.css — impaginazione cinematografica della pagina Streaming
+   (era la variante B del prototipo, scelta da Samuele). Va con
+   streaming.html e js/streaming.js.
    ========================================================================== */
 
 .cine {
   padding-top: calc(var(--nav-height) + var(--space-md));
-}
-
-.cine > .varianti-proto {
-  max-width: 1400px;
-  margin: 0 auto var(--space-md);
-  padding: 0 var(--space-md);
 }
 
 /* --- Cartello d'apertura -------------------------------------------------- */
@@ -347,10 +341,6 @@
 @media (max-width: 760px) {
   .cine {
     padding-top: calc(var(--nav-height) + var(--space-sm));
-  }
-
-  .cine > .varianti-proto {
-    padding: 0 var(--space-sm);
   }
 
   .cine-apertura {
