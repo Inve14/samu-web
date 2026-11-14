@@ -71,7 +71,7 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] Componente galleria masonry + hover zoom + lightbox (`js/main.js`)
 - [x] 5 pagine galleria, tutte con foto reali — nessun riquadro segnaposto residuo
   nel sito dopo l'unificazione di Sport ed Eventi
-- [x] `chi-sono.html` — bio con ritratto reale
+- [x] `chi-sono.html` — bio con ritratto reale (rifatta: vedi le quattro varianti più sotto)
 - [x] `contattami.html` — form mailto + contatti
 - [x] Responsive: pannelli impilati su mobile, menu hamburger overlay
 - [x] Splash screen di benvenuto sulla home (3 s, monogramma centrato, fade-out)
@@ -119,6 +119,11 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Streaming: scelta la variante B** (cinematografica), ora è
   `streaming.html`; A, C e D e la riga di confronto sono state rimosse — vedi
   "Streaming: scelta la variante B"
+- [ ] **Chi Sono: quattro varianti da ridurre a una** (branch
+  `chi-sono-varianti`, non pushato). Pagina rifatta da zero, testo compreso.
+  **Scelta la variante, le altre tre vanno rimosse con `git rm` insieme alla
+  riga di confronto e al suo CSS** — vedi "Chi Sono: quattro varianti di
+  impaginazione da ridurre a una", paragrafo "Come si chiude il prototipo"
 - [ ] Contenuti reali di Streaming (struttura pronta, ma
   `immagini/PORTFOLIO/STREAMING/` è ancora **vuota**: nessun file arrivato)
 - [ ] **Video online**: i `.mp4` esistono solo in locale (esclusi dal repo), quindi
@@ -1894,6 +1899,163 @@ deciso se toglierla o rifarla per i ruoli.
 - **Video**: i 17 link delle tre gallerie aprono `video-watch.html` con il
   player YouTube e nessun "Video non trovato". I cinque "BLOCCATO" restano
   bloccati da YouTube, come prima.
+
+## Chi Sono: quattro varianti di impaginazione da ridurre a una (14 novembre 2026)
+
+> **PROTOTIPI, branch `chi-sono-varianti` (non pushato).** `chi-sono.html`,
+> `chi-sono-b.html`, `chi-sono-c.html` e `chi-sono-d.html` esistono per
+> scegliere, guardandole una dopo l'altra, come presentare Samuele.
+> **Scelta fatta, ne resta una sola: le altre tre si tolgono con `git rm`,
+> insieme alla riga di confronto e al suo CSS.** I passi esatti sono qui
+> sotto, in "Come si chiude il prototipo" — scritti subito, perché con
+> Streaming ce ne siamo accorti dopo.
+
+La pagina di prima (foto a sinistra, tre paragrafi generici, due pulsanti) è
+stata rifatta da zero, **testo compreso**. Non nominava nessun lavoro vero:
+ora ogni variante è costruita sulle credenziali reali, e i nomi dei lavori
+sono collegamenti dentro le frasi, non un elenco in fondo.
+
+| | Pagina | Idea | Cosa la distingue |
+|---|---|---|---|
+| **A** | `chi-sono.html` | Editoriale | Un **foglio chiaro** da rivista dentro il sito scuro. Titolo in serif (Fraunces, caricato solo qui), ritratto in studio **fuso con la carta** (`mix-blend-mode: multiply`: il fondo bianco sparisce), etichette a margine, capolettera, citazione, una Verona a tutta giustezza, firma in corsivo. È quella col testo più lungo |
+| **B** | `chi-sono-b.html` | Cinematografica | Si apre su **`verona-3.jpg` a piena pagina** con il mirino della pagina Streaming e il titolo nell'angolo in basso a destra. Poi poche frasi grandi, una "scena" numerata per volta, con una fascia in formato cinema (`verona-1`) e l'attrezzatura come fondale. La più d'impatto, parente stretta di Streaming |
+| **C** | `chi-sono-c.html` | Scaletta | La "timeline" chiesta, ma **non cronologica**: nei dati non ci sono le date dei lavori e non si inventano. È la scaletta di una produzione: una linea verticale con i **posti che occupa** (in regia, dietro la camera, al vMix, alle PTZ, al montaggio, con la macchina fotografica) e per ognuno per chi ci è già stato. La foto col gimbal resta ferma a sinistra mentre la linea scorre. La più utile a chi deve ingaggiarlo |
+| **D** | `chi-sono-d.html` | Mosaico asimmetrico | Una parete di riquadri di misure diverse su 12 colonne, foto e parole mescolate, quasi niente testo corrente: ogni riquadro è un mestiere e i **nomi dei lavori in grande** sono i collegamenti. Regia è il riquadro oro. Si legge in dieci secondi |
+
+### Il testo
+
+- **Solo fatti che stanno nei dati del sito** (`STREAM_DATA` e `VIDEO_DATA`):
+  regia di Engage, Webboh Awards, eventi ODCEC Milano, Pallavolo Serie A
+  maschile e femminile; operatore video nello studio Champions League per
+  Prime; vMix per la Kings League; PTZ per Corriere della Sera, Corriere della
+  Salute e un evento Bracco; video per i 50 anni di MIAR, recap del Mura
+  Festival, live di Lidia Cao, Samec a Cremona, SRT a Cuneo, matrimoni, i
+  montaggi di rugby dell'Amatori Union. Dalla pagina vecchia restano "Milano"
+  e "da più di cinque anni". Niente date, niente studi, niente marche.
+- **AC Milan NON compare, in nessuna variante.** I tre video sul canale del
+  Milan restano fuori finché il ruolo di Samuele non è confermato (in
+  `VIDEO_DATA` c'è ancora "RUOLO DA CONFERMARE"). Da sapere: "Amatori Union"
+  porta a `video-sport.html`, dove quei tre video compaiono nel gruppo Calcio
+  — è la galleria com'è oggi, non un'affermazione del testo.
+- **Quattro titoli diversi**, uno per variante: A "Se la diretta fila liscia,
+  non mi nota nessuno." · B "Di solito sto da questa parte della camera." ·
+  C "Dimmi che produzione è, ti dico dove mi metto." · D "Fotografo, giro,
+  monto. E nelle dirette sto in regia." Il saluto "Piacere, mi chiamo
+  Samuele!" resta in tutte, in corsivo oro sopra il titolo.
+- **È una bozza scritta al posto suo, in prima persona: va fatta leggere a
+  Samuele.** In particolare le frasi che gli attribuiscono un'opinione o un
+  modo di lavorare (A: "non per indecisione: chi ha montato sa cosa servirà…",
+  "In diretta non esiste la seconda ripresa. È il motivo per cui mi piace.";
+  C: "senza farmi notare troppo") e le descrizioni brevi dei ruoli in C, che
+  riprendono quelle di `STREAM_DATA` (due delle quali sono a loro volta bozze).
+
+### I collegamenti
+
+| Nome nel testo | Porta a |
+|---|---|
+| Engage, Webboh Awards, ODCEC, Pallavolo Serie A | `streaming.html#regia` |
+| Studio Champions League per Prime | `streaming.html#operatore-video` |
+| Kings League | `streaming.html#operatore-vmix` |
+| Corriere della Sera, Corriere della Salute, Bracco | `streaming.html#operatore-ptz` |
+| 50 anni di MIAR | `video-watch.html?v=1&cat=eventi` |
+| Recap Mura Festival / live di Lidia Cao | `video-watch.html?v=14&cat=eventi` / `?v=5&cat=eventi` |
+| Samec a Cremona / SRT a Cuneo | `video-watch.html?v=3&cat=eventi` / `?v=4&cat=eventi` |
+| Matrimoni (video) / Amatori Union | `video-matrimoni.html` / `video-sport.html` |
+| Matrimoni, feste private, eventi, sport, programmi TV (foto) | `celebrazioni-matrimoni.html`, `celebrazioni-feste-private.html`, `eventi.html`, `sport.html`, `programmi-tv.html` |
+
+Gli `#slug` di Streaming funzionano perché `js/streaming.js` dà a ogni fascia
+`id="<slug>"`: se cambiano gli slug in `STREAM_DATA`, vanno cambiati anche qui.
+Gli `id` dei video sono scritti a mano nell'HTML: se un video viene tolto o
+rinumerato in `VIDEO_DATA`, il collegamento va aggiornato.
+
+### Le foto e i ritagli
+
+Tutte in `assets/foto/chi-sono/`. Quattro sono nuove e vengono aggiunte al
+repo con questo lavoro: `ritratto-studio.jpg`, `al-lavoro-evento.jpg`,
+`attrezzatura.jpg`, `regia-live.jpg`. `profilo.jpg` (il ritratto di prima)
+non è più usato da nessuna variante, ma resta: lo usa il pannello della home.
+
+- **`al-lavoro-evento.jpg`**: sul bordo destro entra il braccio di un'altra
+  persona. Ovunque è usata (B, C, D) l'immagine è larga il 122% del riquadro e
+  ancorata a sinistra, così il 18% destro resta fuori; viso e mani dentro.
+- **`regia-live.jpg`** è uno screenshot da telefono, qualità bassa: usata
+  **solo come miniatura** (A: nota a margine di 136px; C: 104px accanto a "In
+  regia"), ritagliata sul centro per togliere le bande nere. B e D non la
+  usano. Mai grande.
+- **Verona**: `object-position` scelto foto per foto perché restino dentro le
+  cuffie in alto e le mani sul cavalletto in basso (i commenti nei CSS dicono
+  quale valore tiene cosa).
+- **B, apertura**: a piena pagina solo su schermi orizzontali larghi più di
+  1000px. Su tablet e telefono la foto non può riempire lo schermo senza
+  tagliare viso o mani e il titolo finirebbe sopra la mano: lì la foto resta
+  un riquadro (3:2 intero, 4:5 su telefono) e il titolo scende sotto.
+- **Attenzione agli attributi `width`/`height` sulle `<img>`**: servono a non
+  far saltare la pagina mentre carica, ma se il CSS imposta `aspect-ratio`
+  bisogna aggiungere `height: auto`, altrimenti vince l'attributo e la foto
+  viene altissima (successo qui con la miniatura della regia).
+
+### File
+
+- `chi-sono.html` + `css/chi-sono-a.css`, e `chi-sono-b/c/d.html` con
+  `css/chi-sono-b/c/d.css`. **Nessun JavaScript nuovo**: solo `js/main.js`
+  come tutte le pagine. In B la comparsa delle frasi allo scorrimento è CSS
+  (`animation-timeline: view()`), attiva solo dove il browser la supporta e
+  se `prefers-reduced-motion` non è `reduce`; altrove è tutto già visibile.
+- `css/varianti-prototipo.css`: la riga di confronto A/B/C/D, rifatta uguale
+  a quella usata per Streaming.
+- B, C e D hanno `<meta name="robots" content="noindex">`.
+- `style.css` e `main.js` non sono toccati. Le regole `.about*` di `style.css`
+  (la pagina di prima) non sono più usate da nessuna pagina.
+- Nav, breadcrumb e footer identici alle altre pagine.
+
+### Come si chiude il prototipo
+
+1. **Si tiene la variante scelta.** Se non è A, il suo HTML prende il posto
+   di `chi-sono.html` (`git mv`, perché menu e pannello della home puntano
+   lì), si toglie il suo `noindex` e il suo CSS si può rinominare
+   `css/chi-sono.css` aggiornando il `<link>`.
+2. **Si cancellano le altre tre con `git rm`**: i loro `chi-sono-x.html` e
+   `css/chi-sono-x.css` (per A: `css/chi-sono-a.css`).
+3. **Si toglie l'impalcatura**, tutta marcata "PROTOTIPO — DA TOGLIERE":
+   `git rm css/varianti-prototipo.css`, il `<link>` che lo carica e il blocco
+   `<nav class="varianti-proto">` in cima al `<main>`.
+4. **Pulizia collegata**: in `style.css` si tolgono le regole `.about*`
+   (sezione "Pagina Chi Sono" e le due nel blocco `max-width: 768px`), **non**
+   `.btn`, che serve altrove. Se resta B, in `css/chi-sono-b.css` si toglie
+   il `- 4rem` dalle altezze di `.csb-apertura` (era lo spazio della riga di
+   confronto). Se A non è la scelta, il `<link>` dei font non deve più
+   caricare Fraunces. Le foto di `assets/foto/chi-sono/` non usate dalla
+   variante scelta si possono togliere, **tranne `profilo.jpg` e le tre
+   Verona**, usate dal pannello della home.
+5. `grep -rn "chi-sono-[abcd]\|varianti-proto" --include='*.html' --include='*.css' --include='*.js' .`
+   non deve trovare più niente (esclusi `_to_delete/` e questo file).
+
+### Verifiche fatte (Chrome headless, `python3 -m http.server 8001`)
+
+Server avviato con `python3 -m http.server`, non `npx serve`, che di default
+perde la query string dei video. Chrome pilotato con uno script (puppeteer,
+fuori dal repo) a 1440×900, 1100×800, 820×1100 e 375×800.
+
+- **Console**: nessun errore né avviso, nessuna richiesta fallita, in nessuna
+  variante a nessuna larghezza.
+- **Immagini**: tutte caricate (A 5, B 6, C 4, D 6, contando i due loghi di barra e footer), anche
+  quelle a caricamento differito, dopo aver scorso tutta la pagina.
+- **Scroll orizzontale**: nessuno.
+- **Ritagli**: guardati uno per uno sulle schermate di ogni larghezza — viso
+  e mani dentro in tutte le foto; il braccio estraneo di
+  `al-lavoro-evento.jpg` è fuori. Corretti durante la verifica: miniatura
+  della regia gigante in A (l'attributo `height`), titolo di B sopra la mano
+  su tablet, celle vuote nel mosaico di D su tablet e telefono.
+- **Collegamenti**: aperte una per una tutte le 28 destinazioni distinte delle
+  quattro pagine. Tutte rispondono 200 senza rinvii; i cinque
+  `video-watch.html` mostrano il titolo giusto e il player YouTube, nessun
+  "Video non trovato"; i quattro `streaming.html#slug` trovano la fascia e la
+  pagina ci si ferma sopra (titolo del ruolo sotto la barra).
+- **Riga di confronto**: giro A → B → C → D → A con click veri, lettera
+  giusta evidenziata in ognuna.
+- **Non verificato**: Safari e Firefox (in particolare `mix-blend-mode` e
+  `mask-image` del ritratto in A), un telefono vero, l'animazione di B con il
+  movimento ridotto impostato davvero dal sistema.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 

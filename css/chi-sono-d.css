@@ -1,0 +1,390 @@
+/* ==========================================================================
+   chi-sono-d.css — Chi Sono, variante D: MOSAICO ASIMMETRICO (prototipo).
+   Una parete di riquadri di misure diverse su 12 colonne: foto e parole
+   mescolate, pochissimo testo corrente. Ogni riquadro di testo è un
+   mestiere e i nomi dei lavori, in grande, sono i collegamenti.
+   Va con chi-sono-d.html.
+   ========================================================================== */
+.csd {
+  padding-top: var(--nav-height);
+}
+
+.csd-griglia {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(13.5rem, auto);
+  gap: 0.75rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xs) var(--space-md) var(--space-lg);
+}
+
+.csd-r {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  background: var(--color-surface);
+}
+
+/* --- Posizioni sulla griglia (desktop) ------------------------------------- */
+.csd-titolo      { grid-column: 1 / 8;   grid-row: 1 / 3; }
+.csd-ritratto    { grid-column: 8 / 13;  grid-row: 1 / 4; }
+.csd-regia       { grid-column: 1 / 5;   grid-row: 3 / 5; }
+.csd-camera      { grid-column: 5 / 8;   grid-row: 3; }
+.csd-vmix        { grid-column: 5 / 8;   grid-row: 4; }
+.csd-ptz         { grid-column: 8 / 13;  grid-row: 4; }
+.csd-verona      { grid-column: 1 / 9;   grid-row: 5 / 7; }
+.csd-evento      { grid-column: 9 / 13;  grid-row: 5 / 8; }
+.csd-video       { grid-column: 1 / 9;   grid-row: 7 / 9; }
+.csd-fotografia  { grid-column: 9 / 13;  grid-row: 8; }
+.csd-contatto    { grid-column: 1 / 13;  grid-row: 9; }
+
+/* --- Riquadro del titolo --------------------------------------------------- */
+.csd-titolo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  background: transparent;
+  border: 1px solid #2c2c33;
+}
+
+.csd-saluto {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.csd-titolo h1 {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5.1vw, 4.7rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.csd-intro {
+  max-width: 46ch;
+  margin-top: var(--space-sm);
+  color: #cfcfd4;
+}
+
+/* --- Riquadri fotografici --------------------------------------------------- */
+.csd-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ritratto: fondo bianco, si taglia solo in basso (sotto la cintura) */
+.csd-ritratto {
+  background: #f4f4f4;
+}
+
+.csd-ritratto img {
+  object-position: 50% 0;
+}
+
+/* Verona: tiene dentro le cuffie (alto) e le mani sul cavalletto (basso) */
+.csd-verona img {
+  object-position: 40% 68%;
+}
+
+/* Evento: l'immagine è più larga del riquadro e ancorata a sinistra, così
+   il 18% destro (il braccio di un'altra persona) resta fuori */
+.csd-evento img {
+  inset: 0 auto auto 0;
+  width: 122%;
+  max-width: none;
+  object-position: 50% 0;
+}
+
+/* --- Riquadri di testo: un mestiere, i suoi nomi --------------------------- */
+.csd-voce {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.2rem, 2.2vw, 1.9rem);
+}
+
+.csd-voce h2 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.csd-cosa {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.csd-nomi {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  list-style: none;
+}
+
+.csd-nomi li {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.csd-nomi a {
+  transition: color var(--transition-fast);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2px no-repeat;
+  transition: background-size var(--transition-fast), color var(--transition-fast);
+}
+
+.csd-nomi a:hover,
+.csd-nomi a:focus-visible {
+  color: var(--color-accent);
+  background-size: 100% 2px;
+}
+
+/* La freccia dice che ogni nome è un collegamento, anche senza passarci sopra */
+.csd-nomi a::after {
+  content: '\2197';
+  margin-left: 0.3em;
+  font-family: var(--font-body);
+  font-size: 0.5em;
+  vertical-align: 0.5em;
+  color: var(--color-accent);
+}
+
+.csd-nomi small {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Regia: il riquadro in evidenza, pieno oro */
+.csd-regia {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.csd-regia h2,
+.csd-regia .csd-cosa,
+.csd-regia .csd-nomi small,
+.csd-regia .csd-nomi a::after {
+  color: #3b2c14;
+}
+
+/* È il riquadro più alto: i nomi salgono di corpo e lo riempiono */
+.csd-regia .csd-nomi li {
+  font-size: clamp(1.7rem, 3.1vw, 2.9rem);
+}
+
+.csd-regia .csd-nomi a {
+  background-image: linear-gradient(var(--color-bg), var(--color-bg));
+}
+
+.csd-regia .csd-nomi a:hover,
+.csd-regia .csd-nomi a:focus-visible {
+  color: var(--color-bg);
+}
+
+/* Video: l'attrezzatura su fondo nero occupa la metà destra del riquadro */
+.csd-video {
+  background: #060607;
+  isolation: isolate;
+}
+
+.csd-video-sfondo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -2;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.csd-video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, #060607 54%, rgba(6, 6, 7, 0.35) 70%, rgba(6, 6, 7, 0) 90%);
+}
+
+.csd-video .csd-nomi {
+  max-width: 56%;
+  columns: 2;
+  column-gap: var(--space-md);
+}
+
+.csd-video .csd-nomi li {
+  break-inside: avoid;
+  padding-bottom: 0.35rem;
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+/* Fotografia: le gallerie in fila */
+.csd-nomi--riga li {
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+}
+
+/* --- Riquadro di contatto: tutto cliccabile -------------------------------- */
+.csd-contatto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem clamp(var(--space-sm), 3vw, var(--space-md));
+  align-content: center;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.csd-contatto-sopra {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.csd-contatto-testo {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.csd-contatto-vai {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.csd-contatto:hover,
+.csd-contatto:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.csd-contatto:hover span,
+.csd-contatto:focus-visible span {
+  color: var(--color-bg);
+}
+
+/* --- Tablet: 6 colonne ----------------------------------------------------- */
+@media (max-width: 1000px) {
+  .csd-griglia {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(12rem, auto);
+  }
+
+  .csd-titolo      { grid-column: 1 / 7; grid-row: auto; }
+  .csd-ritratto    { grid-column: 1 / 4; grid-row: auto; aspect-ratio: 4 / 5; }
+  .csd-regia       { grid-column: 4 / 7; grid-row: auto; }
+  .csd-camera      { grid-column: 1 / 4; grid-row: auto; }
+  .csd-vmix        { grid-column: 4 / 7; grid-row: auto; }
+  .csd-verona      { grid-column: 1 / 7; grid-row: auto; aspect-ratio: 2 / 1; }
+  .csd-ptz         { grid-column: 1 / 5; grid-row: auto; }
+  .csd-evento      { grid-column: 5 / 7; grid-row: span 2; }
+  .csd-fotografia  { grid-column: 1 / 5; grid-row: auto; }
+  .csd-video       { grid-column: 1 / 7; grid-row: auto; }
+  .csd-contatto    { grid-column: 1 / 7; grid-row: auto; }
+
+  /* Ordine su tablet, perché le righe si chiudano senza celle vuote */
+  .csd-titolo     { order: 1; }
+  .csd-ritratto   { order: 2; }
+  .csd-regia      { order: 3; }
+  .csd-camera     { order: 4; }
+  .csd-vmix       { order: 5; }
+  .csd-verona     { order: 6; }
+  .csd-ptz        { order: 7; }
+  .csd-evento     { order: 8; }
+  .csd-fotografia { order: 9; }
+  .csd-video      { order: 10; }
+  .csd-contatto   { order: 11; }
+}
+
+/* --- Telefono: 2 colonne, il mosaico resta irregolare ---------------------- */
+@media (max-width: 640px) {
+  .csd-griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.5rem;
+    padding: var(--space-xs) var(--space-sm) var(--space-md);
+  }
+
+  .csd-titolo,
+  .csd-regia,
+  .csd-ptz,
+  .csd-video,
+  .csd-fotografia,
+  .csd-contatto { grid-column: 1 / 3; grid-row: auto; }
+
+  .csd-ritratto { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 4 / 5; }
+  .csd-verona   { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 3 / 2; }
+  .csd-camera   { grid-column: 1 / 2; grid-row: auto; }
+  .csd-vmix     { grid-column: 1 / 2; grid-row: auto; }
+  .csd-evento   { grid-column: 2 / 3; grid-row: span 2; aspect-ratio: auto; min-height: 21rem; }
+
+  /* Ordine su telefono: la foto verticale si affianca ai due riquadri
+     stretti (camera e vMix), senza lasciare celle vuote */
+  .csd-titolo     { order: 1; }
+  .csd-ritratto   { order: 2; }
+  .csd-regia      { order: 3; }
+  .csd-camera     { order: 4; }
+  .csd-evento     { order: 5; }
+  .csd-vmix       { order: 6; }
+  .csd-verona     { order: 7; }
+  .csd-ptz        { order: 8; }
+  .csd-video      { order: 9; }
+  .csd-fotografia { order: 10; }
+  .csd-contatto   { order: 11; }
+
+  .csd-nomi small { white-space: normal; }
+
+  /* L'attrezzatura sale in cima al riquadro, il testo sotto */
+  .csd-video {
+    padding-top: 0;
+  }
+
+  .csd-video-sfondo {
+    position: relative;
+    width: calc(100% + 2 * clamp(1.2rem, 2.2vw, 1.9rem));
+    max-width: none;
+    margin: 0 calc(-1 * clamp(1.2rem, 2.2vw, 1.9rem)) var(--space-sm);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    z-index: 0;
+  }
+
+  .csd-video::after {
+    display: none;
+  }
+
+  .csd-video .csd-nomi {
+    max-width: none;
+    columns: 1;
+  }
+
+  .csd-contatto-vai {
+    margin-left: 0;
+  }
+}
