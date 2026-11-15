@@ -12,8 +12,9 @@
      nell'inquadratura la parte che conta.
    - La striscia non ritaglia: altezza fissa e larghezza naturale, quindi le
      foto verticali restano intere.
-   - Un ruolo senza foto (oggi Operatore PTZ) diventa una fascia scura con il
-     solo mirino disegnato: sembra voluto, non un buco.
+   - Un ruolo senza foto diventa una fascia scura con il solo mirino
+     disegnato: sembra voluto, non un buco. Oggi tutti e quattro i ruoli hanno
+     le foto, quindi non si vede; resta per un ruolo nuovo ancora senza.
    - Con prefers-reduced-motion niente comparse né zoom: tutto è già fermo.
    ========================================================================== */
 (function () {

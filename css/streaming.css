@@ -221,7 +221,7 @@
   color: var(--color-accent);
 }
 
-/* --- Ruolo senza foto (oggi PTZ) ------------------------------------------ */
+/* --- Ruolo senza foto (oggi nessuno: resta per un ruolo nuovo) ------------ */
 .cine-ruolo--senza-foto .cine-fascia {
   min-height: calc(78vh - var(--nav-height));
   min-height: calc(78svh - var(--nav-height));

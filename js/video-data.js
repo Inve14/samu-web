@@ -46,8 +46,8 @@
    STREAM_DATA non è un elenco di video ma dei quattro ruoli della pagina
    Streaming (Regia, Operatore Video, Operatore vMix, Operatore PTZ), con
    testi, esempi e foto reali in assets/foto/streaming/<slug>/: i suoi campi
-   sono descritti nel commento subito sopra l'array. Restano da completare
-   solo le foto di Operatore PTZ e le due descrizioni segnate `bozza: true`.
+   sono descritti nel commento subito sopra l'array. Restano da far
+   correggere a Samuele solo le due descrizioni segnate `bozza: true`.
    ========================================================================== */
 
 /* STREAM_DATA — i ruoli della sezione Streaming.
@@ -134,10 +134,13 @@ const STREAM_DATA = [
     descrizione: 'Gestione multicamera di camere PTZ controllate da remoto.',
     esempi: ['Corriere della Sera / Corriere della Salute', 'Evento Bracco'],
     competenze: ['Setup IP / Visca', 'Produzioni live, eventi e sport'],
-    // FOTO MANCANTI: la cartella OPERATORE PTZ su Drive non si era ancora
-    // sincronizzata sul Mac al momento dell'inserimento. Le 5 foto esistono:
-    // appena la cartella compare, passarle per la stessa pipeline e aggiungerle qui.
-    foto: [],
+    foto: [
+      { file: '20261006-081359.jpg', fuoco: '40% 45%', alt: 'Multiview di regia durante il Bracco Innovation Day', didascalia: 'Bracco Innovation Day' },
+      { file: '20260507-180202.jpg', fuoco: '45% 55%', alt: 'Controller per camere PTZ con joystick e Stream Deck', didascalia: 'Controllo camere PTZ' },
+      { file: '20251105-111525.jpg', fuoco: '50% 55%', alt: 'Postazione di produzione davanti a una parete di monitor', didascalia: 'Postazione multicamera' },
+      { file: '20261006-082018.jpg', fuoco: '50% 50%', alt: 'Regia mobile allestita in un auditorium', didascalia: 'Regia in auditorium' },
+      { file: '20261006-082032.jpg', fuoco: '55% 45%', alt: 'Controller PTZ con cuffia intercom pronta per la diretta', didascalia: 'In attesa della diretta' },
+    ],
   },
 ];
 
@@ -158,17 +161,19 @@ const VIDEO_DATA = [
   { id: 6, titolo: 'Matrimonio Claudia & Ivan — 14 settembre 2024', categoria: 'matrimoni', canale: 'Samuele Casabianca', durata: '4:58', verticale: false, youtube: 'EWtwaJ0knOQ', poster: 'assets/video/poster/matrimonio-claudia-ivan-14-09-2024.jpg', descrizione: 'Video di matrimonio realizzato da Samuele Casabianca.' },
 
   // ---- Sport / Rugby (tutti verticali) ----
-  // Le voci 7, 9, 10, 12 e 13 sono `nascosto: true`: YouTube ne blocca la
-  // riproduzione (anche su youtube.com) e la copia su Vimeo (campo `vimeo`)
-  // il 15 novembre 2026 era ancora PRIVATA. Quando diventa pubblica, togliere
-  // `nascosto`: parte il player Vimeo.
-  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', vimeo: '1244894479', nascosto: true, poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  // Le voci 7, 9, 10, 12 e 13 sono visibili per scelta di Samuele anche se NON
+  // SI RIPRODUCONO: YouTube ne blocca la riproduzione (embed e youtube.com) e
+  // il player mostra "Video unavailable", come sul sito pubblicato. La copia su
+  // Vimeo il 15 novembre 2026 era ancora PRIVATA: l'id è nel commento a fine
+  // riga. Quando Samuele la rende pubblica, rimetterlo come campo
+  // (`vimeo: '<id>'`, dopo `youtube`): parte il player Vimeo.
+  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' }, // vimeo: '1244894479'
   { id: 8, titolo: 'AU – CUS — 30 marzo', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:38', verticale: true, youtube: 'j4ac9Vh25Q0', poster: 'assets/video/poster/au-cus-30-marzo.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', vimeo: '1244895011', nascosto: true, poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', vimeo: '1244896106', nascosto: true, poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' }, // vimeo: '1244895011'
+  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' }, // vimeo: '1244896106'
   { id: 11, titolo: 'AU – Settimo Torinese', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:30', verticale: true, youtube: '19W51NMPBBY', poster: 'assets/video/poster/au-settimo-torinese.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', vimeo: '1244896584', nascosto: true, poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', vimeo: '1244897029', nascosto: true, poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' }, // vimeo: '1244896584'
+  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' }, // vimeo: '1244897029'
   // Day 3-7: esistono solo su Vimeo e il 15 novembre 2026 erano ancora PRIVATI,
   // quindi `nascosto: true`. Quando Samuele li rende pubblici: togliere
   // `nascosto` e aggiungere `poster` (dalla miniatura di Vimeo) e `durata`.

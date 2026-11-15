@@ -1736,10 +1736,8 @@ di Samuele, dove era scritto, mentre per gli altri due è stato scritto
 partendo dagli esempi citati. Quelle due voci hanno `bozza: true` nel dataset:
 **vanno fatte correggere a Samuele prima di pubblicare**.
 
-**Operatore PTZ non ha foto.** La cartella esiste su Drive con 5 immagini, ma
-non si era ancora sincronizzata sul Mac al momento dell'inserimento. Il blocco
-si impagina a tutta larghezza invece di lasciare un buco; quando la cartella
-compare, stessa pipeline e si aggiungono al dataset.
+**~~Operatore PTZ non ha foto.~~** Risolto il 15 novembre 2026: vedi
+"Streaming: le foto di Operatore PTZ".
 
 
 ## Streaming: quattro varianti di impaginazione da ridurre a una
@@ -1963,7 +1961,7 @@ Samuele ha aggiornato la lista: nel gruppo Rugby cinque video passano da
 YouTube a Vimeo e ne arrivano cinque nuovi (Education and Sport, Day 3-7),
 solo su Vimeo.
 
-### Dieci voci nascoste: bloccate su YouTube, private su Vimeo
+### Stato dei dieci video: bloccati su YouTube, privati su Vimeo
 
 **Su Vimeo tutti e dieci sono PRIVATI.** Controllati uno per uno il 15
 novembre, senza login, sia senza referer sia con `samuelecasabianca.com` come
@@ -1977,24 +1975,38 @@ Provato in Chrome con un account collegato e senza login da riga di comando
 (`playabilityStatus: UNPLAYABLE`); AU – CUS, stesso canale, risponde `OK`. È
 probabile che Samuele li veda perché è collegato come proprietario.
 
-Non essendo guardabili da nessuna parte, **tutte e dieci le voci hanno
-`nascosto: true`**: restano nel dataset, pronte, ma il sito non le mostra.
+### Cosa mostra il sito
 
-| Voce | Video | Vimeo | YouTube |
-|---|---|---|---|
-| 7 | AU – Piacenza | `1244894479` | `-2qaXyOJheM`, bloccato |
-| 9 | AU – Lecco | `1244895011` | `mAFzy_zPfL8`, bloccato |
-| 10 | CUS – AU | `1244896106` | `BF8hiFUey-Y`, bloccato |
-| 12 | Education and Sport — Day 1 | `1244896584` | `NkFm30vPViY`, bloccato |
-| 13 | Education and Sport — Day 2 | `1244897029` | `NTZT6TC8wmw`, bloccato |
-| 18 | Education and Sport — Day 3 | `1244897089` | — (voce nuova) |
-| 19 | Education and Sport — Day 4 | `1244897581` | — (voce nuova) |
-| 20 | Education and Sport — Day 5 | `1244897676` | — (voce nuova) |
-| 21 | Education and Sport — Day 6 | `1244898070` | — (voce nuova) |
-| 22 | Education and Sport — Day 7 | `1244898106` | — (voce nuova) |
+- **Voci 7, 9, 10, 12, 13: VISIBILI, per scelta di Samuele, anche se non si
+  riproducono.** Si comportano esattamente come sul sito pubblicato: stanno
+  in galleria e la loro pagina ha il player di YouTube, che dice "Video
+  unavailable". Per questo **non hanno il campo `vimeo`** (il player
+  passerebbe a Vimeo e mostrerebbe la richiesta di login): l'id Vimeo è in un
+  commento a fine riga, `// vimeo: '<id>'`, pronto da rimettere.
+- **Voci 18-22 (Day 3-7): `nascosto: true`.** Esistono solo su Vimeo, non
+  hanno copertina né durata; restano nel dataset ma il sito non le mostra.
 
-Il dataset ha 22 voci, di cui **12 visibili**: Eventi 6, Matrimoni 1, Sport 5
-(Rugby 2: AU – CUS e AU – Settimo Torinese; Calcio 3).
+| Voce | Video | Vimeo | YouTube | Sul sito |
+|---|---|---|---|---|
+| 7 | AU – Piacenza | `1244894479` (commento) | `-2qaXyOJheM`, bloccato | visibile, non parte |
+| 9 | AU – Lecco | `1244895011` (commento) | `mAFzy_zPfL8`, bloccato | visibile, non parte |
+| 10 | CUS – AU | `1244896106` (commento) | `BF8hiFUey-Y`, bloccato | visibile, non parte |
+| 12 | Education and Sport — Day 1 | `1244896584` (commento) | `NkFm30vPViY`, bloccato | visibile, non parte |
+| 13 | Education and Sport — Day 2 | `1244897029` (commento) | `NTZT6TC8wmw`, bloccato | visibile, non parte |
+| 18 | Education and Sport — Day 3 | `1244897089` | — | nascosta |
+| 19 | Education and Sport — Day 4 | `1244897581` | — | nascosta |
+| 20 | Education and Sport — Day 5 | `1244897676` | — | nascosta |
+| 21 | Education and Sport — Day 6 | `1244898070` | — | nascosta |
+| 22 | Education and Sport — Day 7 | `1244898106` | — | nascosta |
+
+Il dataset ha 22 voci, di cui **17 visibili**: Eventi 6, Matrimoni 1, Sport 10
+(Rugby 7, Calcio 3).
+
+**Pannelli**: il pannello Sport di `video.html` scorre solo le copertine di
+AU – CUS e AU – Settimo Torinese (`center 40%`), e nel pannello Video di
+`lavoro.html` `day-1.jpg` è stata sostituita da `au-cus-30-marzo.jpg`: sono i
+due rugby che si riproducono davvero. Restano così anche ora che gli altri
+cinque sono tornati visibili.
 
 ### Cosa è cambiato nel codice
 
@@ -2018,9 +2030,11 @@ Il dataset ha 22 voci, di cui **12 visibili**: Eventi 6, Matrimoni 1, Sport 5
 
 1. Ricontrollare `https://player.vimeo.com/video/<id>` per ogni id (il titolo
    della pagina non deve essere "Private Video").
-2. **Togliere `nascosto` da tutte e dieci le voci** (7, 9, 10, 12, 13 e
-   18-22): parte il player Vimeo.
-3. **Aggiungere le copertine dalle miniature di Vimeo** (campo
+2. **Voci 7, 9, 10, 12, 13**: rimettere l'id del commento come campo,
+   `vimeo: '<id>'` dopo `youtube`. Parte il player Vimeo al posto di quello
+   di YouTube.
+3. **Voci 18-22**: togliere `nascosto`.
+4. **Aggiungere le copertine dalle miniature di Vimeo** (campo
    `thumbnail_url` di `https://vimeo.com/api/oembed.json?url=https://vimeo.com/<id>`,
    disponibile solo a video pubblico), scaricate e passate per la solita
    pipeline in `assets/video/poster/`. Alle voci 18-22 la copertina manca del
@@ -2035,14 +2049,38 @@ carica nel riquadro 9:16.
 
 ### Verifiche fatte (Chrome, `python3 -m http.server 8001`)
 
-- **Galleria Sport**: Rugby 2 (voci 8 e 11), Calcio 3 (15, 16, 17). Eventi 6,
-  Matrimoni 1. Nessuna voce nascosta.
-- **Le dieci voci nascoste**: indirizzo diretto → "Video non trovato", nessun
-  player; non compaiono fra i correlati di nessuna delle 12 pagine visibili.
-- **I 12 video visibili**: embed YouTube con l'id della voce, 8 correlati.
+- **Galleria Sport**: Rugby 7 (voci 7-13), Calcio 3 (15, 16, 17), tutte le
+  copertine caricate. Eventi 6, Matrimoni 1. Nessuna voce 18-22.
+- **I 17 video visibili**: embed YouTube con l'id della voce; nei correlati
+  nessuna voce nascosta. Le voci 7, 9, 10, 12, 13 mostrano "Video
+  unavailable" dentro il player di YouTube, come online.
+- **Voci 18-22**: indirizzo diretto → "Video non trovato", nessun player.
 - **Console**: nessun errore, a parte l'eccezione "video non trovato" che la
   pagina lancia apposta per gli id inesistenti o nascosti (c'era già).
 - Nessun riferimento residuo a `soloLink` in JS, CSS e HTML.
+
+## Streaming: le foto di Operatore PTZ (15 novembre 2026)
+
+La cartella `assets/foto/streaming/operatore-ptz/` è arrivata con le 5 foto
+(1800×1013, come le altre) e la voce `operatore-ptz` di `STREAM_DATA` ora le
+elenca. La prima, il multiview del Bracco Innovation Day, è la copertina
+della fascia; le altre quattro stanno nella striscia con la didascalia. Come
+per gli altri ruoli, la didascalia della copertina è nel dataset ma la pagina
+non la mostra.
+
+Finora il ruolo, senza foto, riceveva la classe `cine-ruolo--senza-foto`
+(fascia scura con il mirino disegnato). Ora ha `cine-ruolo` come gli altri
+tre. **La classe e il suo CSS restano** in `js/streaming.js` e
+`css/streaming.css` come ripiego per un ruolo nuovo ancora senza foto, ma oggi
+nessun ruolo li usa.
+
+I valori di `fuoco` proposti sono rimasti invariati: conta solo quello della
+copertina (`40% 45%`), perché la striscia non ritaglia. Controllato a 1360 px
+e a 390 px: il riquadro "Bracco Innovation Day" resta intero in entrambi.
+
+Verifiche (Chrome, stesso server): le 5 immagini caricate, 4 didascalie nella
+striscia, nessuno scroll orizzontale a 390 px, nessun errore in console; gli
+altri tre ruoli invariati (4, 5 e 5 foto).
 
 ## Barra di navigazione nuova (tutte le pagine)
 
@@ -2455,10 +2493,11 @@ nella riga social delle pagine a pannelli.
 
 ## Prossimi passi
 
-0. **Video rugby nascosti** (voci 7, 9, 10, 12, 13 e le nuove 18-22): bloccati
-   su YouTube e, il 15 novembre, privati su Vimeo. Chiedere a Samuele di
-   renderli pubblici su Vimeo, poi seguire "Quando Samuele rende pubblici i
-   video su Vimeo" in "Video di novembre".
+0. **Video rugby su Vimeo**: le voci 7, 9, 10, 12, 13 sono visibili ma non si
+   riproducono (bloccate su YouTube), le nuove 18-22 sono nascoste; il 15
+   novembre erano tutte private su Vimeo. Chiedere a Samuele di renderle
+   pubbliche, poi seguire "Quando Samuele rende pubblici i video su Vimeo" in
+   "Video di novembre".
 1. Ricevere le foto mancanti (Brand, Gala, Calcio, Pallavolo) e inserirle con la
    stessa pipeline usata per le altre categorie (vedi "Immagini reali inserite").
 2. ~~Pubblicare i video~~ — fatto: tutti e 13 su YouTube. Per aggiungerne
