@@ -2037,13 +2037,18 @@ La pagina è in due atti con due luci diverse:
   3, così larga, perderebbe o la testa o le mani.
 - **Atto di luce.** Fondo bianco caldo `#f0ece3` con sopra la scena MIAR al
   30% di opacità (variabile `--cse-scena-opacita`). Il file
-  `miar-fotografo-sfondo.jpg` è **già sfocato** (1400 px, sfocatura 5 px, 52
-  KB), ricavato da `miar-fotografo.jpg` (l'originale, 455 KB, che la pagina
-  non carica): nessun `filter: blur` in CSS. Scritte scure: testo `#141416`,
-  secondario `#303036`. **L'oro del sito sul chiaro non si legge (1,5:1)**:
-  nell'atto di luce diventa bronzo scuro `#4a3006` per i numeretti e bronzo
-  medio `#6a470f` per sottolineature e spie. Linea della scaletta e filetti
-  sono neri trasparenti.
+  `miar-fotografo-sfondo.jpg` è **già specchiato e molto sfocato** (18 KB),
+  ricavato da `miar-fotografo.jpg` (l'originale, 455 KB, che la pagina non
+  carica): nessun `transform` e nessun `filter: blur` in CSS. **Non si
+  riconosce nessuno**: né volti né figure, restano le luci, i colori, la
+  sagoma chiara del photo wall a sinistra e la macchia blu del fotografo a
+  destra. Per rigenerarlo: originale specchiato in orizzontale, ridotto a
+  1400 px, sfocatura gaussiana di raggio 45, poi ridotto a 1000 px, JPEG
+  q82. Con raggio 30 si contavano ancora le tre persone. Scritte scure:
+  testo `#141416`, secondario `#303036`. **L'oro del sito sul chiaro non si
+  legge (1,5:1)**: nell'atto di luce diventa bronzo scuro `#4a3006` per i
+  numeretti e bronzo medio `#6a470f` per sottolineature e spie. Linea della
+  scaletta e filetti sono neri trasparenti.
 - **Atto buio.** Lo stile di prima: `attrezzatura.jpg` al 12% dietro la
   colonna di testo, sfumata ai bordi, oro del sito, grigio secondario
   `#aaaab2`.
@@ -2065,13 +2070,13 @@ La pagina è in due atti con due luci diverse:
 - La riga di confronto in cima alle cinque pagine ha anche la E.
 
 **Contrasto, sul punto peggiore e non sulla media.** Nell'atto di luce il
-punto peggiore è dove la scena è nera (il corpo della macchina fotografica):
-lì il fondo risultante è `#a8a69f`. Calcolato sui pixel del file sfocato:
-testo e titoli 7,5:1, testo secondario 5,4:1, numeretti bronzo 5,0:1. Sul
-fondo chiaro senza scena sotto si arriva a 15:1. Nell'atto buio valgono i
-conti di prima (testo ≥ 14:1, grigio secondario ≥ 7:1 sopra la camera).
-**Se si alza l'opacità della scena il contrasto scende**: a 0,36 il
-secondario è già a 4,5:1.
+punto peggiore è dove la scena è più scura (la maglia blu del fotografo):
+lì il fondo risultante è `#aba9ab`. Calcolato sui pixel del file sfocato:
+testo e titoli 7,9:1, testo secondario 5,6:1, numeretti bronzo 5,2:1 (con
+la sfocatura leggera di prima erano 7,5, 5,4 e 5,0). Sul fondo chiaro senza
+scena sotto si arriva a 15:1. Nell'atto buio valgono i conti di prima (testo
+≥ 14:1, grigio secondario ≥ 7:1 sopra la camera). **Se si alza l'opacità
+della scena il contrasto scende.**
 
 **Verificato** (Chrome, `python3 -m http.server 8001`) a 1440×900, 1350×640,
 1100×800, 820×1000 e 375×740, più 1920×700, a video e con uno script che
@@ -2084,10 +2089,12 @@ dentro l'inquadratura in tutte le foto; nessun errore in console.
 Le misure sono state provate in un riquadro della dimensione giusta, perché
 la finestra di Chrome non si lascia ridimensionare.
 
+La scena specchiata e più sfocata è stata ricontrollata a 1440 e a 375 px,
+anche portandola per prova al 100% di opacità senza testo sopra: nessuna
+persona riconoscibile.
+
 **DA FARE**: provare i fondi fermi su un iPhone vero (su telefono comunque
-scorrono). **Da chiedere a Samuele**: nella scena MIAR si riconosce, sfocata
-e velata, una famiglia con un bambino: serve il loro consenso per usarla
-come sfondo.
+scorrono).
 
 ### Come si chiude il prototipo
 
