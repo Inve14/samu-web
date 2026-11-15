@@ -58,11 +58,12 @@
     </nav>
 
     <!-- Variante E, scaletta in due atti: stessi testi e stessa scaletta della
-         C, ma divisa in due da uno stacco. Primo atto, la diretta (posti
-         01-04): foto col gimbal ferma a sinistra. Stacco: una fascia di
-         Verona a tutta larghezza. Secondo atto (posti 05-07): colonne
-         invertite, ritratto in studio fermo a destra. Dietro il testo dei
-         due atti, l'attrezzatura su fondo nero, molto velata. -->
+         C, ma divisa in due atti con due luci diverse. Primo atto, LUCE
+         (posti 01-04, la diretta): ritratto in studio fermo a sinistra, fondo
+         chiaro, scritte scure. Stacco: una fascia di Verona a tutta
+         larghezza, dal giorno alla sera. Secondo atto, BUIO (posti 05-07):
+         colonne invertite, foto col gimbal ferma a destra, lo stile scuro
+         del resto del sito. -->
     <div class="cse-pagina">
       <header class="cse-testata">
         <p class="cse-saluto">Piacere, mi chiamo Samuele!</p>
@@ -81,22 +82,19 @@
            alt="Samuele di profilo, in cuffia, regola una camera broadcast su cavalletto in una sala illuminata di rosso">
     </figure>
 
-    <!-- Primo atto: la diretta -->
-    <section class="cse-atto" aria-label="In diretta: i posti da 01 a 04">
+    <!-- Primo atto, LUCE: la diretta. Dietro tutto l'atto la scena del
+         photo wall MIAR, di giorno, sfocata e velata di chiaro; le scritte
+         qui sono scure. Decorativa: resta ferma mentre il testo scorre -->
+    <section class="cse-atto cse-atto--luce" aria-label="In diretta: i posti da 01 a 04">
+      <div class="cse-scena" aria-hidden="true"><div class="cse-scena-foto"></div></div>
       <div class="cse-corpo">
-        <figure class="cse-foto">
-          <div class="cse-foto-ritaglio">
-            <!-- Ritagliata dal lato destro: lì spunta il braccio di un'altra persona -->
-            <img src="assets/foto/chi-sono/al-lavoro-evento.jpg" width="1012" height="1800"
-                 alt="Samuele sorride durante un evento, con il gimbal in mano e l'intercom in cuffia, tra luci viola e blu">
-          </div>
-          <figcaption>Gimbal in mano, intercom in cuffia.</figcaption>
+        <figure class="cse-foto cse-foto--ritratto">
+          <img src="assets/foto/chi-sono/ritratto-studio.jpg" width="1080" height="1350"
+               alt="Samuele Casabianca in giacca e camicia nere, braccia incrociate, con una Canon in mano">
         </figure>
 
 
         <div class="cse-colonna">
-          <!-- Fondale del testo: decorativo, resta fermo mentre il testo scorre -->
-          <div class="cse-fondale" aria-hidden="true"><div class="cse-fondale-foto"></div></div>
           <ol class="cse-scaletta">
             <li class="cse-posto">
               <p class="cse-numero">01 <span>Diretta</span></p>
@@ -158,23 +156,29 @@
       </div>
     </section>
 
-    <!-- Lo stacco: cambio di scena fra i due atti -->
+    <!-- Lo stacco: dalla luce al buio, dal giorno alla sera -->
     <figure class="cse-fascia cse-fascia--stacco">
       <img src="assets/foto/chi-sono/verona-2.jpg" width="1800" height="1200" loading="lazy"
            alt="Samuele di profilo, con le cuffie, mentre opera una camera broadcast su cavalletto tra le luci rosse di un evento">
     </figure>
 
-    <!-- Secondo atto: video, foto e il posto ancora libero. Nel sorgente il
-         ritratto viene prima del testo (ordine su telefono); su desktop la
-         griglia lo porta a destra -->
+    <!-- Secondo atto, BUIO: video, foto e il posto ancora libero. Nel sorgente
+         la foto viene prima del testo (ordine su telefono); su desktop la
+         griglia la porta a destra. Dietro il testo, l'attrezzatura su fondo
+         nero, molto velata -->
     <section class="cse-atto cse-atto--due" aria-label="Video, foto e contatti: i posti da 05 a 07">
       <div class="cse-corpo cse-corpo--inverso">
-        <figure class="cse-foto cse-foto--ritratto">
-          <img src="assets/foto/chi-sono/ritratto-studio.jpg" width="1080" height="1350" loading="lazy"
-               alt="Samuele Casabianca in giacca e camicia nere, braccia incrociate, con una Canon in mano">
+        <figure class="cse-foto cse-foto--gimbal">
+          <div class="cse-foto-ritaglio">
+            <!-- Ritagliata dal lato destro: lì spunta il braccio di un'altra persona -->
+            <img src="assets/foto/chi-sono/al-lavoro-evento.jpg" width="1012" height="1800" loading="lazy"
+                 alt="Samuele sorride durante un evento, con il gimbal in mano e l'intercom in cuffia, tra luci viola e blu">
+          </div>
+          <figcaption>Gimbal in mano, intercom in cuffia.</figcaption>
         </figure>
 
         <div class="cse-colonna">
+          <!-- Fondale del testo: decorativo, resta fermo mentre il testo scorre -->
           <div class="cse-fondale" aria-hidden="true"><div class="cse-fondale-foto"></div></div>
           <ol class="cse-scaletta" start="5">
             <li class="cse-posto">

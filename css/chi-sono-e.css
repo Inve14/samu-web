@@ -1,19 +1,21 @@
 /* ==========================================================================
    chi-sono-e.css — Chi Sono, variante E: SCALETTA IN DUE ATTI (prototipo).
    Nasce dalla C (stessi testi, stessa scaletta dei sette posti) ma la divide
-   in due con uno stacco, come un cambio di scena:
+   in due atti con due luci diverse, separati da uno stacco:
 
-     testata
+     testata (stile del sito, scura)
      fascia a tutta larghezza (verona-1)
-     ATTO 1, posti 01-04: foto col gimbal ferma a sinistra, testo a destra
-     fascia a tutta larghezza (verona-2)  <- lo stacco
-     ATTO 2, posti 05-07: testo a sinistra, ritratto in studio fermo a destra
+     ATTO 1, LUCE, posti 01-04: ritratto in studio fermo a sinistra; dietro
+       tutto l'atto il photo wall MIAR di giorno, sfocato e velato di chiaro;
+       scritte SCURE
+     fascia a tutta larghezza (verona-2)  <- lo stacco, dal giorno alla sera
+     ATTO 2, BUIO, posti 05-07: testo a sinistra, foto col gimbal ferma a
+       destra; dietro il testo l'attrezzatura su fondo nero; scritte chiare
 
    Ogni foto ferma è `position: sticky` DENTRO il proprio atto: finito l'atto
    smette di stare ferma e se ne va con la pagina. Le due foto non si
    incontrano mai: in mezzo c'è la fascia, e i due atti sono contenitori
-   separati. Dietro il testo dei due atti c'è l'attrezzatura su fondo nero,
-   molto velata. Va con chi-sono-e.html.
+   separati. Va con chi-sono-e.html.
    ========================================================================== */
 .cse {
   padding-top: var(--nav-height);
@@ -26,6 +28,17 @@
      resta sopra quello che il grigio normale ha oggi sul fondo pieno. */
   --cse-testo-secondario: #aaaab2;
   --cse-stacco: clamp(3rem, 7vw, 6rem);
+
+  /* Colori della scaletta: questi sono quelli del BUIO (lo stile del sito);
+     l'atto di luce li ridefinisce più sotto, in `.cse-atto--luce`. */
+  --cse-testo: var(--color-text);
+  --cse-secondario: var(--cse-testo-secondario);
+  --cse-dettaglio: var(--color-accent);      /* numeretti, hover dei link */
+  --cse-tratto: var(--color-accent);         /* sottolineature e spie */
+  --cse-linea: #2c2c33;                      /* linea della scaletta */
+  --cse-filetto: #1f1f24;                    /* filetto sopra "per chi" */
+  --cse-spia-fondo: var(--color-bg);
+  --cse-spia-alone: rgba(201, 162, 107, 0.18);
 }
 
 .cse-pagina,
@@ -71,10 +84,18 @@
 }
 
 /* --- Fasce a tutta larghezza ------------------------------------------------
-   Da bordo a bordo, senza angoli smussati né sfumature: un taglio netto. In
-   formato cinema la foto 3:2 perde un terzo dell'altezza: `object-position`
+   Da bordo a bordo, senza angoli smussati né sfumature laterali: un taglio
+   netto. La LARGHEZZA è esplicita (100%) e comanda lei: `aspect-ratio`
+   decide solo l'altezza, e quando lo schermo è basso `max-height` la
+   accorcia. Senza `width` esplicita succedeva il contrario: toccato il
+   massimo in altezza il browser stringeva la fascia per salvare la
+   proporzione, lasciando il nero a destra. Se la proporzione non ci sta la
+   foto si ritaglia in verticale (`object-fit: cover`), e `object-position`
    tiene dentro la testa in alto e le mani sulla camera in basso. */
 .cse-fascia {
+  position: relative;
+  display: block;
+  width: 100%;
   margin: 0;
   aspect-ratio: 21 / 9;
   max-height: calc(100vh - var(--nav-height));
@@ -87,22 +108,91 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 78%;
+  object-position: 50% 77%;
 }
 
-/* Lo stacco è un po' più alto (2:1): in 21:9 la mano sulla maniglia del
-   cavalletto usciva dal bordo in basso */
+/* Lo stacco è più alto (2:1) e può arrivare all'altezza intera dello schermo:
+   la foto è più stretta sul soggetto, e più bassa di così perderebbe o i
+   capelli o la mano sulla maniglia del cavalletto */
 .cse-fascia--stacco {
   aspect-ratio: 2 / 1;
+  max-height: 100vh;
 }
 
 .cse-fascia--stacco img {
   object-position: 50% 80%;
 }
 
+/* Dal giorno alla sera: sopra lo stacco c'è l'atto di luce, sotto quello
+   buio. Il bordo in alto resta un taglio netto contro il chiaro; in basso la
+   foto scende appena verso il nero della pagina, come la luce che cala. */
+.cse-fascia--stacco::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(14, 14, 16, 0), rgba(14, 14, 16, 0.6));
+  pointer-events: none;
+}
+
 /* --- I due atti ------------------------------------------------------------ */
 .cse-atto {
+  position: relative;
   padding-block: var(--cse-stacco);
+  color: var(--cse-testo);
+}
+
+/* ATTO DI LUCE. Il fondo è un bianco caldo, e sopra c'è la scena MIAR al 30%
+   (cioè velata di chiaro al 70%). Le scritte diventano scure. I colori sono
+   scelti sul punto PEGGIORE della foto, non sulla media: dove la scena è
+   nera (il corpo della macchina fotografica) il fondo risultante è
+   #a8a69f, e lì il contrasto è: testo 7,5:1, testo secondario 5,4:1,
+   numeretti bronzo 5,0:1. Sul resto è molto più alto (fino a 15:1).
+   L'oro del sito (#c9a26b) sul chiaro non si legge (1,5:1): qui diventa un
+   bronzo scuro per le scritte e un bronzo medio per sottolineature e spie.
+   Se si alza l'opacità della scena, il contrasto scende: rifare i conti. */
+.cse-atto--luce {
+  --cse-luce-fondo: #f0ece3;
+  --cse-scena-opacita: 0.3;
+
+  --cse-testo: #141416;
+  --cse-secondario: #303036;
+  --cse-dettaglio: #4a3006;
+  --cse-tratto: #6a470f;
+  --cse-linea: rgba(20, 20, 22, 0.38);
+  --cse-filetto: rgba(20, 20, 22, 0.22);
+  --cse-spia-fondo: var(--cse-luce-fondo);
+  --cse-spia-alone: rgba(106, 71, 15, 0.22);
+
+  background: var(--cse-luce-fondo);
+}
+
+/* La scena: un riquadro alto quanto lo schermo, `sticky` dentro l'atto, così
+   resta fermo mentre il testo scorre (niente `background-attachment: fixed`,
+   che su Safari per iPhone non funziona). Il file è già sfocato
+   (miar-fotografo-sfondo.jpg, 52 KB): nessun `filter: blur`, quindi niente
+   bordi sfumati da nascondere e niente lavoro per il browser. */
+.cse-scena {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cse-scena-foto {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  height: calc(100svh - var(--nav-height));
+  max-height: 100%;
+  background: url('../assets/foto/chi-sono/miar-fotografo-sfondo.jpg') 50% 50% / cover no-repeat;
+  opacity: var(--cse-scena-opacita);
+}
+
+.cse-atto--luce .cse-corpo {
+  position: relative;
+  z-index: 1;
 }
 
 .cse-corpo {
@@ -121,7 +211,15 @@
 .cse-corpo--inverso .cse-foto {
   grid-column: 2;
   grid-row: 1;
-  justify-self: end;
+}
+
+/* A destra la foto si appoggia al bordo destro della colonna */
+.cse-corpo--inverso .cse-foto-ritaglio {
+  margin-left: auto;
+}
+
+.cse-corpo--inverso .cse-foto figcaption {
+  text-align: right;
 }
 
 .cse-corpo--inverso .cse-colonna {
@@ -180,6 +278,8 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-frame);
+  /* Fondo bianco su scena chiara: un'ombra leggera lo stacca dal fondo */
+  box-shadow: 0 1.2rem 3rem rgba(20, 20, 22, 0.22);
 }
 
 /* --- Colonna di testo con il fondale ---------------------------------------
@@ -217,7 +317,7 @@
   position: relative;
   z-index: 1;
   list-style: none;
-  border-left: 1px solid #2c2c33;
+  border-left: 1px solid var(--cse-linea);
 }
 
 .cse-posto {
@@ -237,28 +337,28 @@
   left: -0.4rem;
   width: 0.75rem;
   height: 0.75rem;
-  border: 2px solid var(--color-accent);
+  border: 2px solid var(--cse-tratto);
   border-radius: 50%;
-  background: var(--color-bg);
+  background: var(--cse-spia-fondo);
   transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .cse-posto:hover::before,
 .cse-posto:focus-within::before {
-  background: var(--color-accent);
-  box-shadow: 0 0 0 5px rgba(201, 162, 107, 0.18);
+  background: var(--cse-tratto);
+  box-shadow: 0 0 0 5px var(--cse-spia-alone);
 }
 
 .cse-numero {
   font-size: 0.72rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--cse-dettaglio);
 }
 
 .cse-numero span {
   margin-left: 0.8em;
-  color: var(--cse-testo-secondario);
+  color: var(--cse-secondario);
 }
 
 .cse-posto h2 {
@@ -274,14 +374,14 @@
 .cse-cosa {
   max-width: 46ch;
   margin-top: 0.6rem;
-  color: var(--cse-testo-secondario);
+  color: var(--cse-secondario);
 }
 
 .cse-per {
   max-width: 44rem;
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
-  border-top: 1px solid #1f1f24;
+  border-top: 1px solid var(--cse-filetto);
 }
 
 .cse-per p {
@@ -290,10 +390,10 @@
 }
 
 .cse-per a {
-  color: var(--color-text);
+  color: var(--cse-testo);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--cse-tratto);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
   transition: color var(--transition-fast);
@@ -301,7 +401,7 @@
 
 .cse-per a:hover,
 .cse-per a:focus-visible {
-  color: var(--color-accent);
+  color: var(--cse-dettaglio);
 }
 
 /* Regia: accanto al testo la miniatura della consolle (piccola apposta) */
@@ -327,7 +427,7 @@
 }
 
 .cse-posto--prossimo h2 {
-  color: var(--color-accent);
+  color: var(--cse-dettaglio);
 }
 
 .cse-azioni {
@@ -337,8 +437,8 @@
 }
 
 /* --- Sotto i 900px le colonne si impilano e niente resta fermo --------------
-   L'ordine è quello del sorgente, cioè del racconto: fascia, gimbal, posti
-   01-04, fascia, ritratto, posti 05-07. Le fasce tornano alla proporzione
+   L'ordine è quello del sorgente, cioè del racconto: fascia, ritratto, posti
+   01-04, fascia, gimbal, posti 05-07. Le fasce tornano alla proporzione
    3:2 della foto, quindi intere. Il fondale scorre con il testo. */
 @media (max-width: 900px) {
   .cse-fascia,
@@ -357,7 +457,24 @@
   .cse-corpo--inverso .cse-colonna {
     grid-column: auto;
     grid-row: auto;
-    justify-self: auto;
+  }
+
+  .cse-corpo--inverso .cse-foto-ritaglio {
+    margin-left: 0;
+  }
+
+  .cse-corpo--inverso .cse-foto figcaption {
+    text-align: left;
+  }
+
+  /* La scena di luce scorre con la pagina: sta in cima all'atto e sfuma nel
+     fondo chiaro, che continua da solo sotto il resto del testo */
+  .cse-scena-foto {
+    position: static;
+    height: min(100%, 150vw);
+    background-position: 62% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
   }
 
   .cse-foto {

@@ -2009,45 +2009,85 @@ non è più usato da nessuna variante, ma resta: lo usa il pannello della home.
   (la pagina di prima) non sono più usate da nessuna pagina.
 - Nav, breadcrumb e footer identici alle altre pagine.
 
-### Variante E: scaletta in due atti (15 novembre 2026)
+### Variante E: scaletta in due atti, luce e buio (15 novembre 2026)
 
 `chi-sono-e.html` + `css/chi-sono-e.css` (classi `cse-`), **nata dalla C**: stessi
 titolo, testi, collegamenti e scaletta dei sette posti; la C non è cambiata.
-Struttura: testata → fascia a tutta larghezza `verona-1` → **atto 1**, posti
-01-04, foto col gimbal ferma a sinistra → **stacco**, fascia a tutta
-larghezza `verona-2` → **atto 2**, posti 05-07, colonne invertite con
-`ritratto-studio.jpg` fermo a destra.
+La pagina è in due atti con due luci diverse:
 
-- Ogni foto ferma è `position: sticky` dentro il proprio atto, e fra i due
-  atti c'è la fascia: le due foto non sono mai a schermo insieme.
-- Per lo stacco è stata scelta `verona-2` e non `verona-3`: nel formato 21:9
-  la 3 perderebbe o la testa o le mani.
-- Dietro il testo dei due atti c'è `attrezzatura.jpg` al 12% di opacità
-  (velatura all'88%, variabile `--cse-fondale-opacita`), sfumata ai bordi con
-  una maschera. Resta ferma con un riquadro `sticky`, **non** con
-  `background-attachment: fixed` (rotto su Safari per iPhone). Il grigio del
-  testo secondario è `#aaaab2` invece di `#9a9aa2` per compensare.
-- Sotto i 900px tutto si impila nell'ordine del racconto e niente resta
-  fermo, fondale compreso; il ritratto è sempre intero (4:5, mai ritagliato).
+| | Cosa | Foto ferma | Dietro il testo | Scritte |
+|---|---|---|---|---|
+| Testata | saluto, titolo, introduzione | — | fondo del sito | stile del sito |
+| Fascia 1 | `verona-1.jpg` a tutta larghezza | — | — | — |
+| **Atto 1, LUCE** | posti 01-04 | `ritratto-studio.jpg`, a sinistra | `miar-fotografo-sfondo.jpg` su tutto l'atto, velata di chiaro | **scure** |
+| Fascia 2, lo stacco | `verona-2.jpg` a tutta larghezza | — | — | — |
+| **Atto 2, BUIO** | posti 05-07 | `al-lavoro-evento.jpg` (gimbal), a destra | `attrezzatura.jpg` dietro la colonna di testo | chiare, stile del sito |
+
+- **Foto ferme.** Ognuna è `position: sticky` dentro il proprio atto, e fra i
+  due atti c'è la fascia: non sono mai a schermo insieme. Il ritratto è
+  sempre intero (4:5, mai ritagliato); il gimbal è ritagliato dal lato
+  destro, dove c'è il braccio di un'altra persona.
+- **Fasce.** Hanno `width: 100%` esplicita: comanda la larghezza, e quando lo
+  schermo è basso `max-height` accorcia l'altezza e la foto si ritaglia in
+  verticale. Prima, senza `width`, toccato il massimo in altezza il browser
+  stringeva la fascia per salvare la proporzione (su 1350×640 restava larga
+  1040-1200 px, con il nero a destra). La prima è 21:9, lo stacco 2:1 e può
+  arrivare all'altezza intera dello schermo, perché `verona-2` è più stretta
+  sul soggetto. Per lo stacco è stata scelta `verona-2` e non `verona-3`: la
+  3, così larga, perderebbe o la testa o le mani.
+- **Atto di luce.** Fondo bianco caldo `#f0ece3` con sopra la scena MIAR al
+  30% di opacità (variabile `--cse-scena-opacita`). Il file
+  `miar-fotografo-sfondo.jpg` è **già sfocato** (1400 px, sfocatura 5 px, 52
+  KB), ricavato da `miar-fotografo.jpg` (l'originale, 455 KB, che la pagina
+  non carica): nessun `filter: blur` in CSS. Scritte scure: testo `#141416`,
+  secondario `#303036`. **L'oro del sito sul chiaro non si legge (1,5:1)**:
+  nell'atto di luce diventa bronzo scuro `#4a3006` per i numeretti e bronzo
+  medio `#6a470f` per sottolineature e spie. Linea della scaletta e filetti
+  sono neri trasparenti.
+- **Atto buio.** Lo stile di prima: `attrezzatura.jpg` al 12% dietro la
+  colonna di testo, sfumata ai bordi, oro del sito, grigio secondario
+  `#aaaab2`.
+- **Come cambiano i colori.** Tutte le regole della scaletta usano variabili
+  (`--cse-testo`, `--cse-secondario`, `--cse-dettaglio`, `--cse-tratto`,
+  `--cse-linea`, …) definite in `.cse` per il buio e ridefinite in
+  `.cse-atto--luce`: le regole sono le stesse, cambia solo la tavolozza.
+- **Lo stacco come passaggio luce-buio.** Sopra tocca il chiaro con un taglio
+  netto; negli ultimi 30% in basso la foto scende verso il nero della pagina
+  (sfumatura fino al 60%), come la luce che cala. Le due fasce rosse fanno lo
+  stesso lavoro: testata scura → rosso → luce → rosso → buio.
+- **Fondi fermi.** Scena e attrezzatura restano ferme con un riquadro
+  `sticky`, **non** con `background-attachment: fixed` (rotto su Safari per
+  iPhone).
+- **Sotto i 900px** tutto si impila nell'ordine del racconto (fascia,
+  ritratto, 01-04, fascia, gimbal, 05-07) e niente resta fermo: le fasce
+  tornano 3:2, intere; la scena di luce sta in cima all'atto e sfuma nel
+  fondo chiaro, che continua da solo.
 - La riga di confronto in cima alle cinque pagine ha anche la E.
 
-**Verificato** (Chrome, `python3 -m http.server 8001`) a 1440, 1100, 820 e
-375 px, a video e con uno script che scorre tutta la pagina a passi di 30px:
-nessuno scroll orizzontale; le due foto non sono mai a schermo insieme e
-nessuna delle due passa mai sopra la fascia dello stacco; a 1440 e 1100 il
-gimbal e il ritratto si fermano sotto la nav e poi ripartono con il loro
-atto, a 820 e 375 niente resta fermo e l'ordine è fascia, gimbal, 01-04,
-fascia, ritratto, 05-07; teste e mani dentro l'inquadratura in tutte le
-foto; 25 collegamenti tutti raggiungibili; nessun errore in console.
-Le larghezze sono state provate in un riquadro della misura giusta, perché
+**Contrasto, sul punto peggiore e non sulla media.** Nell'atto di luce il
+punto peggiore è dove la scena è nera (il corpo della macchina fotografica):
+lì il fondo risultante è `#a8a69f`. Calcolato sui pixel del file sfocato:
+testo e titoli 7,5:1, testo secondario 5,4:1, numeretti bronzo 5,0:1. Sul
+fondo chiaro senza scena sotto si arriva a 15:1. Nell'atto buio valgono i
+conti di prima (testo ≥ 14:1, grigio secondario ≥ 7:1 sopra la camera).
+**Se si alza l'opacità della scena il contrasto scende**: a 0,36 il
+secondario è già a 4,5:1.
+
+**Verificato** (Chrome, `python3 -m http.server 8001`) a 1440×900, 1350×640,
+1100×800, 820×1000 e 375×740, più 1920×700, a video e con uno script che
+scorre tutta la pagina a passi di 30px: le due fasce vanno da 0 alla
+larghezza intera a ogni misura (a 1350×640: 1350×548 e 1350×640); nessuno
+scroll orizzontale; le due foto ferme mai a schermo insieme e mai sopra la
+fascia; da 1100 in su si fermano sotto la nav e ripartono con il loro atto,
+a 820 e 375 niente resta fermo e l'ordine è quello detto sopra; teste e mani
+dentro l'inquadratura in tutte le foto; nessun errore in console.
+Le misure sono state provate in un riquadro della dimensione giusta, perché
 la finestra di Chrome non si lascia ridimensionare.
 
-La fascia dello stacco è 2:1 e non 21:9 come la prima: in 21:9 la mano sulla
-maniglia del cavalletto usciva dal bordo in basso.
-
-**DA FARE**: provare il fondale su un iPhone vero. La tecnica non usa
-`background-attachment: fixed` e su telefono il fondale scorre comunque con
-il testo, ma su Safari per iPhone non è stato provato.
+**DA FARE**: provare i fondi fermi su un iPhone vero (su telefono comunque
+scorrono). **Da chiedere a Samuele**: nella scena MIAR si riconosce, sfocata
+e velata, una famiglia con un bambino: serve il loro consenso per usarla
+come sfondo.
 
 ### Come si chiude il prototipo
 
