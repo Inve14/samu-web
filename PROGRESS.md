@@ -2033,13 +2033,6 @@ Il ramo `vimeo` del player non si è potuto provare sui video di Samuele
 (privati): è stato provato con un video pubblico di esempio di Vimeo, che si
 carica nel riquadro 9:16.
 
-### Da sapere: i pannelli anteprimano video nascosti
-
-Il pannello Sport di `video.html` scorre cinque copertine, **tutte di video
-ora nascosti** (`au-piacenza`, `day-1`, `au-lecco`, `cus-vs-au`, `day-2`); il
-pannello Video di `lavoro.html` ne ha una (`day-1`). Non è stato toccato: da
-decidere se sostituirle finché i video non tornano visibili.
-
 ### Verifiche fatte (Chrome, `python3 -m http.server 8001`)
 
 - **Galleria Sport**: Rugby 2 (voci 8 e 11), Calcio 3 (15, 16, 17). Eventi 6,
