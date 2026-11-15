@@ -1,0 +1,391 @@
+/* ==========================================================================
+   chi-sono-e.css — Chi Sono, variante E: SCALETTA IN DUE ATTI (prototipo).
+   Nasce dalla C (stessi testi, stessa scaletta dei sette posti) ma la divide
+   in due con uno stacco, come un cambio di scena:
+
+     testata
+     fascia a tutta larghezza (verona-1)
+     ATTO 1, posti 01-04: foto col gimbal ferma a sinistra, testo a destra
+     fascia a tutta larghezza (verona-2)  <- lo stacco
+     ATTO 2, posti 05-07: testo a sinistra, ritratto in studio fermo a destra
+
+   Ogni foto ferma è `position: sticky` DENTRO il proprio atto: finito l'atto
+   smette di stare ferma e se ne va con la pagina. Le due foto non si
+   incontrano mai: in mezzo c'è la fascia, e i due atti sono contenitori
+   separati. Dietro il testo dei due atti c'è l'attrezzatura su fondo nero,
+   molto velata. Va con chi-sono-e.html.
+   ========================================================================== */
+.cse {
+  padding-top: var(--nav-height);
+
+  /* Quanto si vede il fondale dietro il testo: 0.12 equivale a una velatura
+     scura all'88%. Più basso = più scuro, testo più staccato. */
+  --cse-fondale-opacita: 0.12;
+  /* Testo secondario: un filo più chiaro del --color-text-muted del sito
+     (#9a9aa2), per compensare il fondale. Anche sopra la camera il contrasto
+     resta sopra quello che il grigio normale ha oggi sul fondo pieno. */
+  --cse-testo-secondario: #aaaab2;
+  --cse-stacco: clamp(3rem, 7vw, 6rem);
+}
+
+.cse-pagina,
+.cse-corpo {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-inline: var(--space-md);
+}
+
+.cse-pagina {
+  padding-top: var(--space-sm);
+}
+
+/* --- Testata (come nella C) ------------------------------------------------ */
+.cse-testata {
+  padding-bottom: clamp(var(--space-md), 5vw, var(--space-lg));
+}
+
+.cse-saluto {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.cse-testata h1 {
+  max-width: 15em;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6.4vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cse-intro {
+  max-width: 52ch;
+  margin-top: var(--space-md);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: #cfcfd4;
+}
+
+/* --- Fasce a tutta larghezza ------------------------------------------------
+   Da bordo a bordo, senza angoli smussati né sfumature: un taglio netto. In
+   formato cinema la foto 3:2 perde un terzo dell'altezza: `object-position`
+   tiene dentro la testa in alto e le mani sulla camera in basso. */
+.cse-fascia {
+  margin: 0;
+  aspect-ratio: 21 / 9;
+  max-height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+  background: #000;
+}
+
+.cse-fascia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.cse-fascia--stacco img {
+  object-position: 50% 62%;
+}
+
+/* --- I due atti ------------------------------------------------------------ */
+.cse-atto {
+  padding-block: var(--cse-stacco);
+}
+
+.cse-corpo {
+  display: grid;
+  grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+  gap: clamp(var(--space-md), 6vw, 6rem);
+  align-items: start;
+}
+
+/* Secondo atto: colonne invertite. Nel sorgente il ritratto precede il testo
+   (è l'ordine giusto su telefono); qui la griglia lo sposta a destra. */
+.cse-corpo--inverso {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+}
+
+.cse-corpo--inverso .cse-foto {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.cse-corpo--inverso .cse-colonna {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* --- Le foto ferme ---------------------------------------------------------
+   Ferme finché dura il loro atto, poi scorrono via con lui. */
+.cse-foto {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-sm));
+  width: 100%;
+}
+
+/* Gimbal: il riquadro taglia il 18% destro della foto (braccio di un'altra
+   persona): l'immagine è più larga del riquadro e ancorata a sinistra */
+.cse-foto-ritaglio {
+  position: relative;
+  /* Mai più alta dello schermo: si stringe in larghezza, la proporzione
+     (e quindi il ritaglio) resta la stessa */
+  width: min(100%, calc((100vh - var(--nav-height) - 5rem) * 5 / 8));
+  aspect-ratio: 5 / 8;
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+}
+
+.cse-foto-ritaglio img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 122%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.cse-foto figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Ritratto: sempre INTERO, nella sua proporzione 4:5. Nessun ritaglio, quindi
+   né la faccia né la mano con la macchina possono uscire dal riquadro; se lo
+   schermo è basso si stringe invece di tagliarsi. */
+.cse-foto--ritratto {
+  width: min(100%, calc((100vh - var(--nav-height) - 3rem) * 4 / 5));
+}
+
+.cse-foto--ritratto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-frame);
+}
+
+/* --- Colonna di testo con il fondale ---------------------------------------
+   Il fondale è un riquadro alto quanto lo schermo, `sticky` dentro la colonna:
+   resta fermo mentre il testo scorre, e non usa `background-attachment:
+   fixed`, che su Safari per iPhone non funziona. La maschera lo sfuma ai
+   bordi, così non si vede mai il rettangolo della foto. */
+.cse-colonna {
+  position: relative;
+  min-width: 0;
+}
+
+.cse-fondale {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cse-fondale-foto {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  height: calc(100svh - var(--nav-height));
+  max-height: 100%;
+  background: url('../assets/foto/chi-sono/attrezzatura.jpg') 70% 50% / cover no-repeat;
+  opacity: var(--cse-fondale-opacita);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 58% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 58% 50%, #000 35%, transparent 100%);
+}
+
+/* --- La scaletta: linea verticale con una spia per ogni posto -------------- */
+.cse-scaletta {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  border-left: 1px solid #2c2c33;
+}
+
+.cse-posto {
+  position: relative;
+  padding: 0 0 clamp(var(--space-md), 5vw, 4.5rem) clamp(1.4rem, 4vw, 3.2rem);
+}
+
+.cse-posto:last-child {
+  padding-bottom: 0;
+}
+
+/* La spia sulla linea */
+.cse-posto::before {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: -0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cse-posto:hover::before,
+.cse-posto:focus-within::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px rgba(201, 162, 107, 0.18);
+}
+
+.cse-numero {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.cse-numero span {
+  margin-left: 0.8em;
+  color: var(--cse-testo-secondario);
+}
+
+.cse-posto h2 {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cse-cosa {
+  max-width: 46ch;
+  margin-top: 0.6rem;
+  color: var(--cse-testo-secondario);
+}
+
+.cse-per {
+  max-width: 44rem;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid #1f1f24;
+}
+
+.cse-per p {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.cse-per a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: color var(--transition-fast);
+}
+
+.cse-per a:hover,
+.cse-per a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Regia: accanto al testo la miniatura della consolle (piccola apposta) */
+.cse-per--foto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.cse-per--foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: var(--radius);
+}
+
+/* L'ultimo posto è quello ancora libero */
+.cse-posto--prossimo::before {
+  border-style: dashed;
+}
+
+.cse-posto--prossimo h2 {
+  color: var(--color-accent);
+}
+
+.cse-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-sm);
+}
+
+/* --- Sotto i 900px le colonne si impilano e niente resta fermo --------------
+   L'ordine è quello del sorgente, cioè del racconto: fascia, gimbal, posti
+   01-04, fascia, ritratto, posti 05-07. Le fasce tornano alla proporzione
+   3:2 della foto, quindi intere. Il fondale scorre con il testo. */
+@media (max-width: 900px) {
+  .cse-fascia {
+    aspect-ratio: 3 / 2;
+    max-height: none;
+  }
+
+  .cse-corpo,
+  .cse-corpo--inverso {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .cse-corpo--inverso .cse-foto,
+  .cse-corpo--inverso .cse-colonna {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+  }
+
+  .cse-foto {
+    position: static;
+    max-width: 20rem;
+  }
+
+  .cse-foto-ritaglio,
+  .cse-foto--ritratto {
+    width: 100%;
+  }
+
+  .cse-fondale-foto {
+    position: static;
+    height: min(100%, 130vw);
+    background-position: 62% 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cse-pagina,
+  .cse-corpo {
+    padding-inline: var(--space-sm);
+  }
+
+  .cse-pagina {
+    padding-top: var(--space-xs);
+  }
+
+  .cse-scaletta {
+    margin-left: 0.4rem;
+  }
+
+  .cse-per--foto {
+    grid-template-columns: minmax(0, 1fr) 4.8rem;
+    gap: var(--space-sm);
+  }
+}

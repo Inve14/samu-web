@@ -1905,7 +1905,8 @@ deciso se toglierla o rifarla per i ruoli.
 > **PROTOTIPI, branch `chi-sono-varianti` (non pushato).** `chi-sono.html`,
 > `chi-sono-b.html`, `chi-sono-c.html` e `chi-sono-d.html` esistono per
 > scegliere, guardandole una dopo l'altra, come presentare Samuele.
-> **Scelta fatta, ne resta una sola: le altre tre si tolgono con `git rm`,
+> **Dal 15 novembre le varianti sono cinque (c'è anche la E, `chi-sono-e.html`).**
+> **Scelta fatta, ne resta una sola: le altre quattro si tolgono con `git rm`,
 > insieme alla riga di confronto e al suo CSS.** I passi esatti sono qui
 > sotto, in "Come si chiude il prototipo" — scritti subito, perché con
 > Streaming ce ne siamo accorti dopo.
@@ -2008,13 +2009,46 @@ non è più usato da nessuna variante, ma resta: lo usa il pannello della home.
   (la pagina di prima) non sono più usate da nessuna pagina.
 - Nav, breadcrumb e footer identici alle altre pagine.
 
+### Variante E: scaletta in due atti (15 novembre 2026)
+
+`chi-sono-e.html` + `css/chi-sono-e.css` (classi `cse-`), **nata dalla C**: stessi
+titolo, testi, collegamenti e scaletta dei sette posti; la C non è cambiata.
+Struttura: testata → fascia a tutta larghezza `verona-1` → **atto 1**, posti
+01-04, foto col gimbal ferma a sinistra → **stacco**, fascia a tutta
+larghezza `verona-2` → **atto 2**, posti 05-07, colonne invertite con
+`ritratto-studio.jpg` fermo a destra.
+
+- Ogni foto ferma è `position: sticky` dentro il proprio atto, e fra i due
+  atti c'è la fascia: le due foto non sono mai a schermo insieme.
+- Per lo stacco è stata scelta `verona-2` e non `verona-3`: nel formato 21:9
+  la 3 perderebbe o la testa o le mani.
+- Dietro il testo dei due atti c'è `attrezzatura.jpg` al 12% di opacità
+  (velatura all'88%, variabile `--cse-fondale-opacita`), sfumata ai bordi con
+  una maschera. Resta ferma con un riquadro `sticky`, **non** con
+  `background-attachment: fixed` (rotto su Safari per iPhone). Il grigio del
+  testo secondario è `#aaaab2` invece di `#9a9aa2` per compensare.
+- Sotto i 900px tutto si impila nell'ordine del racconto e niente resta
+  fermo, fondale compreso; il ritratto è sempre intero (4:5, mai ritagliato).
+- La riga di confronto in cima alle cinque pagine ha anche la E.
+
+**Verificato**: a 1440×900 a video (testata, atto 1, stacco, atto 2); a 1440,
+1100, 820 e 375 px con uno script (nessuno scroll orizzontale, ordine dei
+blocchi, le due foto mai insieme e mai sopra la fascia, 25 collegamenti tutti
+raggiungibili), nessun errore in console.
+**DA FARE**: guardare a video 1100, 820 e 375 px (ritagli delle fasce, mani e
+facce), e provare il fondale su un iPhone vero.
+
 ### Come si chiude il prototipo
+
+Le varianti sono **cinque** (A, B, C, D, E): scelta fatta, quelle da
+eliminare sono **quattro**. La E dipende dalla C solo per storia, non per
+file: si può tenere l'una e cancellare l'altra.
 
 1. **Si tiene la variante scelta.** Se non è A, il suo HTML prende il posto
    di `chi-sono.html` (`git mv`, perché menu e pannello della home puntano
    lì), si toglie il suo `noindex` e il suo CSS si può rinominare
    `css/chi-sono.css` aggiornando il `<link>`.
-2. **Si cancellano le altre tre con `git rm`**: i loro `chi-sono-x.html` e
+2. **Si cancellano le altre quattro con `git rm`**: i loro `chi-sono-x.html` e
    `css/chi-sono-x.css` (per A: `css/chi-sono-a.css`).
 3. **Si toglie l'impalcatura**, tutta marcata "PROTOTIPO — DA TOGLIERE":
    `git rm css/varianti-prototipo.css`, il `<link>` che lo carica e il blocco
@@ -2027,7 +2061,7 @@ non è più usato da nessuna variante, ma resta: lo usa il pannello della home.
    caricare Fraunces. Le foto di `assets/foto/chi-sono/` non usate dalla
    variante scelta si possono togliere, **tranne `profilo.jpg` e le tre
    Verona**, usate dal pannello della home.
-5. `grep -rn "chi-sono-[abcd]\|varianti-proto" --include='*.html' --include='*.css' --include='*.js' .`
+5. `grep -rn "chi-sono-[abcde]\|varianti-proto" --include='*.html' --include='*.css' --include='*.js' .`
    non deve trovare più niente (esclusi `_to_delete/` e questo file).
 
 ### Verifiche fatte (Chrome headless, `python3 -m http.server 8001`)

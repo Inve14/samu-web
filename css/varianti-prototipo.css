@@ -1,9 +1,9 @@
 /* ==========================================================================
    PROTOTIPO — DA TOGLIERE quando si sceglie la variante definitiva di
-   Chi Sono. Riga discreta in cima a chi-sono.html e chi-sono-b/c/d.html per
-   saltare fra le quattro impaginazioni. Con la scelta fatta si cancellano
+   Chi Sono. Riga discreta in cima a chi-sono.html e chi-sono-b/c/d/e.html per
+   saltare fra le cinque impaginazioni. Con la scelta fatta si cancellano
    questo file, il <link> che lo carica e il <nav class="varianti-proto">
-   (vedi PROGRESS.md, "Chi Sono: quattro varianti").
+   (vedi PROGRESS.md, "Chi Sono: cinque varianti").
    ========================================================================== */
 .varianti-proto {
   display: flex;
