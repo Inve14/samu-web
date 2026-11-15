@@ -2017,38 +2017,66 @@ La pagina è in due atti con due luci diverse:
 
 | | Cosa | Foto ferma | Dietro il testo | Scritte |
 |---|---|---|---|---|
-| Testata | saluto, titolo, introduzione | — | fondo del sito | stile del sito |
+| Testata | saluto, titolo, introduzione; a destra il logo in filigrana | — | fondo del sito | stile del sito |
 | Fascia 1 | `verona-1.jpg` a tutta larghezza | — | — | — |
 | **Atto 1, LUCE** | posti 01-04 | `ritratto-studio.jpg`, a sinistra | `miar-fotografo-sfondo.jpg` su tutto l'atto, velata di chiaro | **scure** |
-| Fascia 2, lo stacco | `verona-2.jpg` a tutta larghezza | — | — | — |
+| Fascia 2, lo stacco | `verona-3.jpg` a tutta larghezza | — | — | — |
 | **Atto 2, BUIO** | posti 05-07 | `al-lavoro-evento.jpg` (gimbal), a destra | `attrezzatura.jpg` dietro la colonna di testo | chiare, stile del sito |
 
 - **Foto ferme.** Ognuna è `position: sticky` dentro il proprio atto, e fra i
   due atti c'è la fascia: non sono mai a schermo insieme. Il ritratto è
   sempre intero (4:5, mai ritagliato); il gimbal è ritagliato dal lato
   destro, dove c'è il braccio di un'altra persona.
+- **Logo in filigrana.** Nella testata, nello spazio vuoto a destra del
+  titolo, `assets/logo-sc-filigrana.png` (1000×972, bianco su trasparente) a
+  opacità 8%: alto quasi quanto la testata, decorativo (`alt` vuoto,
+  `aria-hidden`, `pointer-events: none`). È largo al massimo il 26% della
+  testata, così resta sempre a destra della fine del titolo (misurato da 700
+  a 1920 px: mai sovrapposto al testo). **Sotto i 768px è nascosto**: il
+  titolo occupa tutta la larghezza, e nell'unico angolo libero verrebbe
+  grande come il logo della barra subito sopra, un doppione.
 - **Fasce.** Hanno `width: 100%` esplicita: comanda la larghezza, e quando lo
   schermo è basso `max-height` accorcia l'altezza e la foto si ritaglia in
   verticale. Prima, senza `width`, toccato il massimo in altezza il browser
   stringeva la fascia per salvare la proporzione (su 1350×640 restava larga
-  1040-1200 px, con il nero a destra). La prima è 21:9, lo stacco 2:1 e può
-  arrivare all'altezza intera dello schermo, perché `verona-2` è più stretta
-  sul soggetto. Per lo stacco è stata scelta `verona-2` e non `verona-3`: la
-  3, così larga, perderebbe o la testa o le mani.
+  1040-1200 px, con il nero a destra). La prima (`verona-1`) è 21:9.
+  **Lo stacco è `verona-3.jpg`, solo in questa pagina**, in 16:9 e può
+  arrivare all'altezza intera dello schermo: nella foto la parte che conta va
+  dalla cima della cuffia (circa 150 px dall'alto su 1200) alla mano destra
+  sul cavalletto (circa 1050 px), tre quarti dell'altezza, che in 21:9 non ci
+  starebbero. `object-position: 50% 35%`: se lo schermo è basso si perde
+  prima il fondo della foto, mai la testa (a 1350×640 la fascia è 1350×640 e
+  la mano sul cavalletto arriva al bordo in basso).
 - **Atto di luce.** Fondo bianco caldo `#f0ece3` con sopra la scena MIAR al
   30% di opacità (variabile `--cse-scena-opacita`). Il file
-  `miar-fotografo-sfondo.jpg` è **già specchiato e molto sfocato** (18 KB),
-  ricavato da `miar-fotografo.jpg` (l'originale, 455 KB, che la pagina non
-  carica): nessun `transform` e nessun `filter: blur` in CSS. **Non si
-  riconosce nessuno**: né volti né figure, restano le luci, i colori, la
-  sagoma chiara del photo wall a sinistra e la macchia blu del fotografo a
-  destra. Per rigenerarlo: originale specchiato in orizzontale, ridotto a
-  1400 px, sfocatura gaussiana di raggio 45, poi ridotto a 1000 px, JPEG
-  q82. Con raggio 30 si contavano ancora le tre persone. Scritte scure:
-  testo `#141416`, secondario `#303036`. **L'oro del sito sul chiaro non si
-  legge (1,5:1)**: nell'atto di luce diventa bronzo scuro `#4a3006` per i
-  numeretti e bronzo medio `#6a470f` per sottolineature e spie. Linea della
-  scaletta e filetti sono neri trasparenti.
+  `assets/foto/chi-sono/miar-fotografo-sfondo.jpg` (86 KB) è **specchiato in
+  orizzontale e appena ammorbidito**: nessun `transform` e nessun
+  `filter: blur` in CSS. La scena resta riconoscibile, il fotografo di spalle
+  a destra e il photo wall a sinistra. Scritte scure: testo `#141416`,
+  secondario `#303036`. **L'oro del sito sul chiaro non si legge (1,5:1)**:
+  nell'atto di luce diventa bronzo scuro `#4a3006` per i numeretti e bronzo
+  medio `#6a470f` per sottolineature e spie. Linea della scaletta e filetti
+  sono neri trasparenti.
+- **L'originale della scena NON è nel repository.** `miar-fotografo.jpg`, la
+  versione nitida, è stato tolto con `git rm` e sta in
+  `immagini/chi-sono/miar-fotografo.jpg` (`immagini/` è esclusa da git): non
+  deve finire online. **Attenzione**: resta nella storia del branch
+  `chi-sono-varianti` (commit `eca7c2d`), che non è mai stato pushato; se
+  questo branch venisse pushato così com'è, il file nitido andrebbe online
+  con la storia. Prima del push va deciso se riscrivere la storia del branch.
+  Per rigenerare lo sfondo (Python con Pillow, dalla cartella del progetto):
+
+  ```python
+  from PIL import Image, ImageFilter, ImageOps
+  src = Image.open('immagini/chi-sono/miar-fotografo.jpg').convert('RGB')
+  src = ImageOps.mirror(src).resize((1400, 788), Image.LANCZOS)
+  src.filter(ImageFilter.GaussianBlur(2)).save(
+      'assets/foto/chi-sono/miar-fotografo-sfondo.jpg',
+      quality=76, optimize=True, progressive=True)
+  ```
+
+  Il raggio 2 è la scelta attuale. Storia: prima versione raggio 5, poi una
+  prova a raggio 45 (irriconoscibile, scartata), poi questa.
 - **Atto buio.** Lo stile di prima: `attrezzatura.jpg` al 12% dietro la
   colonna di testo, sfumata ai bordi, oro del sito, grigio secondario
   `#aaaab2`.
@@ -2057,9 +2085,10 @@ La pagina è in due atti con due luci diverse:
   `--cse-linea`, …) definite in `.cse` per il buio e ridefinite in
   `.cse-atto--luce`: le regole sono le stesse, cambia solo la tavolozza.
 - **Lo stacco come passaggio luce-buio.** Sopra tocca il chiaro con un taglio
-  netto; negli ultimi 30% in basso la foto scende verso il nero della pagina
-  (sfumatura fino al 60%), come la luce che cala. Le due fasce rosse fanno lo
-  stesso lavoro: testata scura → rosso → luce → rosso → buio.
+  netto; nell'ultimo 18% in basso la foto scende appena verso il nero della
+  pagina (sfumatura fino al 40%: lì c'è la mano sul cavalletto, che deve
+  restare visibile). Le due fasce rosse fanno lo stesso lavoro: testata scura
+  → rosso → luce → rosso → buio.
 - **Fondi fermi.** Scena e attrezzatura restano ferme con un riquadro
   `sticky`, **non** con `background-attachment: fixed` (rotto su Safari per
   iPhone).
@@ -2070,13 +2099,13 @@ La pagina è in due atti con due luci diverse:
 - La riga di confronto in cima alle cinque pagine ha anche la E.
 
 **Contrasto, sul punto peggiore e non sulla media.** Nell'atto di luce il
-punto peggiore è dove la scena è più scura (la maglia blu del fotografo):
-lì il fondo risultante è `#aba9ab`. Calcolato sui pixel del file sfocato:
-testo e titoli 7,9:1, testo secondario 5,6:1, numeretti bronzo 5,2:1 (con
-la sfocatura leggera di prima erano 7,5, 5,4 e 5,0). Sul fondo chiaro senza
-scena sotto si arriva a 15:1. Nell'atto buio valgono i conti di prima (testo
-≥ 14:1, grigio secondario ≥ 7:1 sopra la camera). **Se si alza l'opacità
-della scena il contrasto scende.**
+punto peggiore è dove la scena è nera (il corpo della macchina fotografica):
+lì il fondo risultante è `#a8a59f`. Calcolato sui pixel del file: testo e
+titoli 7,5:1, testo secondario 5,3:1, numeretti bronzo 5,0:1, tutti sopra
+4,5:1. Sul fondo chiaro senza scena sotto si arriva a 15:1. Nell'atto buio
+valgono i conti di prima (testo ≥ 14:1, grigio secondario ≥ 7:1 sopra la
+camera). **Se si alza l'opacità della scena il contrasto scende**: a 0,36 il
+secondario è già a 4,5:1.
 
 **Verificato** (Chrome, `python3 -m http.server 8001`) a 1440×900, 1350×640,
 1100×800, 820×1000 e 375×740, più 1920×700, a video e con uno script che
@@ -2089,12 +2118,18 @@ dentro l'inquadratura in tutte le foto; nessun errore in console.
 Le misure sono state provate in un riquadro della dimensione giusta, perché
 la finestra di Chrome non si lascia ridimensionare.
 
-La scena specchiata e più sfocata è stata ricontrollata a 1440 e a 375 px,
-anche portandola per prova al 100% di opacità senza testo sopra: nessuna
-persona riconoscibile.
+Dopo le ultime modifiche (logo in filigrana, scena meno sfocata, stacco con
+`verona-3`) ricontrollato a 1440×900, 1350×640 e 375×740: testata col logo,
+sfondo del primo atto, stacco con testa e mani dentro, fasce da bordo a
+bordo, nessuno scroll orizzontale, nessun errore in console.
 
 **DA FARE**: provare i fondi fermi su un iPhone vero (su telefono comunque
 scorrono).
+
+**DA CHIEDERE A SAMUELE, prima di pubblicare**: nella scena MIAR dietro il
+primo atto le persone sono **riconoscibili** anche se velate: una famiglia
+con un bambino davanti al photo wall. Serve il loro consenso per usarla come
+sfondo; altrimenti va cambiata la foto o aumentata molto la sfocatura.
 
 ### Come si chiude il prototipo
 
