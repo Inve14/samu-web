@@ -1954,6 +1954,100 @@ descrizione** ("camere broadcast", "produzioni in studio e broadcast TV",
 che la descrizione non ha. Se la ripetizione disturba, basta togliere il campo
 `competenze` da Operatore Video.
 
+## Video di novembre: Vimeo, `soloLink` e `nascosto` (15 novembre 2026)
+
+Branch `video-novembre`, creato da `main`. **Non pubblicato**: il push lo
+autorizza Carlo dopo aver visto il risultato.
+
+Samuele ha aggiornato la lista: nel gruppo Rugby cinque video passano da
+YouTube a Vimeo e ne arrivano cinque nuovi (Education and Sport, Day 3-7),
+solo su Vimeo.
+
+### Stato su Vimeo: tutti e dieci PRIVATI
+
+Controllati uno per uno il 15 novembre, senza login, sia senza referer sia con
+`samuelecasabianca.com` come referer (per escludere un embed limitato al
+dominio): `https://player.vimeo.com/video/<id>` risponde sempre con la pagina
+"Private Video on Vimeo", e l'oEmbed di Vimeo dà 404.
+
+| Voce | Video | Vimeo | Nel dataset |
+|---|---|---|---|
+| 7 | AU – Piacenza | `1244894479` | `vimeo` + `soloLink: true` |
+| 9 | AU – Lecco | `1244895011` | `vimeo` + `soloLink: true` |
+| 10 | CUS – AU | `1244896106` | `vimeo` + `soloLink: true` |
+| 12 | Education and Sport — Day 1 | `1244896584` | `vimeo` + `soloLink: true` |
+| 13 | Education and Sport — Day 2 | `1244897029` | `vimeo` + `soloLink: true` |
+| 18 | Education and Sport — Day 3 | `1244897089` | nuova, `nascosto: true` |
+| 19 | Education and Sport — Day 4 | `1244897581` | nuova, `nascosto: true` |
+| 20 | Education and Sport — Day 5 | `1244897676` | nuova, `nascosto: true` |
+| 21 | Education and Sport — Day 6 | `1244898070` | nuova, `nascosto: true` |
+| 22 | Education and Sport — Day 7 | `1244898106` | nuova, `nascosto: true` |
+
+Il dataset ha quindi 22 voci, di cui **17 visibili** (le stesse di prima).
+
+### Cosa è cambiato nel codice
+
+- **`videoPlayerHtml()`** (`js/main.js`), ora cinque casi in quest'ordine:
+  `soloLink` → copertina con il pulsante "Guarda su YouTube" (nuova scheda,
+  `rel="noopener"`); `vimeo` → embed `player.vimeo.com/video/<id>?dnt=1`;
+  `youtube` → embed come prima; `src`; segnaposto. `verticale` dà il 9:16 in
+  tutti i casi. Vimeo vince su YouTube, così `youtube` può restare nella voce
+  come riferimento.
+- **`videoVisibili()`** (`js/main.js`): `VIDEO_DATA` senza le voci
+  `nascosto: true`. La usano la galleria (`initVideoGallery`) e
+  `video-watch.html`, sia per cercare il video sia per i correlati: l'indirizzo
+  diretto di una voce nascosta dà "Video non trovato". **Chi in futuro legge
+  `VIDEO_DATA` per mostrare qualcosa deve passare da qui.**
+- **CSS**: `.watch-player--link` e `.watch-player-btn` in `css/style.css`.
+- Commento in testa a `js/video-data.js`: documentati `vimeo`, `soloLink` e
+  `nascosto`; corretto il paragrafo su `STREAM_DATA`, che parlava ancora di
+  segnaposto e cartella vuota.
+
+### ATTENZIONE: il pulsante porta a una pagina che non parte
+
+Il pulsante apre il video giusto (verificato: la scheda si intitola "AU vs
+PIACENZA 13 10 2024", "EDUCATION SPORT 2026 DAY 1"), ma **su youtube.com tutti
+e cinque dicono ancora "Video unavailable"**, come il 4 novembre: provato in
+Chrome con un account collegato e senza login da riga di comando
+(`playabilityStatus: UNPLAYABLE`). AU – CUS, stesso canale, risponde `OK`.
+Quindi `soloLink` toglie il player rotto dal sito, ma chi preme il pulsante
+trova un video che non si vede. È probabile che Samuele li veda perché è
+collegato come proprietario. Finché non si sblocca YouTube o Vimeo diventa
+pubblico, questi cinque video di fatto non sono guardabili da nessuna parte.
+
+### Quando Vimeo diventa pubblico
+
+1. Ricontrollare `https://player.vimeo.com/video/<id>` per ogni id (il titolo
+   della pagina non deve essere "Private Video").
+2. Voci 7, 9, 10, 12, 13: **togliere `soloLink`**. Parte il player Vimeo.
+3. Voci 18-22: **togliere `nascosto`** e aggiungere `poster` e `durata`. **La
+   copertina manca**: va ricavata dalla **miniatura di Vimeo** (campo
+   `thumbnail_url` di `https://vimeo.com/api/oembed.json?url=https://vimeo.com/<id>`,
+   disponibile solo a video pubblico), scaricata e passata per la solita
+   pipeline in `assets/video/poster/`. Fino ad allora in galleria avrebbero il
+   segnaposto. Nota: in `_to_delete/poster-non-usati/` ci sono ancora
+   `day-3.jpg` … `day-7.jpg`, i fotogrammi dei vecchi file locali; usarli solo
+   se si conferma che i montaggi su Vimeo sono gli stessi.
+
+Il ramo `vimeo` del player non si è potuto provare sui video di Samuele
+(privati): è stato provato con un video pubblico di esempio di Vimeo, che si
+carica nel riquadro 9:16.
+
+### Verifiche fatte (Chrome, `python3 -m http.server 8001`)
+
+- **Gallerie**: Sport 10 riquadri (Rugby 7, Calcio 3), Eventi 6, Matrimoni 1.
+  Nessuna voce 18-22, nessun segnaposto.
+- **Voci 7, 9, 10, 12, 13**: copertina con pulsante, niente "Video
+  unavailable"; il link porta all'id YouTube della voce.
+- **Voci 18-22**: indirizzo diretto → "Video non trovato"; non compaiono fra i
+  correlati di nessuna delle 17 pagine.
+- **Gli altri 12 video**: embed YouTube invariato, 8 correlati ciascuno.
+- **Console**: nessun errore, a parte l'eccezione "video non trovato" che la
+  pagina lancia apposta per gli id inesistenti (c'era già).
+- **Larghezza telefono (390 px)**: tutte le 22 pagine e le tre gallerie
+  caricate in un riquadro largo 390 px, nessuno scroll orizzontale, pulsante
+  dentro il player. (La finestra di Chrome non si è lasciata ridimensionare.)
+
 ## Barra di navigazione nuova (tutte le pagine)
 
 Sostituisce la vecchia barra su **tutte e 18 le pagine**, seguendo lo schema
@@ -2365,10 +2459,10 @@ nella riga social delle pagine a pannelli.
 
 ## Prossimi passi
 
-0. **Video "BLOCCATO"** (AU vs Piacenza, AU vs Lecco, CUS vs AU, Education and
-   Sport Day 1 e 2): non si riproducono né nell'embed né su YouTube. Va deciso
-   cosa mostra la loro pagina e va chiesto a Samuele il motivo del blocco —
-   vedi "Video e ruoli: verifica sul documento del cliente".
+0. **Video rugby su Vimeo** (voci 7, 9, 10, 12, 13 e le nuove 18-22): il 15
+   novembre erano tutti privati su Vimeo, e i cinque su YouTube non partono
+   nemmeno su youtube.com. Chiedere a Samuele di renderli pubblici su Vimeo,
+   poi seguire "Quando Vimeo diventa pubblico" in "Video di novembre".
 1. Ricevere le foto mancanti (Brand, Gala, Calcio, Pallavolo) e inserirle con la
    stessa pipeline usata per le altre categorie (vedi "Immagini reali inserite").
 2. ~~Pubblicare i video~~ — fatto: tutti e 13 su YouTube. Per aggiungerne

@@ -49,8 +49,9 @@
   <main class="page-content">
     <div class="watch-layout">
       <div class="watch-main">
-        <!-- Player iniettato da JS: <video controls> reale se la voce di
-             VIDEO_DATA ha un `src`, altrimenti il segnaposto -->
+        <!-- Player iniettato da JS (videoPlayerHtml in js/main.js): embed
+             Vimeo o YouTube, copertina con pulsante, file locale o segnaposto,
+             secondo i campi della voce di VIDEO_DATA -->
         <div id="watch-player-slot"></div>
         <h1 class="watch-title" id="watch-title"></h1>
         <div class="watch-meta" id="watch-meta"></div>
@@ -72,7 +73,11 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = Number(params.get('v'));
-    const current = VIDEO_DATA.find((v) => v.id === id);
+    // videoVisibili() (js/main.js) esclude le voci con `nascosto: true`: il loro
+    // indirizzo diretto finisce nel ramo "Video non trovato" qui sotto, come
+    // un id che non esiste
+    const visibili = videoVisibili();
+    const current = visibili.find((v) => v.id === id);
 
     // Id inesistente: NON si ripiega sul primo video dell'elenco. Quel
     // comportamento (`|| VIDEO_DATA[0]`) mostrava un video a caso — in
@@ -118,7 +123,7 @@
     document.title = `${current.titolo} — Samuele Casabianca`;
 
     // Video correlati: prima quelli della stessa categoria, poi gli altri
-    const others = VIDEO_DATA.filter((v) => v.id !== current.id);
+    const others = visibili.filter((v) => v.id !== current.id);
     const sameCategory = others.filter((v) => v.categoria === current.categoria);
     const rest = others.filter((v) => v.categoria !== current.categoria);
     const related = [...sameCategory, ...rest].slice(0, 8);
