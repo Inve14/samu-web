@@ -2031,12 +2031,23 @@ larghezza `verona-2` → **atto 2**, posti 05-07, colonne invertite con
   fermo, fondale compreso; il ritratto è sempre intero (4:5, mai ritagliato).
 - La riga di confronto in cima alle cinque pagine ha anche la E.
 
-**Verificato**: a 1440×900 a video (testata, atto 1, stacco, atto 2); a 1440,
-1100, 820 e 375 px con uno script (nessuno scroll orizzontale, ordine dei
-blocchi, le due foto mai insieme e mai sopra la fascia, 25 collegamenti tutti
-raggiungibili), nessun errore in console.
-**DA FARE**: guardare a video 1100, 820 e 375 px (ritagli delle fasce, mani e
-facce), e provare il fondale su un iPhone vero.
+**Verificato** (Chrome, `python3 -m http.server 8001`) a 1440, 1100, 820 e
+375 px, a video e con uno script che scorre tutta la pagina a passi di 30px:
+nessuno scroll orizzontale; le due foto non sono mai a schermo insieme e
+nessuna delle due passa mai sopra la fascia dello stacco; a 1440 e 1100 il
+gimbal e il ritratto si fermano sotto la nav e poi ripartono con il loro
+atto, a 820 e 375 niente resta fermo e l'ordine è fascia, gimbal, 01-04,
+fascia, ritratto, 05-07; teste e mani dentro l'inquadratura in tutte le
+foto; 25 collegamenti tutti raggiungibili; nessun errore in console.
+Le larghezze sono state provate in un riquadro della misura giusta, perché
+la finestra di Chrome non si lascia ridimensionare.
+
+La fascia dello stacco è 2:1 e non 21:9 come la prima: in 21:9 la mano sulla
+maniglia del cavalletto usciva dal bordo in basso.
+
+**DA FARE**: provare il fondale su un iPhone vero. La tecnica non usa
+`background-attachment: fixed` e su telefono il fondale scorre comunque con
+il testo, ma su Safari per iPhone non è stato provato.
 
 ### Come si chiude il prototipo
 

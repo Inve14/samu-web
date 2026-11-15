@@ -90,8 +90,14 @@
   object-position: 50% 78%;
 }
 
+/* Lo stacco è un po' più alto (2:1): in 21:9 la mano sulla maniglia del
+   cavalletto usciva dal bordo in basso */
+.cse-fascia--stacco {
+  aspect-ratio: 2 / 1;
+}
+
 .cse-fascia--stacco img {
-  object-position: 50% 62%;
+  object-position: 50% 80%;
 }
 
 /* --- I due atti ------------------------------------------------------------ */
@@ -335,7 +341,8 @@
    01-04, fascia, ritratto, posti 05-07. Le fasce tornano alla proporzione
    3:2 della foto, quindi intere. Il fondale scorre con il testo. */
 @media (max-width: 900px) {
-  .cse-fascia {
+  .cse-fascia,
+  .cse-fascia--stacco {
     aspect-ratio: 3 / 2;
     max-height: none;
   }
