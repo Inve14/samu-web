@@ -29,13 +29,6 @@
                   `youtube`, che può restare nella voce come riferimento.
                   ATTENZIONE: funziona solo se il video su Vimeo è pubblico
                   (o incorporabile); se è privato l'embed chiede il login
-     soloLink     true: niente player. La pagina mostra la copertina con sopra
-                  il pulsante "Guarda su YouTube", che apre
-                  https://www.youtube.com/watch?v=<youtube> in una nuova
-                  scheda. Richiede `youtube` e vince su `vimeo`. Serve per i
-                  video che YouTube non lascia incorporare finché la copia su
-                  Vimeo è privata: quando diventa pubblica basta TOGLIERE
-                  `soloLink` e parte il player Vimeo
      nascosto     true: la voce resta nel dataset ma il sito la ignora. Non
                   compare nelle gallerie, nei video correlati né nei
                   conteggi, e il suo indirizzo diretto (video-watch.html?v=ID)
@@ -165,16 +158,17 @@ const VIDEO_DATA = [
   { id: 6, titolo: 'Matrimonio Claudia & Ivan — 14 settembre 2024', categoria: 'matrimoni', canale: 'Samuele Casabianca', durata: '4:58', verticale: false, youtube: 'EWtwaJ0knOQ', poster: 'assets/video/poster/matrimonio-claudia-ivan-14-09-2024.jpg', descrizione: 'Video di matrimonio realizzato da Samuele Casabianca.' },
 
   // ---- Sport / Rugby (tutti verticali) ----
-  // Le voci con `soloLink` sono i cinque video che YouTube non lascia
-  // incorporare: la copia su Vimeo (campo `vimeo`) il 15 novembre 2026 era
-  // ancora PRIVATA. Quando diventa pubblica, togliere `soloLink`.
-  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', vimeo: '1244894479', soloLink: true, poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  // Le voci 7, 9, 10, 12 e 13 sono `nascosto: true`: YouTube ne blocca la
+  // riproduzione (anche su youtube.com) e la copia su Vimeo (campo `vimeo`)
+  // il 15 novembre 2026 era ancora PRIVATA. Quando diventa pubblica, togliere
+  // `nascosto`: parte il player Vimeo.
+  { id: 7, titolo: 'AU – Piacenza — 13 ottobre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: '-2qaXyOJheM', vimeo: '1244894479', nascosto: true, poster: 'assets/video/poster/au-piacenza-13-10-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
   { id: 8, titolo: 'AU – CUS — 30 marzo', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:38', verticale: true, youtube: 'j4ac9Vh25Q0', poster: 'assets/video/poster/au-cus-30-marzo.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', vimeo: '1244895011', soloLink: true, poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', vimeo: '1244896106', soloLink: true, poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 9, titolo: 'AU – Lecco', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:45', verticale: true, youtube: 'mAFzy_zPfL8', vimeo: '1244895011', nascosto: true, poster: 'assets/video/poster/au-lecco.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 10, titolo: 'CUS – AU — 8 dicembre 2024', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'BF8hiFUey-Y', vimeo: '1244896106', nascosto: true, poster: 'assets/video/poster/cus-vs-au-08-12-2024.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
   { id: 11, titolo: 'AU – Settimo Torinese', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:30', verticale: true, youtube: '19W51NMPBBY', poster: 'assets/video/poster/au-settimo-torinese.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', vimeo: '1244896584', soloLink: true, poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
-  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', vimeo: '1244897029', soloLink: true, poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 12, titolo: 'Education and Sport 2026 — Day 1', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:31', verticale: true, youtube: 'NkFm30vPViY', vimeo: '1244896584', nascosto: true, poster: 'assets/video/poster/day-1.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
+  { id: 13, titolo: 'Education and Sport 2026 — Day 2', categoria: 'sport', gruppo: 'Rugby', canale: 'Samuele Casabianca', durata: '1:28', verticale: true, youtube: 'NTZT6TC8wmw', vimeo: '1244897029', nascosto: true, poster: 'assets/video/poster/day-2.jpg', descrizione: 'Video sportivo realizzato da Samuele Casabianca.' },
   // Day 3-7: esistono solo su Vimeo e il 15 novembre 2026 erano ancora PRIVATI,
   // quindi `nascosto: true`. Quando Samuele li rende pubblici: togliere
   // `nascosto` e aggiungere `poster` (dalla miniatura di Vimeo) e `durata`.

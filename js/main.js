@@ -251,37 +251,20 @@ function videoVisibili() {
   return VIDEO_DATA.filter((v) => !v.nascosto);
 }
 
-/* Player della pagina di riproduzione. Cinque casi, in quest'ordine:
-   1. `soloLink` (con `youtube`): niente player. Copertina con sopra il
-      pulsante "Guarda su YouTube", che apre il video in una nuova scheda.
-      Serve per i video che YouTube non lascia incorporare e che su Vimeo non
-      sono ancora pubblici: vince anche sul campo `vimeo`, che resta scritto
-      nella voce in attesa che il video diventi pubblico.
-   2. `vimeo`: embed di Vimeo. `dnt=1` chiede a Vimeo di non tracciare il
+/* Player della pagina di riproduzione. Quattro casi, in quest'ordine:
+   1. `vimeo`: embed di Vimeo. `dnt=1` chiede a Vimeo di non tracciare il
       visitatore, come youtube-nocookie.com per YouTube.
-   3. `youtube`: embed di YouTube. Dominio youtube-nocookie.com: non scrive
+   2. `youtube`: embed di YouTube. Dominio youtube-nocookie.com: non scrive
       cookie finché non si preme play.
-   4. `src`: file locale, con `preload="metadata"` e niente autoplay — i file
+   3. `src`: file locale, con `preload="metadata"` e niente autoplay — i file
       sono da decine di MB, così la pagina scarica solo l'intestazione. Non
       funziona online: i .mp4 non stanno nel repository (vedi .gitignore).
-   5. nessuno di questi: segnaposto.
+   4. nessuno di questi: segnaposto.
    Vimeo viene prima di YouTube: una voce può tenere `youtube` come
    riferimento anche dopo il passaggio a Vimeo.
    In tutti i casi `verticale` dà al riquadro la proporzione 9:16. */
 function videoPlayerHtml(v) {
   const vertical = v.verticale ? ' is-vertical' : '';
-  if (v.soloLink && v.youtube) {
-    const cover = v.poster
-      ? `<img src="${escapeHtml(v.poster)}" alt="${escapeHtml(v.titolo)}">`
-      : '';
-    return `
-      <div class="watch-player watch-player--real watch-player--link${vertical}">
-        ${cover}
-        <a class="btn watch-player-btn"
-          href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}"
-          target="_blank" rel="noopener">Guarda su YouTube</a>
-      </div>`;
-  }
   if (v.vimeo) {
     return `
       <div class="watch-player watch-player--real${vertical}">

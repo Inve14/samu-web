@@ -1127,40 +1127,6 @@ body.menu-open .site-nav {
   display: block;
 }
 
-/* Voce `soloLink`: niente player, la copertina con sopra il pulsante che
-   porta al video su YouTube. La copertina è scurita perché il pulsante resti
-   leggibile su qualunque fotogramma; senza copertina resta il fondo nero. */
-.watch-player--link {
-  position: relative;
-}
-
-.watch-player--link img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.55;
-}
-
-.watch-player--link .watch-player-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  padding: 0.8rem 1.4rem;
-  white-space: nowrap;
-  text-align: center;
-  background: var(--color-bg);
-  color: var(--color-text);
-}
-
-.watch-player--link .watch-player-btn:hover,
-.watch-player--link .watch-player-btn:focus-visible {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
 .watch-player-icon {
   font-size: 3rem;
 }
