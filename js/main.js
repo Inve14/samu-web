@@ -241,16 +241,43 @@ function videoThumbHtml(v, baseClass = 'video-thumb') {
     </div>`;
 }
 
-/* Player della pagina di riproduzione. Tre casi, in quest'ordine:
-   1. `youtube`: embed di YouTube. È l'unico che funziona anche online, perché
-      i file .mp4 non stanno nel repository (vedi .gitignore). Dominio
-      youtube-nocookie.com: non scrive cookie finché non si preme play.
-   2. `src`: file locale, con `preload="metadata"` e niente autoplay — i file
-      sono da decine di MB, così la pagina scarica solo l'intestazione.
-   3. nessuno dei due: segnaposto. */
+/* Voci di VIDEO_DATA che il sito mostra: quelle con `nascosto: true` restano
+   nel dataset ma non esistono per nessuna pagina. Gallerie, video correlati,
+   conteggi e ricerca per id passano tutti da qui, così una voce nascosta non
+   può comparire per dimenticanza; aprendo il suo indirizzo diretto
+   video-watch.html risponde "Video non trovato". */
+function videoVisibili() {
+  if (typeof VIDEO_DATA === 'undefined') return [];
+  return VIDEO_DATA.filter((v) => !v.nascosto);
+}
+
+/* Player della pagina di riproduzione. Quattro casi, in quest'ordine:
+   1. `vimeo`: embed di Vimeo. `dnt=1` chiede a Vimeo di non tracciare il
+      visitatore, come youtube-nocookie.com per YouTube.
+   2. `youtube`: embed di YouTube. Dominio youtube-nocookie.com: non scrive
+      cookie finché non si preme play.
+   3. `src`: file locale, con `preload="metadata"` e niente autoplay — i file
+      sono da decine di MB, così la pagina scarica solo l'intestazione. Non
+      funziona online: i .mp4 non stanno nel repository (vedi .gitignore).
+   4. nessuno di questi: segnaposto.
+   Vimeo viene prima di YouTube: una voce può tenere `youtube` come
+   riferimento anche dopo il passaggio a Vimeo.
+   In tutti i casi `verticale` dà al riquadro la proporzione 9:16. */
 function videoPlayerHtml(v) {
+  const vertical = v.verticale ? ' is-vertical' : '';
+  if (v.vimeo) {
+    return `
+      <div class="watch-player watch-player--real${vertical}">
+        <iframe
+          src="https://player.vimeo.com/video/${encodeURIComponent(v.vimeo)}?dnt=1"
+          title="${escapeHtml(v.titolo)}"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>`;
+  }
   if (v.youtube) {
-    const vertical = v.verticale ? ' is-vertical' : '';
     return `
       <div class="watch-player watch-player--real${vertical}">
         <iframe
@@ -269,7 +296,6 @@ function videoPlayerHtml(v) {
         <span class="watch-player-label">Video placeholder</span>
       </div>`;
   }
-  const vertical = v.verticale ? ' is-vertical' : '';
   const poster = v.poster ? ` poster="${escapeHtml(v.poster)}"` : '';
   return `
     <div class="watch-player watch-player--real${vertical}">
@@ -295,7 +321,8 @@ function initVideoGallery() {
   if (!gallery || typeof VIDEO_DATA === 'undefined') return;
 
   const categoria = gallery.dataset.videoCategoria;
-  const videos = VIDEO_DATA.filter((v) => v.categoria === categoria);
+  // Solo le voci visibili: quelle con `nascosto: true` non entrano in galleria
+  const videos = videoVisibili().filter((v) => v.categoria === categoria);
 
   if (videos.length === 0) {
     gallery.innerHTML = '<p class="video-gallery-empty">Video in arrivo.</p>';
