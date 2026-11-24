@@ -4,14 +4,17 @@
 immagini/
 
 # ---- Video ----
-# I 22 MP4 (~2,2 GB) non stanno nel repo: esistono solo in locale in
-# assets/video/ e video-watch.html li legge da lì, quindi online la
-# riproduzione non funziona finché non vengono caricati altrove (vedi
-# PROGRESS.md, "Deploy"). Le miniature in assets/video/poster/ restano.
+# I video del sito stanno su YouTube (vedi PROGRESS.md, "Tutti i video su
+# YouTube"): video-watch.html li incorpora da lì. I vecchi MP4 rimasti in
+# locale in assets/video/eventi, matrimoni e sport (~2,2 GB) non servono
+# più al sito e restano fuori dal repo. Le miniature in assets/video/poster/
+# invece ci sono.
 *.mp4
 *.mov
 *.MP4
 *.MOV
+# Eccezione: il video breve (1,8 MB, muto) che chi-sono.html riproduce da sé
+!assets/video/dietro-le-quinte-miar.mp4
 
 # ---- Scarti ----
 _to_delete/

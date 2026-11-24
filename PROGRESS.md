@@ -123,6 +123,11 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
   passa da carta a rosso a nero scorrendo; B, C, D, E e la riga di confronto
   rimosse (branch `chi-sono-varianti`, in pari con `main`, non pushato) —
   vedi "Chi Sono: scelta la variante A, il foglio cambia colore scorrendo"
+- [x] **Chi Sono in quattro zone** (carta con i ritratti in studio, rosso con
+  le foto di Verona, scuro con il video MIAR, contatti sul nero) — vedi
+  "Chi Sono: quattro zone, video e contatti"
+- [ ] **Consenso degli ospiti nel video MIAR** di Chi Sono: due persone sono
+  riconoscibili — vedi "Chi Sono: quattro zone, video e contatti"
 - [ ] **Testo di Chi Sono da far leggere a Samuele**: è una bozza scritta al
   posto suo, in prima persona — vedi "Chi Sono: quattro varianti…", "Il testo"
 - [ ] Contenuti reali di Streaming (struttura pronta, ma
@@ -170,7 +175,7 @@ Video (con le 3 categorie annidate).
 | File | Descrizione |
 |---|---|
 | `index.html` | Landing: hero col nome + 3 pannelli (Chi Sono / Il Mio Lavoro / Contattami) — foto reali; crossfade su Chi Sono e Contattami, collage a scorrimento continuo (`panel--scroll`) su Il Mio Lavoro |
-| `chi-sono.html` | Bio editoriale (ex variante A): foglio da rivista con ritratto in studio fuso con la carta, testo con i lavori cliccabili, foto di Verona a tutta giustezza. Scorrendo il foglio passa da carta a rosso a nero. Stile in `css/chi-sono.css`, colore in `js/chi-sono.js` |
+| `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta), rosso (regia e camera, foto di Verona a lato), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
 | `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
 | `celebrazioni.html` | 2 pannelli con foto reali: Matrimoni / Feste Private |
@@ -186,11 +191,11 @@ Video (con le 3 categorie annidate).
 | `video-matrimoni.html` | Galleria masonry video — 1 video (generata da `VIDEO_DATA`) |
 | `video-sport.html` | Galleria masonry video — 15 video (generata da `VIDEO_DATA`) |
 | `video-watch.html` | Pagina di riproduzione video: **`<video controls>` reale** + correlati, legge `?v=ID&cat=CATEGORIA`; breadcrumb "Lavoro / Video / Categoria / Titolo" |
-| `contattami.html` | Form contatti (mailto:) + email/Instagram/LinkedIn |
+| `contattami.html` | Form contatti (mailto:) + email/Instagram/LinkedIn. Modulo e collegamenti li inserisce `initContatti()` di `js/main.js`, gli stessi del fondo di `chi-sono.html` |
 | `css/style.css` | Tutto lo stile; variabili tema in `:root` in cima al file |
 | `css/streaming.css` | Stile della sola pagina `streaming.html` (fasce dei ruoli, mirino, striscia di foto) |
 | `css/chi-sono.css` | Stile della sola pagina `chi-sono.html`; i colori passano da sei variabili (`--fondo`, `--testo`, …) |
-| `js/chi-sono.js` | Il cambio di colore di `chi-sono.html` legato allo scorrimento, con il contrasto garantito a ogni fotogramma |
+| `js/chi-sono.js` | Il cambio di colore di `chi-sono.html` legato allo scorrimento, con il contrasto garantito a ogni fotogramma; avvio e pausa del video |
 | `js/streaming.js` | Impaginazione di `streaming.html` a partire da `STREAM_DATA` e `STREAM_INTRO` |
 | `js/panels.js` | `initVerticalPanels()`: crossfade slide solo-hover, collage `panel--scroll`, inquadratura per foto e `data-src` in `data-images`, transizioni animate tra pagine a pannelli |
 | `js/main.js` | Menu hamburger overlay, breadcrumb adattivo (`initBreadcrumb`), lightbox galleria, form mailto, gallerie video (`initVideoGallery`) — tutto in auto-init su DOMContentLoaded — + helper condivisi delle sezioni video (`escapeHtml`, `videoThumbHtml`, `videoPlayerHtml`) |
@@ -2303,6 +2308,10 @@ quello che si vede senza JavaScript).
 
 ### Dove avvengono i cambi
 
+> **Superato** dalla struttura in quattro zone: i punti di oggi sono in
+> "Chi Sono: quattro zone, video e contatti". Questi valevano per la pagina
+> con la foto di Verona a tutta larghezza.
+
 | Tratto | Comincia | Finisce |
 |---|---|---|
 | **Carta → rosso** | quando la **citazione** entra dal basso dello schermo, ma mai prima che il **ritratto** sia uscito del tutto dall'alto (non solo sotto la barra, che è trasparente all'8%) | quando il bordo alto della **foto di Verona** arriva a **metà schermo** |
@@ -2351,6 +2360,149 @@ Chrome pilotato con puppeteer (script fuori dal repo) a 1440×900, 1350×640,
   telefono vero va guardato soprattutto lo scorrimento a inerzia di iOS:
   gli eventi di scroll arrivano anche durante l'inerzia, quindi il colore
   dovrebbe seguire, ma non è stato provato.
+
+## Chi Sono: quattro zone, video e contatti (24 novembre 2026)
+
+Branch `chi-sono-varianti`, **non pushato**. La pagina diventa un racconto
+in quattro zone, con gli stessi passaggi di colore legati allo scorrimento
+della sezione precedente (stessa tecnica, stesso controllo del contrasto).
+
+### Le quattro zone
+
+| Zona | Fondo | Cosa c'è |
+|---|---|---|
+| 1. **Carta** | `#ece8df` | Testata con il ritratto in studio; "Tre mestieri" con `ritratto-gessato-1.jpg` a lato; "Con la macchina fotografica" (solo il primo paragrafo) con `ritratto-gessato-2.jpg` a lato |
+| cerniera | carta → rosso | La **citazione**, da sola su uno schermo intero: il fondo cambia mentre c'è solo lei |
+| 2. **Rosso** | `#5a1813` | "In regia" con la miniatura della regia; "Da operatore" con `verona-2.jpg` a lato (e la sua didascalia); "Al montaggio" con `verona-3.jpg` a lato |
+| 3. **Scuro** | rosso → `#0e0e10` | Il video `dietro-le-quinte-miar.mp4` e il pulsante "Guarda il mio lavoro" |
+| 4. **Contatti** | `#0e0e10` | Etichetta "Contattami", il paragrafo di chiusura ("Se hai una diretta…") con la firma, poi modulo e collegamenti; si salda al footer |
+
+- **Testi non riscritti**, solo spostati. "Con la macchina fotografica" è
+  salito nella zona carta (i ritratti in studio hanno la macchina
+  fotografica in mano). Il suo secondo paragrafo, l'invito a scrivere, e la
+  firma sono scesi nella sezione contatti, sopra il modulo: il collegamento
+  "scrivimi" ora porta al modulo (`#contatti-modulo`) invece che a
+  `contattami.html`. Il pulsante "Contattami" è stato tolto (il modulo è
+  subito sotto); "Guarda il mio lavoro" è sotto il video.
+- **verona-1 non è usata** in pagina: ha più persone sullo sfondo e un
+  uomo in primo piano in basso a destra; verona-2 e verona-3 rendono meglio
+  e bastano le due chieste.
+- **Ritratti in gessato**: fondo bianco pieno, `mix-blend-mode: multiply`
+  come il ritratto della testata. Le gambe sono tagliate dal bordo basso
+  della foto: una sfumatura (`mask-image` dal 72% al 98% dell'altezza) le
+  scioglie nella carta, così non si vede la riga dritta. Larghi al massimo
+  17rem. Portano `data-solo-carta`, come il ritratto della testata: lo script
+  non comincia il rosso finché uno di loro è sullo schermo.
+- **Verona a lato**: ritagliate in 4:5 (`object-position` 26% per verona-2,
+  36% per verona-3, scelti perché restino dentro cuffie, viso e le due
+  mani). Su telefono vanno a tutta larghezza e intere (3:2), senza ritaglio.
+- **Su telefono** le foto a lato vanno sotto il loro testo, nell'ordine del
+  racconto; niente è fisso sullo schermo, quindi nulla copre il testo.
+
+### ⚠️ Tre ritratti in fila: ripetitivo
+
+Con il ritratto della testata sono **tre figure intere in studio, in fila,
+con la macchina fotografica in mano**, e le due in gessato sono quasi la
+stessa foto (stesso completo, stessa posa con la macchina alzata). Su
+desktop si regge, perché stanno a destra con il testo accanto; **su
+telefono, dove si impilano, l'effetto è ripetitivo**. Non ne è stata tolta
+nessuna, come chiesto: va deciso con Samuele. Le strade più semplici:
+tenerne una sola in gessato, oppure usarne una solo su desktop.
+
+### Il video (zona scura)
+
+- `assets/video/dietro-le-quinte-miar.mp4`: 6,6 s, 1280×720, senza audio,
+  1,8 MB; copertina `assets/video/poster/dietro-le-quinte-miar.jpg`.
+- **Nel repo nonostante `*.mp4`**: `.gitignore` ha l'eccezione
+  `!assets/video/dietro-le-quinte-miar.mp4` (dopo `*.mp4` e `*.MP4`; su Mac
+  `*.MP4` prende anche i minuscoli). Verificato: `git check-ignore -q` dà 1
+  (non ignorato) e `git add --dry-run` lo aggiunge, mentre gli altri MP4 di
+  `assets/video/eventi/` restano esclusi. Aggiornato anche il commento, che
+  parlava ancora dei 22 MP4 letti in locale.
+- **Comportamento** (`js/chi-sono.js`): muto, in loop, `playsinline`,
+  `preload="none"` (il file si scarica solo quando serve). Un
+  IntersectionObserver lo fa partire quando almeno un quarto è sullo schermo
+  e lo mette in pausa quando esce. Con il **movimento ridotto** non parte:
+  copertina con un pulsante play tondo; dopo il click compaiono i controlli
+  del browser. Se il browser rifiuta l'avvio automatico (per esempio iOS in
+  risparmio energetico) compare lo stesso pulsante. Senza JavaScript restano
+  i controlli del browser.
+- Altezza: non supera mai lo schermo sotto la barra (larghezza massima
+  calcolata da `100svh`), così su 1350×640 si vede intero.
+
+### ⚠️ Consenso: nel video due ospiti sono riconoscibili
+
+Nel video MIAR **la coppia in posa davanti al photo wall è riconoscibile**
+in volto (e si vedono anche due uomini sulla destra e una ragazza
+accovacciata). Prima di pubblicare serve il loro consenso, oppure va
+scelto un altro spezzone. Era già stato segnalato per la foto della scena
+MIAR della variante E.
+
+### Contatti: una sola fonte
+
+`contattami.html` resta. Modulo e collegamenti non sono più scritti
+nell'HTML: `initContatti()` in `js/main.js` li inserisce in ogni elemento
+`[data-contatti]`, come già succede per il menu. Così `contattami.html` e il
+fondo di Chi Sono mostrano lo stesso modulo, e una modifica si fa in un
+punto solo. `initContactForm()` ora aggancia ogni `.contact-form` della
+pagina e legge i campi per `name`; l'indirizzo è nella costante
+`CONTATTI_EMAIL` (con il TODO dell'email reale). Su Chi Sono il modulo usa i
+colori del foglio (etichette tenui, link chiari, "Invia" in oro) invece di
+quelli fissi del sito. Da sapere: senza JavaScript il modulo non c'è, ma
+anche prima senza JavaScript non funzionava (il mailto lo compone lo script).
+
+### Dove avvengono i cambi
+
+| Tratto | Comincia | Finisce |
+|---|---|---|
+| **Carta → rosso** | quando **tutte** le foto `data-solo-carta` sono uscite dall'alto (in pratica il secondo ritratto in gessato; la citazione è allora sola, al centro dello schermo) e la citazione è entrata | quando "In regia" arriva a metà schermo, e comunque dopo almeno mezzo schermo di scorrimento |
+| **Rosso → nero** | quando il **video** entra dal basso | quando il bordo alto del video arriva a un terzo dello schermo; contatti e footer sono già sul nero |
+
+Le scritte passano da scure a chiare a circa metà del primo tratto, mentre
+la citazione sale verso l'alto. Misurato (scorrimento in px):
+
+| Finestra | Carta fino a | Scritte chiare da | Rosso pieno | Nero pieno da (pagina finisce a) |
+|---|---|---|---|---|
+| 1440×900 | 1726 | 1968 | 2150–2980 | 3522 (4945) |
+| 1350×640 | 1620 | 1792 | 1922–2882 | 3268 (4618) |
+| 820×1100 | 1432 | 1728 | 1950–2534 | 3198 (4182) |
+| 375×800 | 2248 | 2464 | 2626–3886 | 4368 (5372) |
+
+Durante la verifica la prima versione faceva **scattare** il rosso: il
+secondo ritratto finiva troppo vicino a "In regia", e lo script anticipava
+l'inizio del tratto (con il ritratto ancora sullo schermo, già sul rosa).
+Ora la citazione occupa uno schermo intero e lo script, se serve, allunga il
+tratto invece di anticiparlo.
+
+### Verifiche fatte (Chrome headless, `python3 -m http.server 8001`)
+
+A 1440×900, 1350×640, 820×1100 e 375×800; movimento ridotto emulato a 1440
+e 375.
+
+- **Contrasto a ogni passo di 8px**, contro il fondo di quel momento: titoli,
+  saluto, sommario, occhiello, etichette, testo, capolettera, collegamenti,
+  citazione, didascalie, firma, pulsante sotto il video, etichette del
+  modulo, testo e collegamenti dei contatti, "Invia". **Minimo 4,50:1 in
+  ogni momento** (bronzo sulla carta 4,64, oro sul rosso 5,6, oro sul nero
+  8,1); nessun valore sotto soglia a nessuna larghezza.
+- **Ritratti**: in nessun passo uno dei tre è sullo schermo con il fondo
+  diverso dalla carta.
+- **Video**: in cima alla pagina è fermo e il file non è stato scaricato;
+  sullo schermo parte (tempo che avanza), fuori si ferma, tornando riparte.
+  Con il movimento ridotto resta fermo con il pulsante; dopo il click parte
+  con i controlli.
+- **Modulo**: compilato e inviato su `chi-sono.html` e su `contattami.html`:
+  in entrambi apre `mailto:` con oggetto "Richiesta dal sito — Nome" e il
+  corpo con nome, email e messaggio; i tre collegamenti sono quelli di
+  prima. `contattami.html` è identica a prima a vista.
+- **Schermate** a ogni larghezza dall'alto in basso: teste e mani dentro in
+  tutte le foto; ritratti in gessato senza rettangolo né riga in basso.
+- **Immagini**: tutte caricate; nessuna immagine del repo senza pagina che
+  la usi (verona-1 e `profilo.jpg` servono ancora al pannello Chi Sono della
+  home).
+- **Scroll orizzontale**: nessuno. **Console e rete**: nessun errore.
+- **Non verificato**: Safari, un iPhone vero (in particolare l'avvio
+  automatico del video), il movimento ridotto impostato davvero dal sistema.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 

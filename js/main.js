@@ -1,5 +1,5 @@
 /* ==========================================================================
-   main.js — utility condivise: menu mobile, lightbox galleria, form contatti
+   main.js — utility condivise: menu mobile, lightbox galleria, contatti
    Si auto-inizializza in base a ciò che trova nel DOM, quindi basta
    includerlo in fondo a ogni pagina.
    ========================================================================== */
@@ -191,25 +191,57 @@ function initLightbox() {
   });
 }
 
+/* ---------- Contatti: modulo e collegamenti ----------
+   Il markup è iniettato via JS (come il menu) in ogni elemento con
+   [data-contatti]: contattami.html e il fondo di chi-sono.html mostrano così
+   lo stesso modulo e gli stessi collegamenti, scritti in un punto solo. */
+const CONTATTI_EMAIL = 'sc.samuelecasabianca@gmail.com'; // TODO: email reale di Samuele
+
+function initContatti() {
+  document.querySelectorAll('[data-contatti]').forEach((box) => {
+    box.innerHTML = `
+      <!-- Il form compone un mailto: con i dati inseriti (nessun backend) -->
+      <form class="contact-form" novalidate>
+        <label for="nome">
+          Nome
+          <input type="text" id="nome" name="nome" required placeholder="Il tuo nome">
+        </label>
+        <label for="email">
+          Email
+          <input type="email" id="email" name="email" required placeholder="latuaemail@esempio.it">
+        </label>
+        <label for="messaggio">
+          Messaggio
+          <textarea id="messaggio" name="messaggio" required placeholder="Raccontami il tuo progetto..."></textarea>
+        </label>
+        <button type="submit" class="btn btn--accent">Invia</button>
+      </form>
+
+      <div class="contact-links">
+        <span>Email: <a href="mailto:${CONTATTI_EMAIL}">${CONTATTI_EMAIL}</a></span>
+        <span>Instagram: <a href="https://www.instagram.com/sc.fotoevideo/?hl=it" target="_blank" rel="noopener">@sc.fotoevideo</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/samuele-casabianca-0387b7237/" target="_blank" rel="noopener">Samuele Casabianca</a></span>
+      </div>`;
+  });
+}
+
 /* ---------- Form contatti ----------
    Nessun backend: compone un mailto: con i dati inseriti. */
 function initContactForm() {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
+  document.querySelectorAll('.contact-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = form.querySelector('[name="nome"]').value.trim();
+      const email = form.querySelector('[name="email"]').value.trim();
+      const messaggio = form.querySelector('[name="messaggio"]').value.trim();
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nome = form.querySelector('#nome').value.trim();
-    const email = form.querySelector('#email').value.trim();
-    const messaggio = form.querySelector('#messaggio').value.trim();
+      const subject = encodeURIComponent(`Richiesta dal sito — ${nome}`);
+      const body = encodeURIComponent(
+        `Nome: ${nome}\nEmail: ${email}\n\n${messaggio}`
+      );
 
-    const subject = encodeURIComponent(`Richiesta dal sito — ${nome}`);
-    const body = encodeURIComponent(
-      `Nome: ${nome}\nEmail: ${email}\n\n${messaggio}`
-    );
-
-    // TODO: sostituire con l'email reale di Samuele
-    window.location.href = `mailto:sc.samuelecasabianca@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${CONTATTI_EMAIL}?subject=${subject}&body=${body}`;
+    });
   });
 }
 
@@ -373,6 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initBreadcrumb();
   initLightbox();
+  initContatti();
   initContactForm();
   initVideoGallery();
 });

@@ -1,8 +1,9 @@
 /* ==========================================================================
    chi-sono.js — Chi Sono: il foglio cambia colore scorrendo.
 
-   Tre stati: CARTA (testata e primi blocchi) → ROSSO (intorno alla foto di
-   Verona, .csa-tavola) → NERO (ultimi blocchi, saldato al footer). Il colore
+   Tre stati per quattro zone: CARTA (testata, ritratti in studio) → ROSSO
+   (regia e camera, foto di Verona) → NERO (il video e i contatti, saldati
+   al footer). Il colore
    segue lo scorrimento in modo continuo: niente animazioni CSS, niente
    transition, quindi fondo e scritte cambiano nello stesso fotogramma.
 
@@ -29,11 +30,12 @@
   'use strict';
 
   var radice = document.querySelector('.csa');
-  var ritratto = document.querySelector('.csa-ritratto');
+  // Le foto col fondo bianco fuso nella carta: finché se ne vede una, niente rosso
+  var soloCarta = document.querySelectorAll('[data-solo-carta]');
   var citazione = document.querySelector('.csa-citazione');
-  var tavola = document.querySelector('.csa-tavola');
-  var footer = document.querySelector('.site-footer');
-  if (!radice || !ritratto || !citazione || !tavola || !footer) return;
+  var rossa = document.querySelector('[data-zona="rossa"]');
+  var video = document.querySelector('.csa-video');
+  if (!radice || !soloCarta.length || !citazione || !rossa || !video) return;
 
   // I tre stati. "Testo" e compagni sono il colore di PROGETTO: quello che
   // si vede a stato fermo. Il contrasto minimo è imposto da contrastoMin.
@@ -136,25 +138,29 @@
   function avanzamento() {
     var y = window.pageYOffset;
     var vh = window.innerHeight;
-    var barra = parseFloat(getComputedStyle(document.documentElement)
-      .getPropertyValue('--nav-height')) || 92;
     var max = document.documentElement.scrollHeight - vh;
     function doc(el, lato) { return el.getBoundingClientRect()[lato] + y; }
 
     // CARTA → ROSSO: comincia quando la citazione entra dal basso, ma mai
-    // prima che il ritratto sia uscito del tutto dallo schermo (il suo fondo
-    // bianco si fonde solo con la carta; e la barra in alto è trasparente
-    // all'8%, quindi non basta che sia passato sotto la barra). Finisce
-    // quando la foto di Verona ha il bordo alto a metà schermo.
-    var fine1 = doc(tavola, 'top') - vh * 0.5;
-    var inizio1 = Math.max(doc(ritratto, 'bottom'), doc(citazione, 'top') - vh);
-    inizio1 = Math.min(inizio1, fine1 - 1);
+    // prima che tutte le foto [data-solo-carta] (ritratto della testata e
+    // ritratti in gessato) siano uscite del tutto dallo schermo: il loro
+    // fondo bianco si fonde solo con la carta, e la barra in alto è
+    // trasparente all'8%, quindi non basta che siano passate sotto la barra.
+    // Finisce quando la zona rossa ("In regia") arriva a metà schermo, e
+    // comunque non prima di mezzo schermo di scorrimento: se i ritratti
+    // finiscono tardi si allunga il tratto, non si anticipa l'inizio.
+    var uscitaCarta = 0;
+    for (var i = 0; i < soloCarta.length; i++) {
+      uscitaCarta = Math.max(uscitaCarta, doc(soloCarta[i], 'bottom'));
+    }
+    var inizio1 = Math.max(uscitaCarta, doc(citazione, 'top') - vh);
+    var fine1 = Math.max(doc(rossa, 'top') - vh * 0.5, inizio1 + vh * 0.5);
 
-    // ROSSO → NERO: comincia quando la foto arriva alla barra in alto e
-    // finisce quando il footer entra dal basso (o in fondo alla pagina, se
-    // il footer è già visibile prima), così si salda senza stacco.
-    var inizio2 = Math.max(fine1, doc(tavola, 'top') - barra);
-    var fine2 = Math.min(doc(footer, 'top') - vh, max);
+    // ROSSO → NERO: comincia quando il video entra dal basso e finisce
+    // quando il suo bordo alto arriva a un terzo dello schermo: il video e
+    // i contatti sotto stanno già sul nero, che si salda al footer.
+    var inizio2 = Math.max(fine1, doc(video, 'top') - vh);
+    var fine2 = Math.min(doc(video, 'top') - vh / 3, max);
     if (fine2 < inizio2 + 150) fine2 = Math.min(max, inizio2 + 150);
     if (fine2 <= inizio2) fine2 = inizio2 + 1;
 
@@ -196,4 +202,69 @@
   window.addEventListener('load', chiedi);
   if (ridotto.addEventListener) ridotto.addEventListener('change', function () { ultima = -1; chiedi(); });
   aggiorna();
+})();
+
+/* ---------- Il video dietro le quinte ----------
+   Muto e in loop. Parte da solo quando entra nello schermo e si ferma
+   quando esce (IntersectionObserver), così non consuma batteria fuori
+   vista; preload="none" nell'HTML: il file (1,8 MB) si scarica solo quando
+   serve. Con prefers-reduced-motion non parte da solo: resta la copertina
+   con un pulsante play, e dopo il primo play compaiono i controlli.
+   Senza JavaScript restano i controlli del browser (attributo controls). */
+(function () {
+  'use strict';
+
+  var video = document.querySelector('.csa-video video');
+  if (!video) return;
+  var cornice = video.parentNode;
+  var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var visibile = false;
+  var avviatoDaUtente = false;
+
+  video.muted = true; // serve anche come proprietà per l'autoplay su iOS
+  video.removeAttribute('controls');
+
+  function prova() {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { mostraPulsante(); });
+  }
+
+  var pulsante = null;
+  function mostraPulsante() {
+    if (pulsante) { pulsante.hidden = false; return; }
+    pulsante = document.createElement('button');
+    pulsante.type = 'button';
+    pulsante.className = 'csa-play';
+    pulsante.setAttribute('aria-label', 'Riproduci il video');
+    pulsante.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+    pulsante.addEventListener('click', function () {
+      avviatoDaUtente = true;
+      pulsante.hidden = true;
+      video.setAttribute('controls', '');
+      prova();
+    });
+    cornice.appendChild(pulsante);
+  }
+
+  function decidi() {
+    if (ridotto.matches && !avviatoDaUtente) {
+      video.pause();
+      mostraPulsante();
+      return;
+    }
+    if (pulsante && !avviatoDaUtente) pulsante.hidden = true;
+    if (visibile) prova();
+    else video.pause();
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (voci) {
+      visibile = voci[0].isIntersecting;
+      decidi();
+    }, { threshold: 0.25 }).observe(video);
+  } else {
+    visibile = true;
+  }
+  if (ridotto.addEventListener) ridotto.addEventListener('change', decidi);
+  decidi();
 })();

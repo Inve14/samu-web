@@ -49,28 +49,9 @@
         </p>
       </div>
 
-      <!-- Il form compone un mailto: con i dati inseriti (nessun backend) -->
-      <form class="contact-form" novalidate>
-        <label for="nome">
-          Nome
-          <input type="text" id="nome" name="nome" required placeholder="Il tuo nome">
-        </label>
-        <label for="email">
-          Email
-          <input type="email" id="email" name="email" required placeholder="latuaemail@esempio.it">
-        </label>
-        <label for="messaggio">
-          Messaggio
-          <textarea id="messaggio" name="messaggio" required placeholder="Raccontami il tuo progetto..."></textarea>
-        </label>
-        <button type="submit" class="btn btn--accent">Invia</button>
-      </form>
-
-      <div class="contact-links">
-        <span>Email: <a href="mailto:sc.samuelecasabianca@gmail.com">sc.samuelecasabianca@gmail.com</a></span>
-        <span>Instagram: <a href="https://www.instagram.com/sc.fotoevideo/?hl=it" target="_blank" rel="noopener">@sc.fotoevideo</a></span>
-        <span>LinkedIn: <a href="https://www.linkedin.com/in/samuele-casabianca-0387b7237/" target="_blank" rel="noopener">Samuele Casabianca</a></span>
-      </div>
+      <!-- Modulo e collegamenti: li inserisce js/main.js (initContatti),
+           così sono gli stessi del fondo di chi-sono.html -->
+      <div class="contatti" data-contatti></div>
     </div>
   </main>
 
