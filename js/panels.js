@@ -20,9 +20,12 @@
       statico anche in hover. I pannelli con classe `panel--scroll` (es. "Il
       Mio Lavoro" in home) non fanno il crossfade: mostrano un collage delle
       foto di data-images che scorre verso il basso in continuazione, anche
-      senza hover (animazione CSS su transform, vedi buildMontage()).
+      senza hover (animazione CSS su transform, vedi buildMontage()); il
+      numero di colonne è in data-colonne (2 se manca).
    2. Transizione di USCITA: al click il pannello si espande fino a coprire
-      lo schermo, poi avviene la navigazione reale.
+      lo schermo, poi avviene la navigazione reale. Con UN SOLO pannello
+      (la home) non c'è: il pannello è già a tutto schermo, e l'attesa
+      dell'espansione sarebbe solo un ritardo prima di cambiare pagina.
    3. Transizione di INGRESSO: al caricamento i pannelli si "aprono" con uno
       split animato (orizzontale su desktop, verticale su mobile).
    L'effetto hover-expand è gestito interamente dal CSS (flex-grow).
@@ -84,7 +87,7 @@ function initVerticalPanels(options = {}) {
     // né listener di hover. Senza foto non c'è collage da mostrare: ricade
     // sul comportamento normale.
     if (panel.classList.contains('panel--scroll') && images.length > 0) {
-      buildMontage(slidesWrap, images, reduceMotion);
+      buildMontage(slidesWrap, images, reduceMotion, parseInt(panel.dataset.colonne, 10) || 2);
       return;
     }
 
@@ -187,30 +190,32 @@ function initVerticalPanels(options = {}) {
    background, stesso trattamento delle slide). Le foto si alternano fra le
    due colonne; le altezze delle tessere seguono uno schema alto/basso
    sfasato fra le colonne, così entrambe hanno la stessa altezza totale e il
-   gruppo non ha buchi in fondo. La traccia contiene due copie del gruppo e
+   gruppo non ha buchi in fondo — a patto che ogni colonna abbia un numero
+   PARI di foto (12 foto: 2 colonne da 6 o 3 da 4, non 4 da 3). La traccia
+   contiene due copie del gruppo e
    l'animazione CSS la sposta da translateY(-50%) a 0: a fine ciclo mostra
    esattamente ciò che mostrava all'inizio, quindi il loop non ha stacchi.
    Con reduced motion la classe che avvia l'animazione non viene aggiunta:
    il collage resta fermo.
    ========================================================================== */
-function buildMontage(slidesWrap, images, reduceMotion) {
+function buildMontage(slidesWrap, images, reduceMotion, columns = 2) {
   const track = document.createElement('div');
   track.className = 'panel-montage';
 
   for (let copy = 0; copy < 2; copy++) {
     const group = document.createElement('div');
     group.className = 'panel-montage-group';
-    const cols = [document.createElement('div'), document.createElement('div')];
+    const cols = Array.from({ length: columns }, () => document.createElement('div'));
     cols.forEach((col) => {
       col.className = 'panel-montage-col';
       group.appendChild(col);
     });
 
     images.forEach((src, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
+      const col = i % columns;
+      const row = Math.floor(i / columns);
       const tile = document.createElement('div');
-      // Colonna sinistra: alta, bassa, alta... — destra: bassa, alta, bassa...
+      // Colonne alterne: alta, bassa, alta... / bassa, alta, bassa...
       const tall = (row + col) % 2 === 0;
       tile.className = 'panel-montage-tile' + (tall ? ' panel-montage-tile--tall' : '');
       tile.style.backgroundImage = `url("${src}")`;
@@ -336,6 +341,9 @@ function setupPanelsExit(container, panels) {
   function reset() {
     leaving = false;
   }
+
+  // Un solo pannello: nessuna espansione, il click naviga subito (link nativo)
+  if (panels.length === 1) return reset;
 
   panels.forEach((panel) => {
     panel.addEventListener('click', (event) => {

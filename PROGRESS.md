@@ -107,11 +107,12 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Video reali collegati** (22 file da `immagini/PORTFOLIO/VIDEO/`): griglia,
   filtri, pagine di riproduzione con `<video controls>` reale e miniature
   estratte dal video — vedi "Video reali inseriti" più sotto
-- [x] **Chi Sono in home**: a riposo `verona-3.jpg` (Samuele dietro le telecamere),
-  inquadratura impostata foto per foto — vedi "Chi Sono: foto iniziale e
-  inquadratura per foto"
-- [x] **Contattami in home**: due immagini nuove (`assets/foto/contattami/`),
-  armonizzate con filtri CSS — vedi "Immagini del pannello Contattami"
+- [x] ~~**Chi Sono in home**~~ e ~~**Contattami in home**~~: pannelli tolti
+  il 24 novembre 2026 (branch `home-lavoro`), la home ha solo Il Mio Lavoro
+  — vedi "Home: un solo pannello, Il Mio Lavoro"
+- [x] **Home a un solo pannello** (Il Mio Lavoro a tutto schermo), "Chi sono"
+  e "Contattami" nella barra accanto al logo (branch `home-lavoro`, non
+  pushato) — vedi "Home: un solo pannello, Il Mio Lavoro"
 - [x] **Favicon** in tutte le pagine — vedi "Favicon"
 - [x] **Nuovo Instagram `@sc.fotoevideo`**, **nome in home come blocco unico** in
   Anton e **"Fotografo, Videomaker e Regia"** — vedi "Nuovo Instagram, nome in home
@@ -161,7 +162,7 @@ lavoro.html                     → 3 pannelli: Foto | Streaming | Video
 
 Ogni breadcrumb interno riflette questo albero (es. "Lavoro / Foto / Sport",
 "Lavoro / Video / Sport", "Lavoro / Video / Sport / AU – Lecco").
-`index.html` e `chi-sono.html` continuano a puntare a `lavoro.html` (invariato come
+`index.html` (il suo unico pannello) e `chi-sono.html` puntano a `lavoro.html` (invariato come
 punto d'ingresso del "Mio Lavoro"). Il menu hamburger (`js/main.js`) riflette lo
 stesso albero: Il Mio Lavoro → Foto (con le 4 categorie annidate) / Streaming /
 Video (con le 3 categorie annidate).
@@ -174,7 +175,7 @@ Video (con le 3 categorie annidate).
 
 | File | Descrizione |
 |---|---|
-| `index.html` | Landing: hero col nome + 3 pannelli (Chi Sono / Il Mio Lavoro / Contattami) — foto reali; crossfade su Chi Sono e Contattami, collage a scorrimento continuo (`panel--scroll`) su Il Mio Lavoro |
+| `index.html` | Landing: un solo pannello a tutto schermo, Il Mio Lavoro, con il collage a scorrimento continuo (`panel--scroll`, 3 colonne) e il nome sopra; nella barra logo, "Chi sono", "Contattami" e hamburger; social fissi in basso |
 | `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta), rosso (regia e camera, foto di Verona a lato), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
 | `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
@@ -2503,6 +2504,90 @@ e 375.
 - **Scroll orizzontale**: nessuno. **Console e rete**: nessun errore.
 - **Non verificato**: Safari, un iPhone vero (in particolare l'avvio
   automatico del video), il movimento ridotto impostato davvero dal sistema.
+
+## Home: un solo pannello, Il Mio Lavoro (24 novembre 2026)
+
+Branch **`home-lavoro`**, creato da `chi-sono-varianti` dopo il commit delle
+quattro zone di Chi Sono. **Non pushato.**
+
+### Cosa è cambiato
+
+- **Un solo pannello**, Il Mio Lavoro (`.panels--solo`), che occupa tutto lo
+  spazio sotto la barra (`100dvh` meno la barra), senza margini né angoli
+  smussati, su desktop e su telefono, e porta a `lavoro.html`. Tolti i
+  pannelli Chi Sono e Contattami.
+- **Collage su tre colonne** (`data-colonne="3"`, letto da `buildMontage()`;
+  senza l'attributo restano 2): con 12 foto ogni colonna ne ha 4, alternate
+  alta/bassa, quindi le colonne hanno la stessa altezza e il giro si
+  richiude senza buchi (con 4 colonne da 3 non funzionerebbe). Le foto sono
+  state riordinate: le tre verticali negli slot alti, una per colonna, e
+  nessuna categoria accanto a sé, né in riga né in colonna. Tessere più alte
+  (`--montage-unit`: almeno 1/5,5 dello schermo), così il gruppo è sempre
+  più alto del pannello.
+- **Barra**: subito dopo il logo, "Chi sono" e "Contattami" (classi
+  `nav-menu nav-menu--home`, stesso stile delle voci delle altre pagine,
+  spinti a sinistra con `margin-right: auto`). L'hamburger resta a destra.
+  Sotto i 560px le altre pagine nascondono `.nav-menu`: queste due voci
+  restano, a 0,64rem.
+- **Nome** (`.hero-name`) sopra il collage, in alto, anche su telefono
+  (prima su telefono stava nel flusso, sopra i pannelli). Velatura del
+  pannello più scura in alto e in basso e riga "Fotografo, videomaker e
+  regia" più chiara, perché sopra le foto chiare si perdeva.
+- **Social**: fissi in basso al centro, sopra il collage, in tono tenue con
+  un'ombra; solo le icone ricevono i click.
+- **`panels.js` con un pannello solo**: nessun allargamento, nessuna
+  schiarita e nessun ingrandimento del titolo al passaggio del mouse (il
+  cursore è quasi sempre sopra il pannello: scatterebbero appena entra nella
+  finestra); resta la sottolineatura del titolo. **Niente animazione
+  d'uscita**: il pannello è già a tutto schermo, l'espansione sarebbe stata
+  solo 600 ms d'attesa prima di cambiare pagina; ora il click è un link
+  normale. L'animazione d'ingresso (dopo lo splash) resta.
+- **Tolti**: le regole CSS dei filtri del pannello Contattami e quelle che
+  su telefono mettevano il nome nel flusso.
+
+### Immagini tolte (`git rm`)
+
+Usate solo dai due pannelli tolti, verificato con una ricerca su tutto il
+progetto: `assets/foto/chi-sono/profilo.jpg`,
+`assets/foto/chi-sono/verona-1.jpg`, e le due di `assets/foto/contattami/`
+(la cartella non c'è più). **Restano** `verona-2.jpg` e `verona-3.jpg`
+(Chi Sono) e le foto delle gallerie che il pannello Contattami prendeva in
+prestito (`1_20.jpg`, `12595.jpg`, `1_104.jpg`), usate dalle gallerie.
+
+### Verifiche fatte (Chrome headless)
+
+A 1440×900, 1350×640, 820×1100 e 375×800.
+
+- **Logo fermo**: posizione del logo misurata sulla home di prima (estratta
+  da `chi-sono-varianti` e servita a parte) e su quella nuova: **identica**
+  a tutte e quattro le larghezze (40, 9, 47×46).
+- **Splash**: seguito il volo fotogramma per fotogramma: l'ultimo punto del
+  logo in volo coincide con il logo della barra, al primo caricamento e
+  ricaricando, a tutte e quattro le larghezze.
+- **Barra su telefono** (375): "Chi sono" 111–170px, "Contattami" 183–258,
+  hamburger da 303: una riga, niente contatti. I due collegamenti portano a
+  `chi-sono.html` e `contattami.html`; il menu dell'hamburger si apre.
+- **Nome e titolo** non si toccano: fine del nome 263/232/253/188px, inizio
+  del titolo 443/314/557/407px.
+- **Pannello**: passando il mouse non cambia niente (larghezza, titolo); il
+  click arriva su `lavoro.html` in circa 30 ms; tornando indietro la pagina
+  è ripresa dalla bfcache (`pageshow` con `persisted`), il collage scorre e
+  il pannello si può cliccare di nuovo.
+- **`lavoro.html` e `video.html` identiche**: posizione, misure, colore e
+  raggio di pannelli, titoli, barra e social confrontati con la versione di
+  prima alle quattro larghezze, nessuna differenza. Allargamento al
+  passaggio, riquadro che si espande (~630 ms) e ritorno indietro dalla
+  bfcache come prima.
+- **Nessuno scroll** (la home sta in uno schermo) e nessuno scroll
+  orizzontale; nessun errore in console né richiesta fallita su home,
+  Chi Sono, Il Mio Lavoro, Video, Streaming (5 foto PTZ), Video Sport (Rugby
+  e Calcio, 10 video) e Contattami.
+
+**Da sapere sul server di sviluppo**: `avvia.sh` manda `Cache-Control:
+no-store`, e con quell'intestazione Chrome **non usa la bfcache**: tornando
+indietro la home si ricarica e lo splash riparte. Non è un errore del sito
+(Vercel non la manda): il ritorno dalla bfcache è stato provato con un
+`python3 -m http.server` semplice sulla 8003.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 

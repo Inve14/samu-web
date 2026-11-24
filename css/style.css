@@ -104,9 +104,10 @@ button {
    e il menu principale, sotto il percorso. --nav-height resta la misura usata
    dal resto del CSS per non finire sotto la barra, aggiornata all'altezza
    complessiva delle due righe. */
-/* La home non ha il menu orizzontale: li' il nome lo porta l'intestazione
-   grande sopra i pannelli, e i pannelli stessi sono la navigazione. La sua
-   barra torna quindi a una riga sola, bassa e trasparente.
+/* La home non ha il menu completo: il nome lo porta l'intestazione grande
+   sopra il collage, e nella barra ci sono solo il logo, "Chi sono" e
+   "Contattami" (.nav-menu--home) e l'hamburger. La sua barra è quindi una
+   riga sola, bassa e trasparente.
    --nav-height e' la misura che tiene il contenuto sotto la barra fissa: sulla
    home vale una riga, altrove due. */
 .pagina-home {
@@ -485,30 +486,10 @@ body.menu-open .site-nav {
   background-position: center;
 }
 
-/* Pannello Contattami (home): le due immagini di assets/foto/contattami/ non
-   sono fotografie di lavoro come le altre, e hanno toni fuori palette. I file
-   restano originali (solo ottimizzati), il trattamento è tutto qui:
-   - render di icone (fondo grigio-azzurro chiarissimo, icone blu): invert
-     rende il fondo quasi nero e porta il blu delle icone al suo complementare,
-     un crema/oro caldo vicino a --color-accent; un filo di seppia e contrasto
-     lo scaldano e lo staccano dal fondo;
-   - reflex in luce al neon magenta/viola: già scura ma satura e fredda;
-     monocromatica con viraggio seppia e schiarita, perché sotto la velatura
-     del pannello non sparisca nel nero.
-   panels.js mette il percorso in data-src e copia il filtro anche sul clone
-   dell'animazione di uscita. */
-.panel-slide[data-src$="contattami/27ea25b6-e29c-4706-a847-8963692778ee.jpg"] {
-  filter: invert(1) sepia(0.2) saturate(1.3) brightness(0.9) contrast(1.2);
-}
-
-.panel-slide[data-src$="contattami/theregisti-HSXIp58yPyI-unsplash.jpg"] {
-  filter: grayscale(1) sepia(0.8) brightness(1.35) contrast(1.1);
-}
-
 /* Inquadratura per singola foto: ogni voce di data-images può indicare la
    propria background-position (vedi panels.js), applicata inline sulla slide.
-   Sostituisce la vecchia regola unica `center top` del pannello Chi Sono,
-   che andava bene per il ritratto verticale ma non per le foto orizzontali. */
+   Serve quando nello stesso pannello ci sono foto orizzontali e verticali
+   con il soggetto in punti diversi. */
 
 .panel-slide.is-active {
   opacity: 1;
@@ -705,6 +686,98 @@ body.menu-open .site-nav {
   text-transform: uppercase;
   color: var(--color-text-muted);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Home: un solo pannello a tutto schermo ----------
+   index.html ha solo "Il Mio Lavoro" (.panels--solo): occupa tutto lo spazio
+   sotto la barra, senza margini né angoli smussati, su desktop e su
+   telefono. Con un pannello solo il passaggio del mouse non deve cambiare
+   niente di visibile tranne la sottolineatura del titolo: il cursore è quasi
+   sempre sopra il pannello, e allargamenti o schiarite scatterebbero appena
+   entra nella finestra. Due classi (.panels.panels--solo) per vincere anche
+   sulle regole dei pannelli dentro le media query. */
+.panels.panels--solo {
+  gap: 0;
+  margin: var(--nav-height) 0 0;
+  height: calc(100vh - var(--nav-height));
+  height: calc(100dvh - var(--nav-height));
+  min-height: 0;
+}
+
+.panels--solo .panel {
+  border-radius: 0;
+}
+
+.panels--solo .panel:hover,
+.panels--solo .panel:focus-visible {
+  flex-grow: 1;
+}
+
+/* Velatura più scura in alto, sotto il nome, e in basso, sotto i social: il
+   collage ha foto chiare e il nome deve leggersi sempre. Uguale in hover. */
+.panels--solo .panel::after,
+.panels--solo .panel:hover::after,
+.panels--solo .panel:focus-visible::after {
+  background: linear-gradient(to bottom,
+    rgba(10, 10, 12, 0.82) 0%,
+    rgba(10, 10, 12, 0.6) 32%,
+    var(--color-overlay) 50%,
+    rgba(10, 10, 12, 0.6) 82%,
+    rgba(10, 10, 12, 0.8) 100%);
+}
+
+.pagina-home .hero-name .tagline {
+  color: rgba(242, 242, 240, 0.82);
+}
+
+.panels--solo .panel-title {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+}
+
+.panels--solo .panel:hover .panel-title,
+.panels--solo .panel:focus-visible .panel-title {
+  transform: none;
+  letter-spacing: 0.1em;
+}
+
+/* Collage a tre colonne: tessere più alte che negli altri pannelli, e mai
+   più basse di 1/5,5 dello schermo, così un gruppo (6 unità per colonna) è
+   sempre più alto del pannello e il giro non lascia vuoti in fondo. */
+.panels--solo .panel-montage {
+  --montage-unit: max(clamp(8rem, 16vw, 16rem), calc((100vh - var(--nav-height)) / 5.5));
+  --montage-unit: max(clamp(8rem, 16vw, 16rem), calc((100dvh - var(--nav-height)) / 5.5));
+}
+
+/* Riga social della home: fissa in basso sopra il collage, sempre visibile e
+   in tono tenue. Solo le icone ricevono i click: il resto passa al pannello. */
+.pagina-home .social-links {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  height: auto;
+  padding: 0.7rem;
+  gap: var(--space-sm);
+  pointer-events: none;
+}
+
+.pagina-home .social-link {
+  pointer-events: auto;
+  color: rgba(242, 242, 240, 0.72);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.85));
+}
+
+.pagina-home .social-link:hover,
+.pagina-home .social-link:focus-visible {
+  color: var(--color-accent);
+}
+
+/* "Chi sono" e "Contattami" nella barra della home, subito accanto al logo:
+   il margine automatico li spinge a sinistra (la barra è space-between),
+   così il logo resta dov'era. */
+.nav-menu--home {
+  margin-right: auto;
 }
 
 /* ==========================================================================
@@ -1699,24 +1772,9 @@ body.menu-open .site-nav {
     letter-spacing: 0.1em;
   }
 
-  /* Landing: su mobile il nome non sta sopra il primo pannello ma prima dei
-     pannelli, nel flusso della pagina. Sovrapposto al pannello Chi Sono ne
-     copriva proprio la parte alta, dove sta il viso di Samuele (le foto
-     orizzontali in un pannello quasi quadrato mostrano già tutta l'altezza,
-     quindi l'inquadratura non ha margine per spostarlo più in basso). */
-  .hero-name {
-    position: static;
-    transform: none;
-    padding: calc(var(--nav-height) + var(--space-xs)) var(--space-sm) var(--space-sm);
-  }
-
-  .hero-name + .panels--landing {
-    margin-top: 0;
-  }
-
-  .panels--landing .panel:first-child {
-    min-height: 46vh;
-  }
+  /* Home: anche su telefono il nome sta sopra il collage, in alto (prima
+     stava nel flusso, perché sopra il pannello Chi Sono copriva il viso di
+     Samuele; il collage non ha un viso da proteggere). */
 
   .hero-name .tagline {
     letter-spacing: 0.18em;
@@ -1736,6 +1794,18 @@ body.menu-open .site-nav {
      lo stesso overlay con tutte le voci */
   .nav-menu {
     display: none;
+  }
+
+  /* Tranne le due voci della home, che restano: un po' più piccole, su una
+     riga sola, con spazio prima dell'hamburger */
+  .nav-menu.nav-menu--home {
+    display: flex;
+    gap: 0.85rem;
+  }
+
+  .nav-menu--home a {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
   }
 
   .nav-ruoli {

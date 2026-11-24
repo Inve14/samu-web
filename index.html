@@ -29,13 +29,17 @@
     </div>
   </div>
 
-  <!-- Nav minimale: solo monogramma + hamburger (la landing è essa stessa il menu) -->
-  <!-- La home non ha il menu orizzontale né il nome nella barra: li porta già
-       l'intestazione grande sopra i pannelli, e i tre pannelli sono la
-       navigazione. Resta il logo (bersaglio del volo dello splash, vedi
-       js/splash.js) e l'hamburger, che apre l'elenco completo. -->
+  <!-- Barra della home: logo, subito accanto "Chi sono" e "Contattami", e
+       l'hamburger a destra con l'elenco completo. Il nome non sta nella
+       barra: lo porta l'intestazione grande sopra il collage. Il logo resta
+       il primo elemento e non si sposta: è il bersaglio del volo dello
+       splash (js/splash.js cerca `.site-nav .logo-sc img`). -->
   <header class="site-nav site-nav--semplice">
     <a class="logo-sc" href="index.html" aria-label="Torna alla home"><img src="assets/logo-sc.png" alt="Samuele Casabianca — logo"></a>
+    <nav class="nav-menu nav-menu--home" aria-label="Pagine">
+      <a href="chi-sono.html">Chi sono</a>
+      <a href="contattami.html">Contattami</a>
+    </nav>
     <div class="nav-right">
       <button class="nav-burger" aria-label="Apri il menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -43,44 +47,29 @@
     </div>
   </header>
 
-  <!-- Nome sopra i pannelli -->
+  <!-- Nome sopra il collage -->
   <div class="hero-name">
     <div class="script">Samuele</div>
     <div class="surname">Casabianca</div>
     <div class="tagline">Fotografo, Videomaker e Regia</div>
   </div>
 
-  <!-- Pannelli verticali della landing -->
-  <main class="panels panels--landing">
-    <!-- Prima foto = quella a riposo: Samuele dietro le telecamere (verona-3).
-         Ogni foto ha la sua inquadratura (percorso + background-position): le
-         tre orizzontali hanno il viso nel terzo sinistro e vanno spostate a
-         sinistra, altrimenti il pannello stretto mostra solo i cavalletti
-         (in verona-1/2 il viso è all'altezza del titolo, quindi viene tenuto
-         alla sua sinistra invece che sotto la scritta); il
-         ritratto verticale va ancorato in alto, altrimenti quando il pannello
-         si allarga (o su mobile) il ritaglio taglia la testa. -->
-    <a class="panel" href="chi-sono.html" data-images="assets/foto/chi-sono/verona-3.jpg 25% center,assets/foto/chi-sono/verona-1.jpg 37% center,assets/foto/chi-sono/verona-2.jpg 30% center,assets/foto/chi-sono/profilo.jpg center 10%">
-      <span class="panel-title">Chi Sono</span>
-    </a>
-    <!-- Collage a scorrimento continuo (panel--scroll, vedi js/panels.js):
-         12 foto, 3 per categoria (celebrazioni, eventi, programmi TV, sport),
-         alternate fra le due colonne; le verticali cadono negli slot alti -->
-    <a class="panel panel--scroll" href="lavoro.html" data-images="assets/foto/eventi-aziendali/1_41.jpg,assets/foto/programmi-tv/_E7A5336.jpg,assets/foto/celebrazioni-matrimonio/_E7A2228.jpg,assets/foto/sport-rugby/1_164.jpg,assets/foto/programmi-tv/_E7A6711.jpg,assets/foto/celebrazioni-feste/1_104.jpg,assets/foto/sport-rugby/1_30.jpg,assets/foto/programmi-tv/_E7A6087.jpg,assets/foto/celebrazioni-matrimonio/12529.jpg,assets/foto/eventi-aziendali/_E7A8313.jpg,assets/foto/eventi-aziendali/1_114.jpg,assets/foto/sport-rugby/1_104.jpg">
+  <!-- Un solo pannello a tutto schermo sotto la barra: Il Mio Lavoro, con il
+       collage a scorrimento continuo (panel--scroll, vedi js/panels.js).
+       12 foto, 3 per categoria (celebrazioni, eventi, programmi TV, sport),
+       su tre colonne (data-colonne): con 12 foto ogni colonna ne ha 4,
+       alternate alta/bassa, quindi le colonne hanno la stessa altezza e il
+       giro del collage si richiude senza buchi. Le tre verticali (1_41,
+       _E7A6087, rugby 1_104) sono negli slot alti, una per colonna; nessuna
+       categoria si ripete accanto a sé, né in riga né in colonna. -->
+  <main class="panels panels--landing panels--solo">
+    <a class="panel panel--scroll" href="lavoro.html" data-colonne="3" data-images="assets/foto/eventi-aziendali/1_41.jpg,assets/foto/sport-rugby/1_30.jpg,assets/foto/programmi-tv/_E7A5336.jpg,assets/foto/celebrazioni-matrimonio/_E7A2228.jpg,assets/foto/programmi-tv/_E7A6087.jpg,assets/foto/eventi-aziendali/1_114.jpg,assets/foto/sport-rugby/1_164.jpg,assets/foto/celebrazioni-feste/1_104.jpg,assets/foto/sport-rugby/1_104.jpg,assets/foto/programmi-tv/_E7A6711.jpg,assets/foto/eventi-aziendali/_E7A8313.jpg,assets/foto/celebrazioni-matrimonio/12529.jpg">
       <span class="panel-title">Il Mio Lavoro</span>
-    </a>
-    <!-- Cinque immagini in crossfade: la conversazione a un evento, il
-         dettaglio delle mani, il brindisi al tavolo, più le due immagini di
-         assets/foto/contattami/ (le reflex, le icone di contatto) alternate
-         alle foto. Quelle due hanno toni fuori palette e sono armonizzate con
-         filtri CSS (vedi css/style.css, "Pannello Contattami"); la reflex è
-         inquadrata sulla fotocamera di sinistra. A riposo resta la prima. -->
-    <a class="panel" href="contattami.html" data-images="assets/foto/eventi-aziendali/1_20.jpg,assets/foto/contattami/theregisti-HSXIp58yPyI-unsplash.jpg 20% center,assets/foto/celebrazioni-matrimonio/12595.jpg,assets/foto/contattami/27ea25b6-e29c-4706-a847-8963692778ee.jpg,assets/foto/celebrazioni-feste/1_104.jpg">
-      <span class="panel-title">Contattami</span>
     </a>
   </main>
 
-  <!-- Riga social sotto i pannelli: icone SVG inline (nessuna risorsa esterna) -->
+  <!-- Riga social: icone SVG inline (nessuna risorsa esterna). Sulla home sta
+       fissa in basso, sopra il collage: sempre visibile, in tono tenue. -->
   <nav class="social-links" aria-label="Profili social">
     <a class="social-link" href="https://www.instagram.com/sc.fotoevideo/?hl=it" target="_blank" rel="noopener" aria-label="Instagram di Samuele Casabianca (si apre in una nuova scheda)">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
