@@ -8,9 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <!-- PROTOTIPO, da togliere con la riga delle varianti -->
-  <link rel="stylesheet" href="css/varianti-prototipo.css">
-  <link rel="stylesheet" href="css/chi-sono-a.css">
+  <link rel="stylesheet" href="css/chi-sono.css">
   <!-- Favicon: logo su fondo pieno --color-bg, leggibile su tema chiaro e scuro (vedi PROGRESS.md) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
@@ -43,22 +41,11 @@
   </header>
 
   <main class="csa">
-    <!-- PROTOTIPO — DA TOGLIERE quando si sceglie la variante definitiva di
-         Chi Sono: riga per saltare fra le impaginazioni A/B/C/D/E, con il suo
-         foglio css/varianti-prototipo.css (vedi PROGRESS.md). -->
-    <nav class="varianti-proto" aria-label="Varianti di impaginazione">
-      <span class="vp-etichetta">Variante</span>
-      <a href="chi-sono.html" aria-current="page" title="A — editoriale, da rivista">A<span class="vp-nome">Editoriale</span></a>
-      <a href="chi-sono-b.html" title="B — cinematografica">B<span class="vp-nome">Cinematografica</span></a>
-      <a href="chi-sono-c.html" title="C — scaletta: i posti che occupo">C<span class="vp-nome">Scaletta</span></a>
-      <a href="chi-sono-d.html" title="D — mosaico asimmetrico">D<span class="vp-nome">Mosaico</span></a>
-      <a href="chi-sono-e.html" title="E — scaletta in due atti, con lo stacco">E<span class="vp-nome">Due atti</span></a>
-    </nav>
-
-    <!-- Variante A, editoriale: un foglio chiaro da rivista dentro il sito
+    <!-- Impaginazione editoriale: un foglio chiaro da rivista dentro il sito
          scuro. Il ritratto in studio ha il fondo bianco e si fonde con la
          carta (mix-blend-mode: multiply). Testo lungo, con i nomi dei lavori
-         cliccabili dentro le frasi. -->
+         cliccabili dentro le frasi. Scorrendo, il foglio passa dalla carta al
+         rosso della foto di Verona e poi al nero del sito: js/chi-sono.js. -->
     <article class="csa-foglio">
       <div class="csa-dentro">
 
@@ -190,5 +177,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/chi-sono.js"></script>
 </body>
 </html>

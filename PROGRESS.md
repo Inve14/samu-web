@@ -119,11 +119,12 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Streaming: scelta la variante B** (cinematografica), ora è
   `streaming.html`; A, C e D e la riga di confronto sono state rimosse — vedi
   "Streaming: scelta la variante B"
-- [ ] **Chi Sono: quattro varianti da ridurre a una** (branch
-  `chi-sono-varianti`, non pushato). Pagina rifatta da zero, testo compreso.
-  **Scelta la variante, le altre tre vanno rimosse con `git rm` insieme alla
-  riga di confronto e al suo CSS** — vedi "Chi Sono: quattro varianti di
-  impaginazione da ridurre a una", paragrafo "Come si chiude il prototipo"
+- [x] **Chi Sono: scelta la variante A** (editoriale), con il foglio che
+  passa da carta a rosso a nero scorrendo; B, C, D, E e la riga di confronto
+  rimosse (branch `chi-sono-varianti`, in pari con `main`, non pushato) —
+  vedi "Chi Sono: scelta la variante A, il foglio cambia colore scorrendo"
+- [ ] **Testo di Chi Sono da far leggere a Samuele**: è una bozza scritta al
+  posto suo, in prima persona — vedi "Chi Sono: quattro varianti…", "Il testo"
 - [ ] Contenuti reali di Streaming (struttura pronta, ma
   `immagini/PORTFOLIO/STREAMING/` è ancora **vuota**: nessun file arrivato)
 - [ ] **Video online**: i `.mp4` esistono solo in locale (esclusi dal repo), quindi
@@ -169,7 +170,7 @@ Video (con le 3 categorie annidate).
 | File | Descrizione |
 |---|---|
 | `index.html` | Landing: hero col nome + 3 pannelli (Chi Sono / Il Mio Lavoro / Contattami) — foto reali; crossfade su Chi Sono e Contattami, collage a scorrimento continuo (`panel--scroll`) su Il Mio Lavoro |
-| `chi-sono.html` | Pagina statica bio: ritratto reale (`assets/foto/chi-sono/profilo.jpg`) a sinistra, testo a destra |
+| `chi-sono.html` | Bio editoriale (ex variante A): foglio da rivista con ritratto in studio fuso con la carta, testo con i lavori cliccabili, foto di Verona a tutta giustezza. Scorrendo il foglio passa da carta a rosso a nero. Stile in `css/chi-sono.css`, colore in `js/chi-sono.js` |
 | `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
 | `celebrazioni.html` | 2 pannelli con foto reali: Matrimoni / Feste Private |
@@ -188,6 +189,8 @@ Video (con le 3 categorie annidate).
 | `contattami.html` | Form contatti (mailto:) + email/Instagram/LinkedIn |
 | `css/style.css` | Tutto lo stile; variabili tema in `:root` in cima al file |
 | `css/streaming.css` | Stile della sola pagina `streaming.html` (fasce dei ruoli, mirino, striscia di foto) |
+| `css/chi-sono.css` | Stile della sola pagina `chi-sono.html`; i colori passano da sei variabili (`--fondo`, `--testo`, …) |
+| `js/chi-sono.js` | Il cambio di colore di `chi-sono.html` legato allo scorrimento, con il contrasto garantito a ogni fotogramma |
 | `js/streaming.js` | Impaginazione di `streaming.html` a partire da `STREAM_DATA` e `STREAM_INTRO` |
 | `js/panels.js` | `initVerticalPanels()`: crossfade slide solo-hover, collage `panel--scroll`, inquadratura per foto e `data-src` in `data-images`, transizioni animate tra pagine a pannelli |
 | `js/main.js` | Menu hamburger overlay, breadcrumb adattivo (`initBreadcrumb`), lightbox galleria, form mailto, gallerie video (`initVideoGallery`) — tutto in auto-init su DOMContentLoaded — + helper condivisi delle sezioni video (`escapeHtml`, `videoThumbHtml`, `videoPlayerHtml`) |
@@ -2131,6 +2134,10 @@ sfondo; altrimenti va cambiata la foto o aumentata molto la sfocatura.
 
 ### Come si chiude il prototipo
 
+> **Fatto il 24 novembre 2026** (scelta la A): vedi "Chi Sono: scelta la
+> variante A, il foglio cambia colore scorrendo". Le istruzioni restano qui
+> per memoria.
+
 Le varianti sono **cinque** (A, B, C, D, E): scelta fatta, quelle da
 eliminare sono **quattro**. La E dipende dalla C solo per storia, non per
 file: si può tenere l'una e cancellare l'altra.
@@ -2181,6 +2188,169 @@ fuori dal repo) a 1440×900, 1100×800, 820×1100 e 375×800.
 - **Non verificato**: Safari e Firefox (in particolare `mix-blend-mode` e
   `mask-image` del ritratto in A), un telefono vero, l'animazione di B con il
   movimento ridotto impostato davvero dal sistema.
+
+## Chi Sono: scelta la variante A, il foglio cambia colore scorrendo (24 novembre 2026)
+
+Samuele ha scelto la **variante A, editoriale** (carta chiara). Branch
+`chi-sono-varianti`, **non pushato**.
+
+### Allineamento con `main`
+
+Prima di tutto `git merge main`: sono arrivati i video di novembre (Vimeo,
+voci nascoste), le foto di Operatore PTZ e i rugby di nuovo visibili. Il
+merge non ha avuto conflitti, nemmeno in PROGRESS.md: le sezioni di `main`
+("Video di novembre: Vimeo e voci nascoste", "Streaming: le foto di
+Operatore PTZ", la nota barrata su PTZ in "Streaming: una pagina per i
+quattro ruoli") sono entrate intere accanto a quelle di questo branch.
+Ora il branch contiene tutto `main` (`git log HEAD..main` è vuoto), quindi
+l'unione su `main` sarà un fast-forward. Rivisti dopo il merge:
+`streaming.html` (21 immagini caricate, le 5 di PTZ comprese, nessuno scroll
+orizzontale) e `video-sport.html` (Rugby e Calcio, 10 video, copertine tutte
+caricate; `video-watch.html?v=9` apre il player YouTube).
+
+### Pulizia del prototipo
+
+Fatta come da "Come si chiude il prototipo":
+
+- **`git rm`**: `chi-sono-b/c/d/e.html`, `css/chi-sono-b/c/d/e.css`,
+  `css/varianti-prototipo.css`. Tolti da `chi-sono.html` il `<link>` del
+  prototipo, la riga `<nav class="varianti-proto">` e il commento PROTOTIPO.
+- **`css/chi-sono-a.css` rinominato `css/chi-sono.css`** (`git mv`), come per
+  Streaming: è l'unico rimasto, e la ricerca finale `chi-sono-[abcde]`
+  altrimenti lo trovava.
+- **`style.css`**: tolte le regole `.about*` (sezione "Pagina Chi Sono" e le
+  due del blocco `max-width: 768px`). `.btn` resta.
+- **Immagini tolte** perché non le usa più nessuna pagina (verificato con
+  una ricerca su tutto il progetto, esclusi `_to_delete/` e `immagini/`):
+  `al-lavoro-evento.jpg`, `attrezzatura.jpg`, `miar-fotografo-sfondo.jpg`
+  (in `assets/foto/chi-sono/`) e `assets/logo-sc-filigrana.png`.
+- **Immagini tenute**: `ritratto-studio.jpg` e `regia-live.jpg` (la pagina),
+  `profilo.jpg` e **tutte e tre le Verona**: `verona-2.jpg` è nella pagina e
+  `verona-1/2/3.jpg` sono nel pannello Chi Sono della home (`index.html`).
+  `immagini/chi-sono/miar-fotografo.jpg` resta dov'è (cartella esclusa da git).
+- In `avvia.sh` (escluso da git con `.git/info/exclude`) l'esempio
+  `./avvia.sh chi-sono-e` è diventato `./avvia.sh chi-sono`.
+- Ricerca finale di `chi-sono-[abcde]`, `varianti-proto`, `.about` e dei nomi
+  delle immagini tolte in HTML, CSS, JS e script: **nessun risultato** fuori
+  da `_to_delete/` e da questo file.
+
+### Tre stati: carta, rosso, nero
+
+| Stato | Fondo | Testo | Tenue (didascalie, occhiello) | Accento (saluto, capolettera, firma, sottolineature) |
+|---|---|---|---|---|
+| **Carta** | `#ece8df` | `#17171b` (14,6:1) | `#5d5b57` (5,5:1) | `#8a5e22` (4,6:1) |
+| **Rosso** | `#5a1813` | `#f7efe3` (11,7:1) | `#e6cfc0` (8,9:1) | `#c9a26b`, l'oro del sito (5,6:1) |
+| **Nero** | `#0e0e10`, il fondo del sito | `#f2f2f0` (17,2:1) | `#9a9aa2` (6,9:1) | `#c9a26b` (8,1:1) |
+
+- **Il rosso** viene dalle luci di `verona-2.jpg`: misurati i pixel rossi
+  della foto (i più scuri sono intorno a `#3f131b`, viola; i medi a
+  `#793031`), scelto un rosso scuro e caldo fra i due.
+- **L'oro chiaro del sito sul rosso regge** (5,6:1), quindi è rimasto quello
+  e non è servito il crema.
+- **Oro scuro sulla carta ritoccato**: era `#8f6426`, 4,3:1. Va bene per
+  saluto, capolettera e firma (grandi), ma è anche il fondo del pulsante al
+  passaggio del mouse, con testo piccolo: ora `#8a5e22`, 4,6:1, a occhio
+  identico.
+- Il pulsante pieno usa il colore del testo come fondo e il colore del fondo
+  come testo, quindi si inverte da solo; idem i collegamenti al passaggio.
+- **Footer**: in fondo il foglio è esattamente `#0e0e10`, come il `body`
+  sotto il footer, e su questa pagina il filetto sopra il footer è
+  trasparente: nessuno stacco.
+
+### Come funziona (`js/chi-sono.js`)
+
+Il colore è legato allo scorrimento, **senza animazioni né transition**: a
+ogni fotogramma (scroll → `requestAnimationFrame`) lo script calcola un
+avanzamento da 0 (carta) a 1 (rosso) a 2 (nero) e scrive sei variabili CSS
+sul tag `.csa`. `css/chi-sono.css` non ha più nessun colore scritto a mano:
+usa solo quelle variabili, e i loro valori iniziali sono lo stato carta (è
+quello che si vede senza JavaScript).
+
+- **Perché non le animazioni CSS guidate dallo scroll**
+  (`animation-timeline`): su Safari ci sono solo dalla 26, e soprattutto una
+  dissolvenza CSS fra carta e rosso **non può** rispettare il contrasto a
+  metà strada. In mezzo il fondo è un rosa-grigio medio (luminanza ~0,18) su
+  cui né l'inchiostro né il crema arrivano a 4,5:1: ci arrivano solo il nero
+  e il bianco puri, e appena (4,58:1). Lo script quindi, a ogni fotogramma:
+  1. mescola il fondo fra i due stati vicini (con una curva morbida dentro
+     ogni tratto);
+  2. per ogni scritta prende il colore di progetto del lato giusto: scuro
+     finché il fondo ha luminanza sopra 0,179, chiaro sotto. 0,179 è il
+     punto in cui nero e bianco hanno lo stesso contrasto col fondo: lì le
+     scritte cambiano **in un colpo solo**, nello stesso fotogramma del fondo;
+  3. se quel colore non arriva al minimo contro quel fondo, lo spinge verso
+     il nero (o il bianco) solo quanto basta. Lontano dalla soglia non
+     interviene: si vedono i colori di progetto.
+  I colori sono arrotondati agli interi prima di calcolare il contrasto (con
+  i decimali, a cavallo della soglia, si scendeva a 4,47:1).
+- **Minimo 4,5:1 per tutte le scritte**, titoli compresi (per loro
+  basterebbe 3:1). Il filetto è decorazione: minimo 1,4:1.
+- **Funziona su Safari per iPhone**: usa solo `getBoundingClientRect`,
+  `requestAnimationFrame`, `style.setProperty` e `matchMedia`. Non serve
+  IntersectionObserver: le posizioni si rileggono a ogni fotogramma (tre
+  elementi), così caricamento dei font, immagini e rotazione del telefono
+  non lasciano punti vecchi.
+- **Movimento ridotto**: niente sfumatura, ogni tratto scatta a metà
+  (carta → rosso, poi rosso → nero) con i colori pieni degli stati.
+  `css/chi-sono.css` toglie anche le transition dentro `.csa` con
+  `!important`: la regola generale di `style.css` per il movimento ridotto dà
+  a tutto `transition-duration: 0.01ms`, e collegamenti e pulsanti
+  arrivavano un fotogramma dopo il fondo (scuri sul rosso, 1,3:1: misurato).
+  Per lo stesso motivo il collegamento non ha più la sua transition al
+  passaggio del mouse.
+- Sul tag `.csa` l'attributo `data-stato` (`carta`, `rosso`, `nero`) dice lo
+  stato più vicino; oggi non lo usa nessuna regola, serve per le verifiche.
+
+### Dove avvengono i cambi
+
+| Tratto | Comincia | Finisce |
+|---|---|---|
+| **Carta → rosso** | quando la **citazione** entra dal basso dello schermo, ma mai prima che il **ritratto** sia uscito del tutto dall'alto (non solo sotto la barra, che è trasparente all'8%) | quando il bordo alto della **foto di Verona** arriva a **metà schermo** |
+| **Rosso pieno** | | finché il bordo alto della foto non arriva alla **barra di navigazione** |
+| **Rosso → nero** | quando la foto comincia a passare sotto la barra | quando il **footer** entra dal basso (o in fondo alla pagina, se il footer si vede già prima); almeno 150px di scorrimento |
+
+Le scritte passano da scure a chiare a circa il 45% del primo tratto, quando
+la citazione è più o meno a metà schermo. Nel secondo tratto restano chiare.
+
+Misurato (scorrimento in px; posizioni nello schermo):
+
+| Finestra | Carta fino a | Scritte chiare da | Rosso pieno | Rosso fino a | Nero pieno da (pagina finisce a) |
+|---|---|---|---|---|---|
+| 1440×900 | 804 (ritratto appena uscito) | 1170 (citazione a 478) | 1448–1848 | 1848 (foto alla barra) | 2294 (2464) |
+| 1350×640 | 902 (citazione entra) | 1216 (citazione a 308) | 1452–1732 | 1732 | 2388 (2569) |
+| 375×800 | 1362 (citazione entra) | 1648 (citazione a 499) | 1862–2206 | 2206 | 2576 (2762) |
+| 1100×800 | 630 (ritratto appena uscito) | 934 | 1164–1508 | 1508 | 1906 (2073) |
+| 820×1100 | 552 (ritratto appena uscito) | 788 | 966–1442 | 1442 | 1578 (1625) |
+
+### Verifiche fatte (Chrome headless, `python3 -m http.server 8001`)
+
+Chrome pilotato con puppeteer (script fuori dal repo) a 1440×900, 1350×640,
+375×800, più 1100×800 e 820×1100; il movimento ridotto emulato a 1440 e 375.
+
+- **Contrasto a ogni passo**: pagina scorsa dall'alto in basso a passi di
+  8px, e a ogni passo misurato il colore vero (calcolato dal browser) di
+  titolo, saluto, sommario, occhiello, etichette, testo, capolettera
+  (`::first-letter`), collegamenti, citazione, didascalie, firma e pulsanti
+  contro il fondo di quel momento (il pulsante pieno contro il suo fondo).
+  **Minimo trovato 4,50:1, a tutte le larghezze, anche a metà delle
+  transizioni**; con il movimento ridotto il minimo è 4,64:1.
+- **Ritratto**: in nessun passo il ritratto è sullo schermo con il fondo
+  diverso dalla carta.
+- **Schermate** a ogni stato e a metà di ogni tratto, a 1440, 1350×640 e 375:
+  viso e mani dentro nel ritratto, nella foto di Verona (2:1 su desktop,
+  3:2 su telefono) e nella miniatura della regia.
+- **In fondo** il foglio è `rgb(14, 14, 16)`, come il `body`: il footer si
+  salda.
+- **Collegamenti**: aperte tutte le 25 destinazioni distinte della pagina
+  (testo, pulsanti, menu): nessun 404, i quattro `streaming.html#…` trovano
+  la fascia, i cinque `video-watch.html` mostrano il video giusto.
+- **Console e rete**: nessun errore né avviso, nessuna richiesta fallita.
+- **Scroll orizzontale**: nessuno.
+- **Non verificato**: Safari (Mac e iPhone) e Firefox, un telefono vero, il
+  movimento ridotto impostato davvero dal sistema (solo emulato). Sul
+  telefono vero va guardato soprattutto lo scorrimento a inerzia di iOS:
+  gli eventi di scroll arrivano anche durante l'inerzia, quindi il colore
+  dovrebbe seguire, ma non è stato provato.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 

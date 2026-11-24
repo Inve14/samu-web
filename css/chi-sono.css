@@ -1,22 +1,32 @@
 /* ==========================================================================
-   chi-sono-a.css — Chi Sono, variante A: EDITORIALE (prototipo).
+   chi-sono.css — Chi Sono, impaginazione EDITORIALE (ex variante A).
    Un foglio chiaro da rivista dentro il sito scuro: titolo in Fraunces,
    ritratto in studio fuso con la carta, etichette a margine, capolettera,
    citazione e una tavola fotografica a tutta giustezza. Va con chi-sono.html.
+
+   Colori: tutto passa da sei variabili. I valori qui sotto sono lo stato
+   CARTA, quello che si vede senza JavaScript. Scorrendo, js/chi-sono.js le
+   riscrive sul tag .csa per portare il foglio al ROSSO della foto di Verona
+   e poi al NERO del sito, tenendo il contrasto (vedi PROGRESS.md). Per questo
+   nessuna regola qui sotto deve usare un colore scritto a mano, né mettere
+   una transition sul colore: il testo resterebbe indietro rispetto al fondo.
    ========================================================================== */
 .csa {
-  --carta: #ece8df;
-  --inchiostro: #17171b;
-  --inchiostro-tenue: #5d5b57;
+  --fondo: #ece8df;           /* carta */
+  --testo: #17171b;           /* inchiostro */
+  --testo-tenue: #5d5b57;     /* occhiello, didascalie */
+  --testo-sommario: #3a3935;
   --filetto: #c9c3b6;
-  --oro-scuro: #8f6426;
+  --accento: #8a5e22;         /* oro scuro: saluto, capolettera, firma,
+                                 sottolineature (era #8f6426, 4,3:1 sulla
+                                 carta: scurito appena per arrivare a 4,5) */
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   padding-top: var(--nav-height);
 }
 
 .csa-foglio {
-  background: var(--carta);
-  color: var(--inchiostro);
+  background: var(--fondo);
+  color: var(--testo);
 }
 
 .csa-dentro {
@@ -31,7 +41,7 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: clamp(var(--space-md), 4vw, var(--space-lg));
   align-items: end;
-  border-bottom: 2px solid var(--inchiostro);
+  border-bottom: 2px solid var(--testo);
 }
 
 .csa-apertura {
@@ -53,14 +63,14 @@
 
 .csa-occhiello span {
   font-weight: 400;
-  color: var(--inchiostro-tenue);
+  color: var(--testo-tenue);
 }
 
 .csa-saluto {
   font-family: var(--font-script);
   font-size: clamp(1.9rem, 3.4vw, 2.7rem);
   line-height: 1;
-  color: var(--oro-scuro);
+  color: var(--accento);
 }
 
 .csa-testata h1 {
@@ -79,7 +89,7 @@
   font-family: var(--serif);
   font-size: clamp(1.1rem, 1.7vw, 1.4rem);
   line-height: 1.4;
-  color: #3a3935;
+  color: var(--testo-sommario);
 }
 
 /* Il fondo bianco della foto si moltiplica con la carta e sparisce */
@@ -105,7 +115,7 @@
 
 .csa-etichetta {
   padding-top: 0.55rem;
-  border-top: 1px solid var(--inchiostro);
+  border-top: 1px solid var(--testo);
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
@@ -130,23 +140,23 @@
   font-size: 4.3em;
   font-weight: 600;
   line-height: 0.8;
-  color: var(--oro-scuro);
+  color: var(--accento);
 }
 
-/* I nomi dei lavori: sottolineati in oro, si accendono al passaggio */
+/* I nomi dei lavori: sottolineati in oro, si accendono al passaggio.
+   Niente transition: il colore deve cambiare insieme al fondo. */
 .csa-testo a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--oro-scuro);
+  text-decoration-color: var(--accento);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
-  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .csa-testo a:hover,
 .csa-testo a:focus-visible {
-  background: var(--inchiostro);
-  color: var(--carta);
+  background: var(--testo);
+  color: var(--fondo);
   text-decoration-color: transparent;
 }
 
@@ -170,7 +180,7 @@
   margin-top: 0.5rem;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: var(--inchiostro-tenue);
+  color: var(--testo-tenue);
 }
 
 /* --- Citazione --- */
@@ -212,7 +222,7 @@
   font-family: var(--font-script) !important;
   font-size: 2.6rem !important;
   line-height: 1 !important;
-  color: var(--oro-scuro);
+  color: var(--accento);
 }
 
 .csa-azioni {
@@ -224,7 +234,7 @@
 .csa-testo .csa-btn {
   display: inline-block;
   padding: 0.8rem 1.8rem;
-  border: 1px solid var(--inchiostro);
+  border: 1px solid var(--testo);
   border-radius: var(--radius);
   font-family: var(--font-display);
   font-size: 0.9rem;
@@ -234,15 +244,29 @@
 }
 
 .csa-testo .csa-btn--pieno {
-  background: var(--inchiostro);
-  color: var(--carta);
+  background: var(--testo);
+  color: var(--fondo);
 }
 
 .csa-testo .csa-btn:hover,
 .csa-testo .csa-btn:focus-visible {
-  background: var(--oro-scuro);
-  border-color: var(--oro-scuro);
-  color: var(--carta);
+  background: var(--accento);
+  border-color: var(--accento);
+  color: var(--fondo);
+}
+
+/* Nessuna transition dentro il foglio. Serve per il movimento ridotto: la
+   regola generale di style.css dà a tutto transition-duration: 0.01ms, che
+   con transition-property "all" farebbe arrivare collegamenti e pulsanti
+   un fotogramma dopo il fondo (scuri sul rosso, misurato). */
+.csa,
+.csa * {
+  transition-property: none !important;
+}
+
+/* In fondo il foglio è già del nero del sito: niente filetto sopra il footer */
+.csa + .site-footer {
+  border-top-color: transparent;
 }
 
 /* --- Tablet: l'etichetta sale sopra il testo --- */

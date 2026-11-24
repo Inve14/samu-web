@@ -1211,51 +1211,6 @@ body.menu-open .site-nav {
   }
 }
 
-/* ==========================================================================
-   Pagina Chi Sono
-   ========================================================================== */
-.about {
-  display: grid;
-  grid-template-columns: minmax(280px, 420px) 1fr;
-  gap: var(--space-lg);
-  align-items: start;
-}
-
-.about-portrait .ph,
-.about-portrait img {
-  aspect-ratio: 3 / 4;
-  width: 100%;
-  border-radius: var(--radius);
-}
-
-.about-portrait img {
-  object-fit: cover;
-}
-
-.about-text h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  line-height: 1.15;
-  margin-bottom: var(--space-sm);
-}
-
-.about-text h1 .script {
-  display: block;
-  font-family: var(--font-script);
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--color-accent);
-}
-
-.about-text p {
-  margin-bottom: var(--space-sm);
-  color: #cfcfd4;
-  max-width: 65ch;
-}
-
 /* Bottone generico */
 .btn {
   display: inline-block;
@@ -1770,15 +1725,6 @@ body.menu-open .site-nav {
 
   .page-content {
     padding: calc(var(--nav-height) + var(--space-sm)) var(--space-sm) var(--space-md);
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
-
-  .about-portrait {
-    max-width: 320px;
   }
 }
 
