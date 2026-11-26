@@ -2418,58 +2418,74 @@ eliminata).
   `.csa-colonne` va da bordo a bordo dello schermo: due colonne del 25%,
   attaccate ai bordi, senza margini né angoli arrotondati, e il testo in
   mezzo (colonna di lettura di 36rem al massimo). Colonna sinistra:
-  `ritratto-gessato-2.jpg` sopra, `verona-1.jpg` subito sotto. Destra:
+  `ritratto-gessato-2.jpg` sopra, `verona-1.jpg` sotto. Destra:
   `ritratto-gessato-1.jpg` sopra, `verona-3.jpg` sotto. Le colonne finiscono
   con la zona rossa; video e contatti tornano nella misura del foglio.
   Le colonne cominciano sotto la testata, non accanto: con il titolo e il
   ritratto in studio compressi nella metà centrale la testata non stava.
 - **Griglia**: righe = testo della zona bianca, citazione, zona rossa. Le
   foto bianche stanno nella prima riga, le rosse nelle altre due; le
-  immagini sono assolute dentro la figura (`object-fit: cover`), quindi
-  l'altezza la decide solo il testo e ogni foto è alta quanto la sua zona.
-- **Il taglio** fra foto bianca e rossa cade dentro la citazione, alla
-  stessa altezza nelle due colonne: la foto bianca si allunga
-  (`margin-bottom` negativo) e la rossa si accorcia (`margin-top`) della
-  stessa misura, `--taglio`. Lo calcola `js/chi-sono.js`: è il punto che sta
-  a metà schermo quando il passaggio carta → rosso è a metà (lì le scritte
-  passano da scure a chiare, e col movimento ridotto scatta il colore).
-  Misurato: con il taglio a metà schermo il fondo è al 50% fra carta e
-  rosso, a 1440×900 e a 1350×640. Taglio netto, senza sfumatura: con il
-  fondo che cambia insieme è il passaggio più leggibile. Senza JavaScript il
-  taglio è all'inizio della citazione.
+  immagini non contano nell'altezza delle righe, che decide solo il testo
+  (la bianca è assoluta e riempie la sua parte; la rossa è ferma, vedi
+  sotto).
+- **Spazio vuoto fra le due foto** (correzione dello stesso giorno: prima
+  erano attaccate, con un taglio netto, e il cambio di colore si notava
+  poco). In ogni colonna fra la foto bianca e la rossa c'è uno spazio alto
+  **50vh**, alla stessa quota nelle due colonne, al centro della
+  citazione: la foto bianca scende nella citazione di `--su` (25vh meno
+  mezza barra), la rossa comincia a `--giu` (75vh meno mezza barra).
+- **Il passaggio carta → rosso coincide con lo spazio** (`js/chi-sono.js`,
+  solo quando ci sono le colonne): comincia quando il fondo della foto
+  bianca arriva a metà schermo e finisce, rosso pieno, quando ci arriva
+  l'inizio della foto rossa. Mentre lo spazio attraversa lo schermo, lì
+  dentro si vede il fondo cambiare. Il tratto è quindi lungo mezzo schermo
+  (prima circa il 90%). Sotto i 900px restano le regole di prima.
+
+  | Finestra | Spazio | Carta fino a | Rosso pieno da | Nero pieno da (fine pagina) |
+  |---|---|---|---|---|
+  | 1440×900 | 1447–1897 (450px) | 1010 | 1440 | 2700 (4120) |
+  | 1350×640 | 1234–1554 (320px) | 920 | 1230 | 2320 (3666) |
+  | 1920×1080 | 1508–2048 (540px) | 980 | 1500 | 2880 (4185) |
+  | 820×1100 | — | 1100 | 2340 | 3110 (4088) |
+  | 375×800 | — | 1220 | 2190 | 3210 (4207) |
+
+  Misurato a passi di 10px; i valori attesi dalle foto (fondo della bianca
+  e inizio della rossa meno mezzo schermo) sono 997→1447 a 1440×900 e
+  914→1234 a 1350×640.
 - **Ritratti**: fondo in multiply con il foglio come prima; tolta la
-  sfumatura in basso sulle colonne (avrebbe lasciato una fascia chiara sopra
-  la foto rossa), resta su telefono. Durante il passaggio il loro fondo
-  prende il colore del foglio. Non sono più "solo carta" quando sono
-  colonne: lo script ignora le foto `data-solo-carta` che finiscono dentro
-  la citazione; resta il ritratto della testata, e su telefono i gessati.
-  Per questo, da 901px in su, il passaggio comincia prima di ieri (1440×900:
-  carta fino a 800, rosso pieno da 1610, nero pieno da 2700).
+  sfumatura in basso sulle colonne (avrebbe confuso l'inizio dello spazio
+  vuoto), resta su telefono. Non sono "solo carta" quando sono colonne:
+  lo script ignora le foto `data-solo-carta` che finiscono dentro la
+  citazione (finiscono dove comincia il passaggio, per scelta); resta il
+  ritratto della testata, e su telefono i gessati.
+- **Foto rosse ferme**: la loro parte va dallo spazio alla fine della zona
+  rossa, troppo alta per una colonna stretta. L'immagine è alta al massimo
+  uno schermo meno la barra (e al massimo 9/4 della larghezza), resta ferma
+  (sticky) sotto la barra mentre la zona rossa scorre, le due insieme, e si
+  sganciano alla fine della zona. Le foto bianche riempiono la loro parte
+  come prima.
 - **Ritagli** (parte della larghezza originale che si vede):
 
   | Finestra | gessato-2 | gessato-1 | verona-1 | verona-3 |
   |---|---|---|---|---|
-  | 1440×900 | 11–73% | 9–71% | 30–49% | 24–43% |
-  | 1350×640 | 7–85% | 5–83% | 29–50% | 24–44% |
+  | 1440×900 | 6–87% | 4–86% | 22–51% | 19–49% |
+  | 1350×640 | 2–95% | 2–94% | 18–59% | 16–57% |
+  | 1920×1080 | intera | intera | 21–53% | 18–51% |
   | 820, 375 (3:4) | intera | intera | 20–70% | 20–70% |
 
-  ⚠️ **verona-1 su desktop non tiene dentro tutto**: la foto rossa è alta
-  quanto citazione + zona rossa (circa 1250px a 1440) in una colonna di
-  360px, quindi se ne vede meno di un quinto della larghezza. Viso e mano
-  sulla camera ci sono, ma la nuca con la cuffia resta tagliata a
-  sinistra (testa più mano chiedono il 26% della larghezza). verona-3 tiene
-  testa intera e mano sulla camera. Su tablet e telefono le quattro foto
-  sono intere o quasi.
+  verona-1 ora tiene dentro tutta la testa, cuffia compresa, e la mano
+  sulla camera (non serve verona-2); verona-3 testa e mano sulla camera.
 - **Sotto i 900px**: niente colonne. Le due foto bianche affiancate in cima
   alla zona bianca, le due rosse in cima alla zona rossa (dopo la
   citazione), uguali, 3:4; il testo sotto a tutta larghezza.
 - **verona-1** era stata tolta da `home-lavoro` (commit Home) perché non
   usata: nel merge è stata rimessa. La didascalia "In cuffia la regia, in
   mano la camera" era di verona-2, che non è più in pagina: tolta.
-- **Verifica** a 1440, 1350×640, 820 e 375: colonne a 0px dai bordi, foto
-  attaccate (0px fra bianca e rossa), taglio alla stessa quota nelle due
-  colonne, foto rossa che finisce con la zona rossa, testo mai coperto,
-  nessuno scroll orizzontale, nessun errore in console.
+- **Verifica** a 1440, 1350×640, 820 e 375 (più 1920×1080 e 1024×768):
+  colonne a 0px dai bordi e larghe uguali, spazio alla stessa quota nelle
+  due colonne, foto rosse sempre allineate fra loro mentre sono ferme e mai
+  oltre la fine della zona rossa, testo mai coperto, nessuno scroll
+  orizzontale, nessun errore in console.
 
 ### Il video (zona scura)
 
