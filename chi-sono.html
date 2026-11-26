@@ -41,6 +41,13 @@
   </header>
 
   <main class="csa">
+    <!-- Lo sfondo del foglio: carta, con sopra il rosso e il nero, fermi
+         dietro la pagina. js/chi-sono.js cambia solo la loro opacità
+         (niente ridisegno della pagina a ogni fotogramma). -->
+    <div class="csa-sfondo" aria-hidden="true">
+      <div class="csa-sfondo-rosso"></div>
+      <div class="csa-sfondo-nero"></div>
+    </div>
     <!-- Impaginazione editoriale, un racconto in quattro zone:
          1. CARTA: testata, poi il testo fra due colonne di foto ai bordi
             dello schermo, in alto i ritratti in studio, il cui fondo bianco
@@ -74,20 +81,24 @@
         </div>
       </div>
 
-      <!-- Le due colonne di foto, attaccate ai bordi dello schermo, corrono
-           accanto alla zona bianca e alla zona rossa: in ogni colonna una
-           foto bianca sopra e una rossa sotto. Fra le due, alla stessa
-           altezza nelle due colonne, uno spazio vuoto di mezzo schermo in
-           cui si vede il fondo passare dalla carta al rosso
-           (js/chi-sono.js fa coincidere il passaggio con lo spazio).
-           Sotto i 900px niente colonne: le due foto bianche affiancate in
-           cima alla zona bianca, le due rosse in cima alla zona rossa. -->
+      <!-- Il racconto a scorrimento. Da 901px in su, se il movimento non è
+           ridotto, ai due bordi dello schermo due colonne di foto restano
+           ferme (sticky) per tutta la zona bianca e la zona rossa: la foto
+           bianca e la rossa di ogni colonna stanno nello stesso punto e si
+           scambiano in dissolvenza mentre il fondo passa dalla carta al
+           rosso; alla fine della zona rossa si dissolvono e si sganciano.
+           Ogni blocco di testo occupa quasi uno schermo ed entra in
+           dissolvenza. Tutto è legato allo scorrimento in js/chi-sono.js.
+           Sotto i 900px: le due foto bianche affiancate in cima alla zona
+           bianca, le due rosse in cima alla zona rossa, che entrano in
+           dissolvenza. Movimento ridotto: pagina normale, foto affiancate,
+           niente animazioni, colori che cambiano per sezione. -->
       <div class="csa-colonne">
-        <figure class="csa-foto csa-foto--bianca csa-foto--sx" data-solo-carta>
+        <figure class="csa-foto csa-foto--bianca csa-foto--sx">
           <img src="assets/foto/chi-sono/ritratto-gessato-2.jpg" width="1201" height="1800" loading="lazy"
                alt="Samuele in completo gessato, un braccio sul petto, con la macchina fotografica in mano">
         </figure>
-        <figure class="csa-foto csa-foto--bianca csa-foto--dx" data-solo-carta>
+        <figure class="csa-foto csa-foto--bianca csa-foto--dx">
           <img src="assets/foto/chi-sono/ritratto-gessato-1.jpg" width="1201" height="1800" loading="lazy"
                alt="Samuele in completo gessato e cravatta, la macchina fotografica con il flash appoggiata alla spalla">
         </figure>
@@ -95,37 +106,45 @@
         <!-- Zona bianca: il testo -->
         <div class="csa-zona csa-zona--carta-testo">
           <section class="csa-riga">
-            <h2 class="csa-etichetta">Tre mestieri</h2>
-            <div class="csa-testo csa-testo--capolettera">
-              <p>
-                Faccio tre mestieri che da fuori sembrano uno solo. Fotografo,
-                giro e monto video, e durante le dirette sto in regia o dietro
-                una camera. Li tengo insieme da più di cinque anni, con base a
-                Milano, e non per indecisione: chi ha montato sa cosa servirà al
-                montaggio mentre sta ancora girando, e chi è stato in regia sa
-                cosa può chiedere a un operatore.
-              </p>
+            <div class="csa-blocco">
+              <h2 class="csa-etichetta">Tre mestieri</h2>
+              <div class="csa-testo csa-testo--capolettera">
+                <p>
+                  Faccio tre mestieri che da fuori sembrano uno solo. Fotografo,
+                  giro e monto video, e durante le dirette sto in regia o dietro
+                  una camera. Li tengo insieme da più di cinque anni, con base a
+                  Milano, e non per indecisione: chi ha montato sa cosa servirà al
+                  montaggio mentre sta ancora girando, e chi è stato in regia sa
+                  cosa può chiedere a un operatore.
+                </p>
+              </div>
             </div>
           </section>
 
           <section class="csa-riga">
-            <h2 class="csa-etichetta">Con la macchina fotografica</h2>
-            <div class="csa-testo">
-              <p>
-                E c'è la fotografia: <a href="celebrazioni-matrimoni.html">matrimoni</a>
-                e <a href="celebrazioni-feste-private.html">feste private</a>,
-                <a href="eventi.html">eventi</a>, <a href="sport.html">sport</a>
-                dal bordo campo e i dietro le quinte dei
-                <a href="programmi-tv.html">programmi TV</a>.
-              </p>
+            <div class="csa-blocco">
+              <h2 class="csa-etichetta">Con la macchina fotografica</h2>
+              <div class="csa-testo">
+                <p>
+                  E c'è la fotografia: <a href="celebrazioni-matrimoni.html">matrimoni</a>
+                  e <a href="celebrazioni-feste-private.html">feste private</a>,
+                  <a href="eventi.html">eventi</a>, <a href="sport.html">sport</a>
+                  dal bordo campo e i dietro le quinte dei
+                  <a href="programmi-tv.html">programmi TV</a>.
+                </p>
+              </div>
             </div>
           </section>
         </div>
 
-        <!-- La citazione fa da cerniera: qui la carta diventa rossa, e
-             nelle colonne le foto bianche lasciano il posto a quelle rosse -->
+        <!-- La citazione fa da cerniera: è alta due schermi e mezzo e la
+             frase resta ferma al centro (sticky) mentre la carta diventa
+             rossa e, nelle colonne, le foto bianche si dissolvono in quelle
+             rosse -->
         <blockquote class="csa-citazione">
-          <p>In diretta non esiste la seconda ripresa. È il motivo per cui mi piace.</p>
+          <div class="csa-citazione-palco">
+            <p>In diretta non esiste la seconda ripresa. È il motivo per cui mi piace.</p>
+          </div>
         </blockquote>
 
         <figure class="csa-foto csa-foto--rossa csa-foto--sx csa-foto--verona-1">
@@ -140,51 +159,57 @@
         <!-- ===== 2. Zona rossa ===== -->
         <div class="csa-zona" data-zona="rossa">
           <section class="csa-riga">
-            <h2 class="csa-etichetta">In regia</h2>
-            <div class="csa-testo">
-              <p>
-                In regia si decide in tempo reale cosa va in onda: quale camera,
-                quando, per quanto. Ho firmato quella di
-                <a href="streaming.html#regia">Engage</a>, dei
-                <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
-                dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
-                <a href="streaming.html#regia">Pallavolo di Serie A</a>,
-                maschile e femminile.
-              </p>
+            <div class="csa-blocco">
+              <h2 class="csa-etichetta">In regia</h2>
+              <div class="csa-testo">
+                <p>
+                  In regia si decide in tempo reale cosa va in onda: quale camera,
+                  quando, per quanto. Ho firmato quella di
+                  <a href="streaming.html#regia">Engage</a>, dei
+                  <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
+                  dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
+                  <a href="streaming.html#regia">Pallavolo di Serie A</a>,
+                  maschile e femminile.
+                </p>
+              </div>
             </div>
           </section>
 
           <section class="csa-riga">
-            <h2 class="csa-etichetta">Da operatore</h2>
-            <div class="csa-testo">
-              <p>
-                Quando la regia è di qualcun altro, sono uno dei suoi operatori.
-                Con la camera ho lavorato nello
-                <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
-                Al vMix ho seguito la
-                <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
-                PTZ, le camere comandate da remoto, ho lavorato per il
-                <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
-                <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
-                e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
-              </p>
+            <div class="csa-blocco">
+              <h2 class="csa-etichetta">Da operatore</h2>
+              <div class="csa-testo">
+                <p>
+                  Quando la regia è di qualcun altro, sono uno dei suoi operatori.
+                  Con la camera ho lavorato nello
+                  <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
+                  Al vMix ho seguito la
+                  <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
+                  PTZ, le camere comandate da remoto, ho lavorato per il
+                  <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
+                  <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
+                  e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
+                </p>
+              </div>
             </div>
           </section>
 
           <section class="csa-riga">
-            <h2 class="csa-etichetta">Al montaggio</h2>
-            <div class="csa-testo">
-              <p>
-                Poi ci sono i lavori che si montano con calma. Il video per i
-                <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
-                Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
-                e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
-                I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
-                e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
-                I <a href="video-matrimoni.html">matrimoni</a>. E una serie di
-                montaggi per il rugby dell'<a href="video-sport.html">Amatori Union</a>,
-                una partita dopo l'altra.
-              </p>
+            <div class="csa-blocco">
+              <h2 class="csa-etichetta">Al montaggio</h2>
+              <div class="csa-testo">
+                <p>
+                  Poi ci sono i lavori che si montano con calma. Il video per i
+                  <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
+                  Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
+                  e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
+                  I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
+                  e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
+                  I <a href="video-matrimoni.html">matrimoni</a>. E una serie di
+                  montaggi per il rugby dell'<a href="video-sport.html">Amatori Union</a>,
+                  una partita dopo l'altra.
+                </p>
+              </div>
             </div>
           </section>
         </div>
