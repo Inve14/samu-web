@@ -2371,9 +2371,9 @@ della sezione precedente (stessa tecnica, stesso controllo del contrasto).
 
 | Zona | Fondo | Cosa c'è |
 |---|---|---|
-| 1. **Carta** | `#ece8df` | Testata con il ritratto in studio; poi "Tre mestieri" e "Con la macchina fotografica" (solo il primo paragrafo) fra `ritratto-gessato-2.jpg` e `ritratto-gessato-1.jpg` (vedi "foto \| testo \| foto") |
+| 1. **Carta** | `#ece8df` | Testata con il ritratto in studio; poi "Tre mestieri" e "Con la macchina fotografica" (solo il primo paragrafo), con le colonne di foto ai bordi (vedi "colonne di foto ai bordi dello schermo") |
 | cerniera | carta → rosso | La **citazione**, da sola su uno schermo intero: il fondo cambia mentre c'è solo lei |
-| 2. **Rosso** | `#5a1813` | "In regia", "Da operatore" e "Al montaggio" fra `verona-2.jpg` (con la didascalia) e `verona-3.jpg`; la miniatura della regia è stata tolta il 26 novembre |
+| 2. **Rosso** | `#5a1813` | "In regia", "Da operatore" e "Al montaggio", con `verona-1.jpg` e `verona-3.jpg` nelle colonne ai bordi; la miniatura della regia è stata tolta il 26 novembre |
 | 3. **Scuro** | rosso → `#0e0e10` | Il video `dietro-le-quinte-miar.mp4` e il pulsante "Guarda il mio lavoro" |
 | 4. **Contatti** | `#0e0e10` | Etichetta "Contattami", il paragrafo di chiusura ("Se hai una diretta…") con la firma, poi modulo e collegamenti; si salda al footer |
 
@@ -2407,44 +2407,69 @@ telefono, dove si impilano, l'effetto è ripetitivo**. Non ne è stata tolta
 nessuna, come chiesto: va deciso con Samuele. Le strade più semplici:
 tenerne una sola in gessato, oppure usarne una solo su desktop.
 
-### Chi Sono: foto | testo | foto (26 novembre 2026)
+### Chi Sono: colonne di foto ai bordi dello schermo (26 novembre 2026)
 
-L'alternanza destra-sinistra provata prima era un'interpretazione sbagliata
-ed è stata annullata. Ora nella zona carta e in quella rossa le due foto
-stanno ai lati del testo, sulla stessa riga, come due colonne
-(`.csa-cornice`: `.csa-colonna--sx`, `.csa-centro`, `.csa-colonna--dx`).
+Sostituisce due prove precedenti dello stesso giorno (foto alternate
+destra-sinistra, poi foto | testo | foto in una cornice), entrambe
+annullate. La miniatura della regia resta tolta (`regia-live.jpg`
+eliminata).
 
-- **Carta**: `ritratto-gessato-2.jpg` a sinistra, `ritratto-gessato-1.jpg` a
-  destra. **Rosso**: `verona-2.jpg` a sinistra (con la didascalia),
-  `verona-3.jpg` a destra. Non `verona-1`: è quasi lo stesso scatto di
-  verona-2, con estranei sullo sfondo, ed è stata tolta da `home-lavoro`
-  (commit Home): dopo il merge lì sarebbe stata un'immagine rotta.
-- **Misura**: le quattro foto in 3:4, tutte della stessa misura. Colonne
-  `minmax(25%, 1fr) minmax(0, 34rem) minmax(25%, 1fr)`, e la cornice esce
-  dalla misura del foglio (fino a 1760px) così sugli schermi larghi le foto
-  si allargano verso i bordi; mai più alte dello schermo sotto la barra.
-  Misurato: 373×497 a 1440 (26% della pagina), 331×441 a 1350×640, 552×736
-  a 1920×1080; testo sempre 544px al centro.
-- **Ferme in coppia**: tutte e due `position: sticky` con lo stesso `top`,
-  stessa altezza, stesso contenitore: restano ferme insieme mentre il testo
-  scorre e si sganciano insieme alla fine della zona (nella zona carta il
-  testo è più basso delle foto, quindi non si fermano affatto). La
-  didascalia di verona-2 è `position: absolute`, così non allunga una sola
-  delle due figure. Il `mix-blend-mode: multiply` dei gessati è sulla
-  figura e non sull'immagine: lo sticky crea un contesto di sovrapposizione
-  e dentro lì l'immagine mostrerebbe il fondo bianco.
-- **Etichette** sopra il proprio blocco di testo, larghe come il testo.
-- **Sotto i 900px**: le due foto in cima alla zona, affiancate e uguali
-  (370×493 a 820, 164×218 a 375), e il testo sotto a tutta larghezza.
-  Niente sticky.
-- **Verifica** a 1440, 1350×640, 820 e 375: le due foto di ogni zona
-  allineate e uguali a ogni passo di scorrimento, nessuna sovrapposizione
-  con il testo (didascalia compresa), nessuno scroll orizzontale, nessun
-  errore in console. Fondo sempre carta finché un gessato è sullo schermo.
-  I passaggi di colore seguono la stessa logica; la pagina è più corta, quindi
-  i punti si spostano (1440×900: carta fino a 1350, rosso pieno da 1780,
-  nero pieno da 2710).
-- La miniatura della regia resta tolta (`regia-live.jpg` eliminata).
+- **Struttura**: la testata resta nella misura del foglio (1240px). Sotto,
+  `.csa-colonne` va da bordo a bordo dello schermo: due colonne del 25%,
+  attaccate ai bordi, senza margini né angoli arrotondati, e il testo in
+  mezzo (colonna di lettura di 36rem al massimo). Colonna sinistra:
+  `ritratto-gessato-2.jpg` sopra, `verona-1.jpg` subito sotto. Destra:
+  `ritratto-gessato-1.jpg` sopra, `verona-3.jpg` sotto. Le colonne finiscono
+  con la zona rossa; video e contatti tornano nella misura del foglio.
+  Le colonne cominciano sotto la testata, non accanto: con il titolo e il
+  ritratto in studio compressi nella metà centrale la testata non stava.
+- **Griglia**: righe = testo della zona bianca, citazione, zona rossa. Le
+  foto bianche stanno nella prima riga, le rosse nelle altre due; le
+  immagini sono assolute dentro la figura (`object-fit: cover`), quindi
+  l'altezza la decide solo il testo e ogni foto è alta quanto la sua zona.
+- **Il taglio** fra foto bianca e rossa cade dentro la citazione, alla
+  stessa altezza nelle due colonne: la foto bianca si allunga
+  (`margin-bottom` negativo) e la rossa si accorcia (`margin-top`) della
+  stessa misura, `--taglio`. Lo calcola `js/chi-sono.js`: è il punto che sta
+  a metà schermo quando il passaggio carta → rosso è a metà (lì le scritte
+  passano da scure a chiare, e col movimento ridotto scatta il colore).
+  Misurato: con il taglio a metà schermo il fondo è al 50% fra carta e
+  rosso, a 1440×900 e a 1350×640. Taglio netto, senza sfumatura: con il
+  fondo che cambia insieme è il passaggio più leggibile. Senza JavaScript il
+  taglio è all'inizio della citazione.
+- **Ritratti**: fondo in multiply con il foglio come prima; tolta la
+  sfumatura in basso sulle colonne (avrebbe lasciato una fascia chiara sopra
+  la foto rossa), resta su telefono. Durante il passaggio il loro fondo
+  prende il colore del foglio. Non sono più "solo carta" quando sono
+  colonne: lo script ignora le foto `data-solo-carta` che finiscono dentro
+  la citazione; resta il ritratto della testata, e su telefono i gessati.
+  Per questo, da 901px in su, il passaggio comincia prima di ieri (1440×900:
+  carta fino a 800, rosso pieno da 1610, nero pieno da 2700).
+- **Ritagli** (parte della larghezza originale che si vede):
+
+  | Finestra | gessato-2 | gessato-1 | verona-1 | verona-3 |
+  |---|---|---|---|---|
+  | 1440×900 | 11–73% | 9–71% | 30–49% | 24–43% |
+  | 1350×640 | 7–85% | 5–83% | 29–50% | 24–44% |
+  | 820, 375 (3:4) | intera | intera | 20–70% | 20–70% |
+
+  ⚠️ **verona-1 su desktop non tiene dentro tutto**: la foto rossa è alta
+  quanto citazione + zona rossa (circa 1250px a 1440) in una colonna di
+  360px, quindi se ne vede meno di un quinto della larghezza. Viso e mano
+  sulla camera ci sono, ma la nuca con la cuffia resta tagliata a
+  sinistra (testa più mano chiedono il 26% della larghezza). verona-3 tiene
+  testa intera e mano sulla camera. Su tablet e telefono le quattro foto
+  sono intere o quasi.
+- **Sotto i 900px**: niente colonne. Le due foto bianche affiancate in cima
+  alla zona bianca, le due rosse in cima alla zona rossa (dopo la
+  citazione), uguali, 3:4; il testo sotto a tutta larghezza.
+- **verona-1** era stata tolta da `home-lavoro` (commit Home) perché non
+  usata: nel merge è stata rimessa. La didascalia "In cuffia la regia, in
+  mano la camera" era di verona-2, che non è più in pagina: tolta.
+- **Verifica** a 1440, 1350×640, 820 e 375: colonne a 0px dai bordi, foto
+  attaccate (0px fra bianca e rossa), taglio alla stessa quota nelle due
+  colonne, foto rossa che finisce con la zona rossa, testo mai coperto,
+  nessuno scroll orizzontale, nessun errore in console.
 
 ### Il video (zona scura)
 

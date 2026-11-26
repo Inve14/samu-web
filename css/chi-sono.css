@@ -2,7 +2,7 @@
    chi-sono.css — Chi Sono, impaginazione EDITORIALE (ex variante A).
    Un foglio da rivista dentro il sito scuro, in quattro zone: CARTA
    (titolo in Fraunces, ritratti in studio fusi con la carta, capolettera),
-   ROSSO (regia e camera, fra due foto di Verona), SCURO (il video dietro le
+   ROSSO (regia e camera), con due colonne di foto ai bordi dello schermo, SCURO (il video dietro le
    quinte) e CONTATTI sul nero. Va con chi-sono.html.
 
    Colori: tutto passa da sei variabili. I valori qui sotto sono lo stato
@@ -34,6 +34,17 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: clamp(var(--space-md), 5vw, 4.5rem) var(--space-md) clamp(var(--space-lg), 8vw, 7rem);
+}
+
+/* Il foglio è in tre pezzi: la testata e la coda (video, contatti) stanno
+   nella misura di 1240px, in mezzo le colonne di foto vanno da bordo a
+   bordo dello schermo (.csa-colonne) */
+.csa-dentro--testa {
+  padding-bottom: 0;
+}
+
+.csa-dentro--coda {
+  padding-top: 0;
 }
 
 /* --- Testata: titolo a sinistra, ritratto a destra appoggiato al filetto --- */
@@ -161,13 +172,6 @@
   text-decoration-color: transparent;
 }
 
-.csa-colonna figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--testo-tenue);
-}
-
 /* --- Citazione ---
    È la cerniera fra la carta e il rosso: occupa da sola uno schermo, e
    mentre è lì in mezzo il fondo cambia colore (i ritratti in studio sono
@@ -190,126 +194,153 @@
   letter-spacing: -0.015em;
 }
 
-/* --- Foto | testo | foto ---
-   Nella zona carta e nella zona rossa le due foto stanno ai lati del testo,
-   come due colonne: stessa larghezza, stessa altezza (3:4), stessa quota,
-   allineate in alto con la prima etichetta. Ognuna prende circa un quarto
-   della pagina; il blocco esce dalla misura del foglio (1240px) per dare
-   spazio alle foto sugli schermi larghi, mentre il testo resta in una
-   colonna di lettura di 34rem al massimo.
-   Le foto restano ferme insieme (sticky, stesso "top") mentre il testo
-   scorre e si sganciano insieme alla fine della zona: hanno la stessa
-   altezza e lo stesso contenitore, quindi si muovono sempre in coppia. Per
-   questo la didascalia è fuori dal flusso (position: absolute): se
-   allungasse una sola delle due figure, quella si sgancerebbe prima. La
-   larghezza non supera quella che fa stare la foto intera sotto la barra. */
-.csa-cornice {
-  --largo: min(calc(100vw - 2 * var(--space-md)), 1760px);
+/* --- Colonne di foto ai bordi dello schermo ---
+   Accanto alla zona bianca e alla zona rossa corrono due colonne di foto,
+   attaccate ai bordi, larghe un quarto della pagina ciascuna; il testo
+   scorre in mezzo. In ogni colonna una foto bianca sopra e una rossa
+   subito sotto, senza spazio: gessato-2 + verona-1 a sinistra, gessato-1 +
+   verona-3 a destra.
+
+   Righe della griglia: 1 testo della zona bianca, 2 citazione, 3 zona
+   rossa. Le foto bianche stanno nella riga 1, le rosse nelle righe 2-3, e
+   il taglio fra le due si sposta dentro la citazione di --taglio: lo
+   calcola js/chi-sono.js perché cada a metà del passaggio carta → rosso
+   (quando il taglio è a metà schermo, il fondo è a metà strada). Il
+   margine negativo allunga la foto bianca e quello positivo accorcia la
+   rossa della stessa misura, quindi restano attaccate e il punto è alla
+   stessa altezza nelle due colonne. Senza JavaScript il taglio è all'inizio
+   della citazione.
+
+   Le immagini sono assolute dentro la figura (object-fit: cover): così non
+   contano nell'altezza delle righe, che decide solo il testo. */
+.csa-colonne {
   display: grid;
-  grid-template-columns: minmax(25%, 1fr) minmax(0, 34rem) minmax(25%, 1fr);
-  grid-template-areas: "sx centro dx";
-  column-gap: clamp(var(--space-md), 3vw, 3.5rem);
-  align-items: start;
-  width: var(--largo);
-  margin-left: calc(50% - var(--largo) / 2);
-  padding-top: clamp(var(--space-md), 4vw, 3.5rem);
+  grid-template-columns: 25% minmax(0, 1fr) 25%;
+  grid-template-areas:
+    "bsx carta  bdx"
+    "rsx cit    rdx"
+    "rsx rossa  rdx";
 }
 
-.csa-centro {
-  grid-area: centro;
+.csa-foto {
+  position: relative;
+  margin: 0;
 }
 
-/* Dentro la cornice l'etichetta sta sopra il suo testo */
-.csa-cornice .csa-riga {
+.csa-foto img {
+  position: absolute;
+  inset: 0;
   display: block;
-  padding-top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.csa-cornice .csa-riga + .csa-riga {
-  padding-top: clamp(var(--space-md), 4vw, 3.5rem);
+.csa-foto--bianca.csa-foto--sx { grid-area: bsx; }
+.csa-foto--bianca.csa-foto--dx { grid-area: bdx; }
+.csa-foto--rossa.csa-foto--sx  { grid-area: rsx; }
+.csa-foto--rossa.csa-foto--dx  { grid-area: rdx; }
+.csa-zona--carta-testo         { grid-area: carta; }
+.csa-colonne .csa-citazione    { grid-area: cit; }
+.csa-colonne [data-zona="rossa"] { grid-area: rossa; }
+
+/* Ritratti in studio: il fondo bianco si moltiplica con il foglio e
+   sparisce (il multiply è sulla figura, che è il livello che si fonde con
+   il fondo). Niente sfumatura in basso sulle colonne: sotto c'è subito la
+   foto rossa, e la sfumatura lascerebbe una fascia chiara. Il taglio
+   alto tiene la testa intera. */
+.csa-foto--bianca {
+  mix-blend-mode: multiply;
 }
 
-.csa-cornice .csa-etichetta {
+.csa-foto--bianca img {
+  object-position: 50% 0;
+  filter: brightness(1.05) contrast(1.03);
+}
+
+/* Etichette sopra il proprio testo, testo in una colonna di lettura */
+.csa-colonne .csa-riga {
+  display: block;
+}
+
+.csa-colonne .csa-etichetta {
   max-width: none;
   margin-bottom: var(--space-sm);
 }
 
-.csa-colonna {
-  position: sticky;
-  top: calc(var(--nav-height) + var(--space-sm));
-  width: min(100%, calc((100vh - var(--nav-height) - 2 * var(--space-sm)) * 3 / 4));
-  width: min(100%, calc((100svh - var(--nav-height) - 2 * var(--space-sm)) * 3 / 4));
+@media (min-width: 901px) {
+  .csa-foto--bianca {
+    margin-bottom: calc(-1 * var(--taglio, 0px));
+  }
+
+  .csa-foto--rossa {
+    margin-top: var(--taglio, 0px);
+  }
+
+  /* Ritagli in verticale: tengono dentro la testa e la mano sulla camera
+     (vedi PROGRESS.md per le misure) */
+  .csa-foto--bianca.csa-foto--sx img { object-position: 30% 0; }
+  .csa-foto--bianca.csa-foto--dx img { object-position: 24% 0; }
+  .csa-foto--verona-1 img { object-position: 37% 50%; }
+  .csa-foto--verona-3 img { object-position: 30% 50%; }
+
+  .csa-colonne .csa-riga,
+  .csa-colonne .csa-citazione p {
+    width: 100%;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .csa-colonne .csa-zona,
+  .csa-colonne .csa-citazione {
+    padding-left: clamp(var(--space-md), 4vw, var(--space-lg));
+    padding-right: clamp(var(--space-md), 4vw, var(--space-lg));
+  }
+
+  /* La citazione nella colonna centrale: un po' più piccola, perché la
+     colonna è metà pagina */
+  .csa-colonne .csa-citazione p {
+    font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  }
+
+  /* La foto rossa scende un po' oltre l'ultima riga di testo */
+  .csa-colonne [data-zona="rossa"] {
+    padding-bottom: clamp(var(--space-lg), 6vw, 5.5rem);
+  }
 }
 
-/* Le due foto si stringono verso il testo, non verso i bordi */
-.csa-colonna--sx { grid-area: sx; justify-self: end; }
-.csa-colonna--dx { grid-area: dx; justify-self: start; }
-
-.csa-colonna img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-
-.csa-colonna figcaption {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-}
-
-/* Ritratti in studio (zona carta): fondo bianco pieno, si moltiplica con la
-   carta e sparisce come quello della testata. Le gambe sono tagliate dal
-   bordo basso della foto: lì una sfumatura le scioglie nella carta, così
-   non si vede la riga dritta. Solo sulla carta: data-solo-carta dice a
-   js/chi-sono.js di non cominciare il rosso finché sono sullo schermo.
-   Il 3:4 taglia solo dal basso (la testa resta intera).
-   Il multiply va sulla figura, non sull'immagine: position: sticky crea un
-   contesto di sovrapposizione, e dentro lì l'immagine non vedrebbe la carta
-   (resterebbe il rettangolo bianco). */
-.csa-colonna--studio {
-  mix-blend-mode: multiply;
-}
-
-.csa-colonna--studio img {
-  object-position: 50% 0;
-  filter: brightness(1.05) contrast(1.03);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-}
-
-/* Foto di Verona (zona rossa): ritagliate in verticale. Il punto di
-   ritaglio tiene dentro cuffie, viso e le due mani. */
-.csa-colonna--scena img {
-  border-radius: 2px;
-}
-
-.csa-colonna--verona-2 img { object-position: 27% 50%; }
-.csa-colonna--verona-3 img { object-position: 40% 50%; }
-
-/* Sotto i 900px le tre colonne non ci stanno: le due foto salgono in cima
-   alla zona, affiancate e uguali, e il testo va sotto a tutta larghezza.
-   Niente foto ferme. */
+/* Sotto i 900px le colonne non ci stanno: le due foto bianche affiancate
+   in cima alla zona bianca, le due rosse in cima alla zona rossa, il testo
+   sotto a tutta larghezza. */
 @media (max-width: 900px) {
-  .csa-cornice {
+  .csa-colonne {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      "sx     dx"
-      "centro centro";
-    gap: var(--space-md) var(--space-sm);
-    width: auto;
-    margin-left: 0;
+      "bsx   bdx"
+      "carta carta"
+      "cit   cit"
+      "rsx   rdx"
+      "rossa rossa";
+    column-gap: var(--space-sm);
+    padding: var(--space-md) var(--space-md) 0;
   }
 
-  .csa-colonna {
-    position: static;
-    width: 100%;
+  .csa-foto {
+    aspect-ratio: 3 / 4;
   }
 
-  .csa-colonna figcaption {
-    position: static;
+  /* Qui sotto la foto bianca c'è la carta: la sfumatura scioglie le gambe */
+  .csa-foto--bianca img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  }
+
+  .csa-foto--verona-1 img { object-position: 40% 50%; }
+  .csa-foto--verona-3 img { object-position: 40% 50%; }
+
+  .csa-colonne [data-zona="rossa"] {
+    padding-bottom: 0;
   }
 }
 
@@ -475,6 +506,11 @@
 /* --- Telefono: una colonna, ritratto sopra il filetto --- */
 @media (max-width: 768px) {
   .csa-dentro {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+
+  .csa-colonne {
     padding-left: var(--space-sm);
     padding-right: var(--space-sm);
   }
