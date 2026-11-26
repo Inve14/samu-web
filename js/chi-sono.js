@@ -35,6 +35,8 @@
   var citazione = document.querySelector('.csa-citazione');
   var rossa = document.querySelector('[data-zona="rossa"]');
   var video = document.querySelector('.csa-video');
+  // Le colonne di foto ai bordi: il taglio fra foto bianca e rossa
+  var colonne = document.querySelector('.csa-colonne');
   if (!radice || !soloCarta.length || !citazione || !rossa || !video) return;
 
   // I tre stati. "Testo" e compagni sono il colore di PROGETTO: quello che
@@ -149,12 +151,28 @@
     // Finisce quando la zona rossa ("In regia") arriva a metà schermo, e
     // comunque non prima di mezzo schermo di scorrimento: se i ritratti
     // finiscono tardi si allunga il tratto, non si anticipa l'inizio.
+    //
+    // Eccezione: le foto bianche delle colonne ai bordi (da 901px in su)
+    // scendono dentro la citazione, fino al taglio con la foto rossa, e
+    // cambiano INSIEME al fondo per scelta: non contano. Si riconoscono
+    // perché finiscono oltre l'inizio della citazione. Su telefono stanno
+    // in cima alla zona bianca, finiscono prima, e contano come sempre.
+    var citazioneSu = doc(citazione, 'top');
     var uscitaCarta = 0;
     for (var i = 0; i < soloCarta.length; i++) {
-      uscitaCarta = Math.max(uscitaCarta, doc(soloCarta[i], 'bottom'));
+      var giu = doc(soloCarta[i], 'bottom');
+      if (giu > citazioneSu + 1) continue;
+      uscitaCarta = Math.max(uscitaCarta, giu);
     }
-    var inizio1 = Math.max(uscitaCarta, doc(citazione, 'top') - vh);
+    var inizio1 = Math.max(uscitaCarta, citazioneSu - vh);
     var fine1 = Math.max(doc(rossa, 'top') - vh * 0.5, inizio1 + vh * 0.5);
+
+    // Il taglio fra foto bianca e rossa nelle colonne: dove si trova il
+    // centro dello schermo quando il primo tratto è a metà (lì le scritte
+    // passano da scure a chiare, e con il movimento ridotto scatta il
+    // colore). Misurato dall'inizio della citazione, dentro la citazione.
+    taglio = Math.round(Math.min(citazione.offsetHeight,
+      Math.max(0, (inizio1 + fine1) / 2 + vh / 2 - citazioneSu)));
 
     // ROSSO → NERO: comincia quando il video entra dal basso e finisce
     // quando il suo bordo alto arriva a un terzo dello schermo: il video e
@@ -178,10 +196,21 @@
   var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ultima = -1;
   var inCoda = false;
+  var taglio = 0;
+  var taglioScritto = -1;
 
   function aggiorna() {
     inCoda = false;
     var p = avanzamento();
+    // Il taglio sposta le foto bianche, e quindi quali contano per la
+    // carta: se è cambiato si ricalcola al fotogramma dopo (si ferma in
+    // due o tre passi). Le foto non cambiano l'altezza del testo, quindi
+    // citazione e zona rossa non si muovono.
+    if (colonne && taglio !== taglioScritto) {
+      taglioScritto = taglio;
+      colonne.style.setProperty('--taglio', taglio + 'px');
+      chiedi();
+    }
     // Movimento ridotto: si salta da uno stato all'altro a metà del tratto
     p = ridotto.matches ? Math.round(p) : morbida(p);
     if (Math.abs(p - ultima) < 0.0005) return;

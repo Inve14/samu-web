@@ -42,16 +42,18 @@
 
   <main class="csa">
     <!-- Impaginazione editoriale, un racconto in quattro zone:
-         1. CARTA: testata, poi il testo fra due ritratti in studio, il cui fondo bianco si fonde
-            con la carta (mix-blend-mode: multiply, vedi data-solo-carta);
-         2. ROSSO: regia e camera, fra due foto rosse di Verona;
+         1. CARTA: testata, poi il testo fra due colonne di foto ai bordi
+            dello schermo, in alto i ritratti in studio, il cui fondo bianco
+            si fonde con la carta (mix-blend-mode: multiply);
+         2. ROSSO: regia e camera; nelle colonne, sotto i ritratti, due
+            foto rosse di Verona;
          3. SCURO: il video dietro le quinte (MIAR);
          4. CONTATTI, sul nero, che si salda al footer.
          Il colore del foglio segue lo scorrimento: js/chi-sono.js. -->
     <article class="csa-foglio">
-      <div class="csa-dentro">
+      <div class="csa-dentro csa-dentro--testa">
 
-        <!-- ===== 1. Zona bianca ===== -->
+        <!-- ===== 1. Zona bianca: la testata ===== -->
         <div class="csa-zona" data-zona="carta">
           <header class="csa-testata">
             <div class="csa-apertura">
@@ -69,120 +71,126 @@
                    alt="Samuele Casabianca in giacca e camicia nere, braccia incrociate, con una Canon in mano">
             </figure>
           </header>
+        </div>
+      </div>
 
-          <!-- Foto | testo | foto: le due foto fanno da colonne ai lati del
-               testo, stessa misura e stessa quota, ferme insieme (sticky)
-               finché la zona scorre. Sotto i 900px salgono affiancate sopra
-               il testo. -->
-          <div class="csa-cornice">
-            <figure class="csa-colonna csa-colonna--sx csa-colonna--studio" data-solo-carta>
-              <img src="assets/foto/chi-sono/ritratto-gessato-2.jpg" width="1201" height="1800" loading="lazy"
-                   alt="Samuele in completo gessato, un braccio sul petto, con la macchina fotografica in mano">
-            </figure>
-            <figure class="csa-colonna csa-colonna--dx csa-colonna--studio" data-solo-carta>
-              <img src="assets/foto/chi-sono/ritratto-gessato-1.jpg" width="1201" height="1800" loading="lazy"
-                   alt="Samuele in completo gessato e cravatta, la macchina fotografica con il flash appoggiata alla spalla">
-            </figure>
-            <div class="csa-centro">
-              <section class="csa-riga">
-                <h2 class="csa-etichetta">Tre mestieri</h2>
-                <div class="csa-testo csa-testo--capolettera">
-                  <p>
-                    Faccio tre mestieri che da fuori sembrano uno solo. Fotografo,
-                    giro e monto video, e durante le dirette sto in regia o dietro
-                    una camera. Li tengo insieme da più di cinque anni, con base a
-                    Milano, e non per indecisione: chi ha montato sa cosa servirà al
-                    montaggio mentre sta ancora girando, e chi è stato in regia sa
-                    cosa può chiedere a un operatore.
-                  </p>
-                </div>
-              </section>
+      <!-- Le due colonne di foto, attaccate ai bordi dello schermo, corrono
+           accanto alla zona bianca e alla zona rossa: in ogni colonna una
+           foto bianca sopra e una rossa subito sotto, senza spazio. Il
+           punto in cui una lascia il posto all'altra (--taglio, calcolato da
+           js/chi-sono.js) è a metà del passaggio carta → rosso dello
+           sfondo, ed è alla stessa altezza nelle due colonne.
+           Sotto i 900px niente colonne: le due foto bianche affiancate in
+           cima alla zona bianca, le due rosse in cima alla zona rossa. -->
+      <div class="csa-colonne">
+        <figure class="csa-foto csa-foto--bianca csa-foto--sx" data-solo-carta>
+          <img src="assets/foto/chi-sono/ritratto-gessato-2.jpg" width="1201" height="1800" loading="lazy"
+               alt="Samuele in completo gessato, un braccio sul petto, con la macchina fotografica in mano">
+        </figure>
+        <figure class="csa-foto csa-foto--bianca csa-foto--dx" data-solo-carta>
+          <img src="assets/foto/chi-sono/ritratto-gessato-1.jpg" width="1201" height="1800" loading="lazy"
+               alt="Samuele in completo gessato e cravatta, la macchina fotografica con il flash appoggiata alla spalla">
+        </figure>
 
-              <section class="csa-riga">
-                <h2 class="csa-etichetta">Con la macchina fotografica</h2>
-                <div class="csa-testo">
-                  <p>
-                    E c'è la fotografia: <a href="celebrazioni-matrimoni.html">matrimoni</a>
-                    e <a href="celebrazioni-feste-private.html">feste private</a>,
-                    <a href="eventi.html">eventi</a>, <a href="sport.html">sport</a>
-                    dal bordo campo e i dietro le quinte dei
-                    <a href="programmi-tv.html">programmi TV</a>.
-                  </p>
-                </div>
-              </section>
+        <!-- Zona bianca: il testo -->
+        <div class="csa-zona csa-zona--carta-testo">
+          <section class="csa-riga">
+            <h2 class="csa-etichetta">Tre mestieri</h2>
+            <div class="csa-testo csa-testo--capolettera">
+              <p>
+                Faccio tre mestieri che da fuori sembrano uno solo. Fotografo,
+                giro e monto video, e durante le dirette sto in regia o dietro
+                una camera. Li tengo insieme da più di cinque anni, con base a
+                Milano, e non per indecisione: chi ha montato sa cosa servirà al
+                montaggio mentre sta ancora girando, e chi è stato in regia sa
+                cosa può chiedere a un operatore.
+              </p>
             </div>
-          </div>
+          </section>
+
+          <section class="csa-riga">
+            <h2 class="csa-etichetta">Con la macchina fotografica</h2>
+            <div class="csa-testo">
+              <p>
+                E c'è la fotografia: <a href="celebrazioni-matrimoni.html">matrimoni</a>
+                e <a href="celebrazioni-feste-private.html">feste private</a>,
+                <a href="eventi.html">eventi</a>, <a href="sport.html">sport</a>
+                dal bordo campo e i dietro le quinte dei
+                <a href="programmi-tv.html">programmi TV</a>.
+              </p>
+            </div>
+          </section>
         </div>
 
-        <!-- La citazione fa da cerniera: qui la carta comincia a diventare rossa -->
+        <!-- La citazione fa da cerniera: qui la carta diventa rossa, e
+             nelle colonne le foto bianche lasciano il posto a quelle rosse -->
         <blockquote class="csa-citazione">
           <p>In diretta non esiste la seconda ripresa. È il motivo per cui mi piace.</p>
         </blockquote>
 
+        <figure class="csa-foto csa-foto--rossa csa-foto--sx csa-foto--verona-1">
+          <img src="assets/foto/chi-sono/verona-1.jpg" width="1800" height="1200" loading="lazy"
+               alt="Samuele con le cuffie e gli occhiali, le mani su una camera broadcast su cavalletto, davanti a un muro illuminato di rosso">
+        </figure>
+        <figure class="csa-foto csa-foto--rossa csa-foto--dx csa-foto--verona-3">
+          <img src="assets/foto/chi-sono/verona-3.jpg" width="1800" height="1200" loading="lazy"
+               alt="Samuele con le cuffie e gli occhiali, le mani sul cavalletto di una camera broadcast, illuminato di rosso">
+        </figure>
+
         <!-- ===== 2. Zona rossa ===== -->
         <div class="csa-zona" data-zona="rossa">
-          <div class="csa-cornice">
-            <figure class="csa-colonna csa-colonna--sx csa-colonna--scena csa-colonna--verona-2">
-              <img src="assets/foto/chi-sono/verona-2.jpg" width="1800" height="1200" loading="lazy"
-                   alt="Samuele di profilo, con le cuffie, mentre opera una camera broadcast su cavalletto tra le luci rosse di un evento">
-              <figcaption>In cuffia la regia, in mano la camera.</figcaption>
-            </figure>
-            <figure class="csa-colonna csa-colonna--dx csa-colonna--scena csa-colonna--verona-3">
-              <img src="assets/foto/chi-sono/verona-3.jpg" width="1800" height="1200" loading="lazy"
-                   alt="Samuele con le cuffie e gli occhiali, le mani sul cavalletto di una camera broadcast, illuminato di rosso">
-            </figure>
-            <div class="csa-centro">
-              <section class="csa-riga">
-                <h2 class="csa-etichetta">In regia</h2>
-                <div class="csa-testo">
-                  <p>
-                    In regia si decide in tempo reale cosa va in onda: quale camera,
-                    quando, per quanto. Ho firmato quella di
-                    <a href="streaming.html#regia">Engage</a>, dei
-                    <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
-                    dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
-                    <a href="streaming.html#regia">Pallavolo di Serie A</a>,
-                    maschile e femminile.
-                  </p>
-                </div>
-              </section>
-
-              <section class="csa-riga">
-                <h2 class="csa-etichetta">Da operatore</h2>
-                <div class="csa-testo">
-                  <p>
-                    Quando la regia è di qualcun altro, sono uno dei suoi operatori.
-                    Con la camera ho lavorato nello
-                    <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
-                    Al vMix ho seguito la
-                    <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
-                    PTZ, le camere comandate da remoto, ho lavorato per il
-                    <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
-                    <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
-                    e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
-                  </p>
-                </div>
-              </section>
-
-              <section class="csa-riga">
-                <h2 class="csa-etichetta">Al montaggio</h2>
-                <div class="csa-testo">
-                  <p>
-                    Poi ci sono i lavori che si montano con calma. Il video per i
-                    <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
-                    Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
-                    e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
-                    I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
-                    e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
-                    I <a href="video-matrimoni.html">matrimoni</a>. E una serie di
-                    montaggi per il rugby dell'<a href="video-sport.html">Amatori Union</a>,
-                    una partita dopo l'altra.
-                  </p>
-                </div>
-              </section>
+          <section class="csa-riga">
+            <h2 class="csa-etichetta">In regia</h2>
+            <div class="csa-testo">
+              <p>
+                In regia si decide in tempo reale cosa va in onda: quale camera,
+                quando, per quanto. Ho firmato quella di
+                <a href="streaming.html#regia">Engage</a>, dei
+                <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
+                dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
+                <a href="streaming.html#regia">Pallavolo di Serie A</a>,
+                maschile e femminile.
+              </p>
             </div>
-          </div>
+          </section>
+
+          <section class="csa-riga">
+            <h2 class="csa-etichetta">Da operatore</h2>
+            <div class="csa-testo">
+              <p>
+                Quando la regia è di qualcun altro, sono uno dei suoi operatori.
+                Con la camera ho lavorato nello
+                <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
+                Al vMix ho seguito la
+                <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
+                PTZ, le camere comandate da remoto, ho lavorato per il
+                <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
+                <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
+                e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
+              </p>
+            </div>
+          </section>
+
+          <section class="csa-riga">
+            <h2 class="csa-etichetta">Al montaggio</h2>
+            <div class="csa-testo">
+              <p>
+                Poi ci sono i lavori che si montano con calma. Il video per i
+                <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
+                Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
+                e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
+                I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
+                e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
+                I <a href="video-matrimoni.html">matrimoni</a>. E una serie di
+                montaggi per il rugby dell'<a href="video-sport.html">Amatori Union</a>,
+                una partita dopo l'altra.
+              </p>
+            </div>
+          </section>
         </div>
+      </div>
+
+      <div class="csa-dentro csa-dentro--coda">
 
         <!-- ===== 3. Zona scura: il video dietro le quinte =====
              Muto, in loop, parte da solo quando entra nello schermo e si ferma
