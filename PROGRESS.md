@@ -2373,7 +2373,7 @@ della sezione precedente (stessa tecnica, stesso controllo del contrasto).
 |---|---|---|
 | 1. **Carta** | `#ece8df` | Testata con il ritratto in studio; "Tre mestieri" con `ritratto-gessato-1.jpg` a lato; "Con la macchina fotografica" (solo il primo paragrafo) con `ritratto-gessato-2.jpg` a lato |
 | cerniera | carta → rosso | La **citazione**, da sola su uno schermo intero: il fondo cambia mentre c'è solo lei |
-| 2. **Rosso** | `#5a1813` | "In regia" con la miniatura della regia; "Da operatore" con `verona-2.jpg` a lato (e la sua didascalia); "Al montaggio" con `verona-3.jpg` a lato |
+| 2. **Rosso** | `#5a1813` | "In regia" (solo testo: la miniatura della regia è stata tolta il 26 novembre); "Da operatore" con `verona-2.jpg` a lato (e la sua didascalia); "Al montaggio" con `verona-3.jpg` a lato |
 | 3. **Scuro** | rosso → `#0e0e10` | Il video `dietro-le-quinte-miar.mp4` e il pulsante "Guarda il mio lavoro" |
 | 4. **Contatti** | `#0e0e10` | Etichetta "Contattami", il paragrafo di chiusura ("Se hai una diretta…") con la firma, poi modulo e collegamenti; si salda al footer |
 
@@ -2391,13 +2391,11 @@ della sezione precedente (stessa tecnica, stesso controllo del contrasto).
   come il ritratto della testata. Le gambe sono tagliate dal bordo basso
   della foto: una sfumatura (`mask-image` dal 72% al 98% dell'altezza) le
   scioglie nella carta, così non si vede la riga dritta. Larghi al massimo
-  17rem. Portano `data-solo-carta`, come il ritratto della testata: lo script
+  17rem (superato: vedi "Chi Sono: foto alternate" sotto). Portano `data-solo-carta`, come il ritratto della testata: lo script
   non comincia il rosso finché uno di loro è sullo schermo.
 - **Verona a lato**: ritagliate in 4:5 (`object-position` 26% per verona-2,
   36% per verona-3, scelti perché restino dentro cuffie, viso e le due
-  mani). Su telefono vanno a tutta larghezza e intere (3:2), senza ritaglio.
-- **Su telefono** le foto a lato vanno sotto il loro testo, nell'ordine del
-  racconto; niente è fisso sullo schermo, quindi nulla copre il testo.
+  mani). Disposizione su desktop e telefono: vedi "Chi Sono: foto alternate".
 
 ### ⚠️ Tre ritratti in fila: ripetitivo
 
@@ -2408,6 +2406,28 @@ desktop si regge, perché stanno a destra con il testo accanto; **su
 telefono, dove si impilano, l'effetto è ripetitivo**. Non ne è stata tolta
 nessuna, come chiesto: va deciso con Samuele. Le strade più semplici:
 tenerne una sola in gessato, oppure usarne una solo su desktop.
+
+### Chi Sono: foto alternate (26 novembre 2026)
+
+- **Alternanza**: in ogni zona la prima foto sta a destra del testo
+  ("Tre mestieri", "Da operatore"), la seconda a sinistra ("Con la macchina
+  fotografica", "Al montaggio", classe `.csa-riga--foto-sx`). L'etichetta a
+  margine resta sempre attaccata al suo testo (`grid-template-areas`).
+- **Stessa misura per tutte e quattro**: 40% della larghezza del contenuto,
+  in 4:5 (`object-fit: cover`). I ritratti in gessato (2:3) sono tagliati
+  solo dal basso (`object-position: 50% 0`), fondo in multiply e sfumatura
+  in basso invariati; Verona con gli stessi punti di ritaglio di prima.
+  Misurato: 470×588 a 1440 e 1350, 302×378 a 820 (etichetta sopra il testo,
+  foto accanto a tutti e due), 344×430 a 375; sempre alte almeno quanto il
+  testo accanto, nessuna sovrapposizione, nessuno scroll orizzontale.
+- **Telefono** (≤768px): niente alternanza, ogni foto sopra la sua
+  etichetta e il suo testo, a tutta larghezza della colonna (non più a
+  filo dello schermo).
+- **Tolta la miniatura della regia** ("Alla consolle, durante una
+  diretta") e il file `regia-live.jpg`, che nessun'altra pagina usava.
+- Ricontrollato che il fondo resti carta finché un ritratto in gessato è
+  sullo schermo, alle quattro misure: le foto più alte spostano solo un po'
+  più in basso l'inizio del rosso.
 
 ### Il video (zona scura)
 
