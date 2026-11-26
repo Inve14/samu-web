@@ -198,21 +198,27 @@
    Accanto alla zona bianca e alla zona rossa corrono due colonne di foto,
    attaccate ai bordi, larghe un quarto della pagina ciascuna; il testo
    scorre in mezzo. In ogni colonna una foto bianca sopra e una rossa
-   subito sotto, senza spazio: gessato-2 + verona-1 a sinistra, gessato-1 +
-   verona-3 a destra.
+   sotto: gessato-2 + verona-1 a sinistra, gessato-1 + verona-3 a destra.
+
+   Fra le due foto c'è uno SPAZIO VUOTO alto mezzo schermo (50vh), alla
+   stessa quota nelle due colonne, al centro della citazione: lì si vede il
+   fondo che passa dalla carta al rosso. js/chi-sono.js legge le posizioni
+   delle foto e fa coincidere il passaggio con lo spazio: comincia quando
+   il fondo della foto bianca arriva a metà schermo e finisce (rosso pieno)
+   quando ci arriva l'inizio della foto rossa.
 
    Righe della griglia: 1 testo della zona bianca, 2 citazione, 3 zona
-   rossa. Le foto bianche stanno nella riga 1, le rosse nelle righe 2-3, e
-   il taglio fra le due si sposta dentro la citazione di --taglio: lo
-   calcola js/chi-sono.js perché cada a metà del passaggio carta → rosso
-   (quando il taglio è a metà schermo, il fondo è a metà strada). Il
-   margine negativo allunga la foto bianca e quello positivo accorcia la
-   rossa della stessa misura, quindi restano attaccate e il punto è alla
-   stessa altezza nelle due colonne. Senza JavaScript il taglio è all'inizio
-   della citazione.
+   rossa. Le foto bianche stanno nella riga 1 e scendono nella citazione
+   di --su (margine negativo); le rosse stanno nelle righe 2-3 e cominciano
+   --giu più in basso dell'inizio della citazione. La citazione è alta uno
+   schermo meno la barra: --su e --giu sono il suo centro meno e più 25vh.
 
-   Le immagini sono assolute dentro la figura (object-fit: cover): così non
-   contano nell'altezza delle righe, che decide solo il testo. */
+   La foto bianca riempie la sua parte (assoluta, object-fit: cover: non
+   conta nell'altezza delle righe, che decide solo il testo). La rossa no:
+   la sua parte va dallo spazio vuoto alla fine della zona rossa, troppo
+   alta per una colonna stretta. L'immagine è alta al massimo uno schermo
+   (meno la barra) e resta ferma (sticky) mentre la zona rossa scorre, poi
+   si sgancia alla fine della zona: così si taglia molto meno. */
 .csa-colonne {
   display: grid;
   grid-template-columns: 25% minmax(0, 1fr) 25%;
@@ -247,7 +253,8 @@
 /* Ritratti in studio: il fondo bianco si moltiplica con il foglio e
    sparisce (il multiply è sulla figura, che è il livello che si fonde con
    il fondo). Niente sfumatura in basso sulle colonne: sotto c'è subito la
-   foto rossa, e la sfumatura lascerebbe una fascia chiara. Il taglio
+   foto rossa (dopo lo spazio vuoto), e la sfumatura lascerebbe una fascia
+   chiara a confondere l'inizio dello spazio. Il taglio
    alto tiene la testa intera. */
 .csa-foto--bianca {
   mix-blend-mode: multiply;
@@ -269,20 +276,34 @@
 }
 
 @media (min-width: 901px) {
+  .csa-colonne {
+    --su: calc(25vh - var(--nav-height) / 2);
+    --giu: calc(75vh - var(--nav-height) / 2);
+  }
+
   .csa-foto--bianca {
-    margin-bottom: calc(-1 * var(--taglio, 0px));
+    margin-bottom: calc(-1 * var(--su));
   }
 
   .csa-foto--rossa {
-    margin-top: var(--taglio, 0px);
+    margin-top: var(--giu);
   }
 
-  /* Ritagli in verticale: tengono dentro la testa e la mano sulla camera
-     (vedi PROGRESS.md per le misure) */
+  .csa-foto--rossa img {
+    position: sticky;
+    inset: auto;
+    top: var(--nav-height);
+    height: auto;
+    aspect-ratio: 4 / 9;
+    max-height: calc(100vh - var(--nav-height));
+  }
+
+  /* Ritagli in verticale: tengono dentro la testa (cuffia compresa) e la
+     mano sulla camera (vedi PROGRESS.md per le misure) */
   .csa-foto--bianca.csa-foto--sx img { object-position: 30% 0; }
   .csa-foto--bianca.csa-foto--dx img { object-position: 24% 0; }
-  .csa-foto--verona-1 img { object-position: 37% 50%; }
-  .csa-foto--verona-3 img { object-position: 30% 50%; }
+  .csa-foto--verona-1 img { object-position: 31% 50%; }
+  .csa-foto--verona-3 img { object-position: 27% 50%; }
 
   .csa-colonne .csa-riga,
   .csa-colonne .csa-citazione p {
