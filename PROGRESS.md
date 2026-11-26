@@ -2409,6 +2409,10 @@ tenerne una sola in gessato, oppure usarne una solo su desktop.
 
 ### Chi Sono: colonne di foto ai bordi dello schermo (26 novembre 2026)
 
+> **Superato** da "Chi Sono: racconto a scorrimento" qui sotto: le colonne
+> restano, ma ferme, con le foto che si scambiano in dissolvenza. Misure e
+> punti di scorrimento di questa sezione non valgono più.
+
 Sostituisce due prove precedenti dello stesso giorno (foto alternate
 destra-sinistra, poi foto | testo | foto in una cornice), entrambe
 annullate. La miniatura della regia resta tolta (`regia-live.jpg`
@@ -2486,6 +2490,79 @@ eliminata).
   due colonne, foto rosse sempre allineate fra loro mentre sono ferme e mai
   oltre la fine della zona rossa, testo mai coperto, nessuno scroll
   orizzontale, nessun errore in console.
+
+### Chi Sono: racconto a scorrimento (26 novembre 2026)
+
+Rifacimento del comportamento allo scorrimento, sul modello delle pagine
+prodotto di Apple. Prima le colonne salivano con la pagina: si vedevano le
+gambe tagliate delle foto bianche, lo spazio vuoto, poi le rosse.
+
+- **Colonne ferme** (da 901px, movimento non ridotto): ogni foto è
+  `position: sticky` dalla barra al fondo dello schermo per tutta la zona
+  bianca e la zona rossa; la bianca e la rossa di ogni colonna stanno nello
+  stesso punto (la rossa sopra, partendo invisibile). Il bordo basso delle
+  foto è il fondo dello schermo, quindi non si vede mai. Ritagli fissi:
+  gessati in alto (testa intera), verona-1 al 31% e verona-3 al 27% (testa
+  con la cuffia e mano sulla camera).
+- **Dissolvenza incrociata**: mentre la frase della citazione è ferma al
+  centro e il fondo va dalla carta al rosso, le bianche sfumano (zoom da 1
+  a 1,05) e le rosse compaiono (zoom da 1,05 a 1), con lo stesso
+  avanzamento del colore. Alla fine della zona rossa c'è uno schermo vuoto:
+  lì il fondo va al nero e le rosse si dissolvono, e le colonne si
+  sganciano quando sono già invisibili. Il video entra ingrandendosi da 0,9
+  a 1.
+- **Tutto legato allo scorrimento** (`js/chi-sono.js`): a ogni fotogramma
+  solo conti e scritture di `transform` e `opacity`, solo se il valore
+  cambia; le misure si prendono solo quando cambia l'impaginazione
+  (resize, load, font, ResizeObserver). Il **fondo** non è più un
+  `background-color` che cambia: è un livello fisso (`.csa-sfondo`, carta
+  con sopra un rosso e un nero) di cui cambia l'opacità. Le scritte
+  cambiano colore come prima, puntando ora a 4,6:1 per stare sopra 4,5
+  anche con l'arrotondamento della mescolanza degli strati. Tornando su,
+  tutto torna indietro uguale (scarto misurato fra andata e ritorno: al
+  più 0,0005 di opacità).
+- **Aria**: ogni blocco di testo sta al centro di una sezione alta almeno il
+  90% dello schermo, con almeno il 60% di schermo fra un blocco e l'altro:
+  ce n'è sempre uno solo sopra metà opacità. Un quarto di schermo in più
+  fra la testata e la zona bianca, uno schermo vuoto alla fine della zona
+  rossa e un quarto di schermo prima del video. La citazione è alta due
+  schermi e mezzo e la frase resta ferma al centro per uno schermo e mezzo:
+  il cambio carta → rosso dura esattamente quel tratto, e in quel tratto
+  non c'è nessun altro blocco sullo schermo.
+- **Testo che entra**: ogni blocco compare salendo di 48px quando il suo
+  bordo alto passa dal fondo al 75% dello schermo, e si attenua salendo di
+  24px quando il bordo basso scende verso la barra. In mezzo è pieno: lì
+  vale il contrasto minimo (le scritte in dissolvenza sono per forza meno
+  contrastate mentre compaiono o spariscono ai bordi dello schermo).
+- **Sotto i 901px**: niente colonne; foto bianche affiancate in cima alla
+  zona bianca, rosse in cima alla zona rossa, che entrano in dissolvenza
+  come i blocchi; stessa aria e stessa citazione ferma.
+- **Movimento ridotto**: pagina normale (foto affiancate, niente sticky,
+  niente animazioni, nessuno stile scritto dallo script), il fondo scatta
+  per sezione: carta → rosso quando la citazione riempie lo schermo, rosso
+  → nero a metà dell'ingresso del video.
+- Tolto `data-solo-carta` dai gessati (con le colonne ferme sono sullo
+  schermo per tutto il cambio, per scelta); resta sul ritratto della
+  testata. Il footer ha di nuovo il fondo del sito.
+
+| Finestra | Lunghezza pagina | Carta → rosso | Rosso → nero | Video (ingrandimento) |
+|---|---|---|---|---|
+| 1440×900 | 10325 px | 2538 → 3980 (1,6 schermi) | 6680 → 7310 | 7430 → 7970 |
+| 1350×640 | 7875 px | 1937 → 2989 (1,64 schermi) | 4909 → 5357 | 5477 → 5861 |
+| 820×1100 | 11022 px | 3078 → 4820 (1,58 schermi) | 8237 → 8970 | 8237 → 8897 |
+| 375×800 | 8847 px | 2771 → 4063 (1,61 schermi) | 6533 → 7066 | 6533 → 7013 |
+
+Prima (giro precedente) a 1440×900 la pagina era di circa 5000 px e il
+cambio carta → rosso durava 430 px. Con il movimento ridotto: 5776 px a
+1440×900, 5071 a 375×800.
+
+**Verifica** (scorrendo a passi di 20px in giù e poi in su, a 1440×900,
+1350×640, 820×1100, 375×800): bordo basso di una foto visibile 0 volte,
+foto bianca e rossa sempre nello stesso punto, testo coperto 0 volte,
+contrasto minimo del testo pieno 4,58:1, nessuno scroll orizzontale, nessun
+errore. Fotogrammi a 1440×900 scorrendo 12px per fotogramma: mediana
+8,3ms, massimo 17ms, nessun task lungo. Il movimento ridotto è stato
+simulato (matchMedia e regole CSS), non con l'impostazione di sistema.
 
 ### Il video (zona scura)
 
