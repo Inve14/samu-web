@@ -3,9 +3,11 @@
    Un foglio da rivista dentro il sito scuro, in quattro zone: CARTA
    (titolo in Fraunces, ritratti in studio fusi con la carta, capolettera),
    ROSSO (regia e camera), SCURO (il video dietro le quinte) e CONTATTI sul
-   nero. Accanto alla carta e al rosso, due colonne di foto ferme ai bordi
-   dello schermo; il racconto scorre in mezzo, un blocco per schermo, alla
-   maniera delle pagine prodotto di Apple. Va con chi-sono.html.
+   nero. Accanto alla carta, due colonne di foto ferme ai bordi dello
+   schermo, che si dissolvono quando il foglio diventa rosso; nel rosso, due
+   foto orizzontali grandi e centrate. Il racconto scorre un blocco per
+   schermo, alla maniera delle pagine prodotto di Apple. Va con
+   chi-sono.html.
 
    Colori: le scritte passano da sei variabili. I valori qui sotto sono lo
    stato CARTA, quello che si vede senza JavaScript. Scorrendo,
@@ -224,39 +226,36 @@
   letter-spacing: -0.015em;
 }
 
-/* --- Il racconto fra le colonne di foto ---
+/* --- Il racconto: colonne nella zona bianca, foto orizzontali nella rossa ---
    Tre modi, dal più semplice:
 
    1. BASE (movimento ridotto, o browser senza le condizioni sotto): pagina
-      normale. Le due foto bianche affiancate in cima alla zona bianca, le
-      due rosse in cima alla zona rossa, il testo sotto; niente animazioni.
+      normale. Le due foto bianche affiancate in cima alla zona bianca; nella
+      zona rossa le due foto di Verona intere, ciascuna prima del suo testo;
+      niente animazioni.
    2. MOVIMENTO, SOTTO I 901px: stessa disposizione, ma con molta aria: ogni
-      blocco di testo occupa quasi uno schermo, la citazione è alta due
-      schermi e mezzo con la frase ferma al centro (il fondo cambia lì), e
-      foto e testi entrano in dissolvenza (js/chi-sono.js).
-   3. MOVIMENTO, DA 901px: le colonne. Ai due bordi dello schermo, larghe un
-      quarto della pagina, le foto restano ferme (sticky, dalla barra al
-      fondo dello schermo) per tutta la zona bianca e la zona rossa. La foto
-      bianca e la rossa di ogni colonna stanno nello stesso punto: mentre la
-      frase della citazione è ferma e il fondo passa dalla carta al rosso,
-      le bianche si dissolvono e le rosse compaiono, con un leggerissimo
-      zoom. Alla fine della zona rossa c'è uno schermo vuoto in cui il fondo
-      va al nero e le foto rosse si dissolvono: quando le colonne si
-      sganciano sono già invisibili, quindi il bordo basso di una foto non
-      si vede mai. Opacità e zoom li scrive lo script, legati allo
-      scorrimento; il CSS dà solo lo stato di partenza.
+      blocco di testo occupa quasi uno schermo, la citazione è alta tre
+      schermi con la frase ferma al centro (il fondo cambia lì), e foto e
+      testi entrano in dissolvenza (js/chi-sono.js).
+   3. MOVIMENTO, DA 901px: nella zona bianca, le colonne. Ai due bordi dello
+      schermo, larghe un quarto della pagina, i ritratti in gessato restano
+      fermi (sticky, dalla barra al fondo dello schermo) per tutta la zona
+      bianca e la citazione. Mentre la frase della citazione è ferma e il
+      fondo passa dalla carta al rosso si dissolvono, con un leggerissimo
+      zoom; le colonne finiscono con la citazione e si sganciano quando sono
+      già invisibili, quindi il loro bordo basso non si vede mai. Nella zona
+      rossa niente colonne: le foto di Verona, grandi e centrate, scorrono
+      con la pagina ed entrano in dissolvenza ingrandendosi appena.
 
-   Le immagini sono assolute dentro la figura (object-fit: cover), così non
-   contano nell'altezza delle righe. */
+   Opacità e zoom li scrive lo script, legati allo scorrimento; il CSS dà
+   solo la disposizione. */
 .csa-colonne {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
     "bsx   bdx"
     "carta carta"
-    "cit   cit"
-    "rsx   rdx"
-    "rossa rossa";
+    "cit   cit";
   column-gap: var(--space-sm);
   max-width: 40rem;
   margin: 0 auto;
@@ -266,62 +265,97 @@
 .csa-foto {
   position: relative;
   margin: 0;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
 }
 
-.csa-foto img {
+/* Ritratti in gessato: l'immagine è assoluta dentro la figura (object-fit:
+   cover), così non conta nell'altezza delle righe. Il fondo bianco si
+   moltiplica con il foglio e sparisce. Il multiply è sulla figura, che è il
+   livello che si fonde con il fondo (con le colonne la figura è sticky, e
+   dentro una sticky l'immagine non vedrebbe il foglio). Il taglio alto
+   tiene la testa intera; fuori dalle colonne una sfumatura scioglie le
+   gambe nella carta. */
+.csa-foto--bianca {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.csa-foto--bianca img {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.csa-foto--bianca.csa-foto--sx { grid-area: bsx; }
-.csa-foto--bianca.csa-foto--dx { grid-area: bdx; }
-.csa-foto--rossa.csa-foto--sx  { grid-area: rsx; }
-.csa-foto--rossa.csa-foto--dx  { grid-area: rdx; }
-.csa-zona--carta-testo         { grid-area: carta; }
-.csa-colonne .csa-citazione    { grid-area: cit; }
-.csa-colonne [data-zona="rossa"] { grid-area: rossa; }
-
-/* Ritratti in studio: il fondo bianco si moltiplica con il foglio e
-   sparisce. Il multiply è sulla figura, che è il livello che si fonde con
-   il fondo (con le colonne la figura è sticky, e dentro una sticky
-   l'immagine non vedrebbe il foglio). Il taglio alto tiene la testa
-   intera; fuori dalle colonne una sfumatura scioglie le gambe nella carta. */
-.csa-foto--bianca {
-  mix-blend-mode: multiply;
-}
-
-.csa-foto--bianca img {
   object-position: 50% 0;
   filter: brightness(1.05) contrast(1.03);
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
 }
 
-.csa-foto--verona-1 img { object-position: 40% 50%; }
-.csa-foto--verona-3 img { object-position: 40% 50%; }
+.csa-foto--bianca.csa-foto--sx { grid-area: bsx; }
+.csa-foto--bianca.csa-foto--dx { grid-area: bdx; }
+.csa-zona--carta-testo         { grid-area: carta; }
+.csa-colonne .csa-citazione    { grid-area: cit; }
+
+/* Zona rossa, fuori dalle colonne: il testo nella stessa misura della zona
+   bianca. Le foto di Verona nel loro formato (3:2) e intere: nessun
+   ritaglio, è l'immagine a dare l'altezza alla figura. Mai più alte dello
+   schermo sotto la barra (meno il 6% d'aria), così si vedono sempre per
+   intero: su uno schermo basso si stringono di conseguenza. */
+.csa-rossa {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
 
 .csa-foto--rossa {
-  margin-top: var(--space-md);
+  width: 100%;
+  max-width: calc((100vh - var(--nav-height) - 6vh) * 3 / 2);
+  max-width: calc((100svh - var(--nav-height) - 6svh) * 3 / 2);
+  margin: var(--space-md) auto 0;
+}
+
+.csa-foto--rossa img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Etichette sopra il proprio testo */
-.csa-colonne .csa-riga {
+.csa-colonne .csa-riga,
+.csa-rossa .csa-riga {
   display: block;
 }
 
-.csa-colonne .csa-etichetta {
+.csa-colonne .csa-etichetta,
+.csa-rossa .csa-etichetta {
   max-width: none;
   margin-bottom: var(--space-sm);
 }
 
 .csa-colonne .csa-citazione {
   padding-left: 0;
+}
+
+/* Da 901px (con o senza movimento): le foto rosse sono larghe il 76% della
+   pagina, centrate, e il testo resta nella colonna di lettura in mezzo */
+@media (min-width: 901px) {
+  .csa-rossa {
+    max-width: none;
+    padding-left: clamp(var(--space-md), 4vw, var(--space-lg));
+    padding-right: clamp(var(--space-md), 4vw, var(--space-lg));
+  }
+
+  .csa-rossa .csa-riga {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .csa-foto--rossa {
+    width: 76vw;
+  }
 }
 
 /* --- 2. Con il movimento: aria e citazione ferma (tutte le larghezze) --- */
@@ -331,14 +365,11 @@
     padding-top: 25vh;
   }
 
-  .csa-foto--rossa {
-    margin-top: 0;
-  }
-
   /* Un blocco per schermo: il testo al centro di una sezione alta quasi
      uno schermo, e almeno il 60% di schermo fra un blocco e l'altro anche
      quando il testo è lungo (telefono): ce n'è sempre uno alla volta */
-  .csa-colonne .csa-riga {
+  .csa-colonne .csa-riga,
+  .csa-rossa .csa-riga {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -350,12 +381,28 @@
     padding-bottom: 30svh;
   }
 
-  /* La citazione è alta due schermi e mezzo; la frase resta ferma al
-     centro per un tratto di uno schermo e mezzo: lì cambia il fondo */
+  /* Il testo di una foto la segue da vicino: entra subito dopo di lei */
+  .csa-rossa .csa-riga--dopo-foto {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: 8vh;
+    padding-top: 8svh;
+  }
+
+  /* Prima di ogni foto il 30% di schermo, più il 30% in fondo al blocco
+     precedente: fra un testo e la foto che viene dopo c'è sempre almeno il
+     60% di schermo vuoto */
+  .csa-foto--rossa {
+    margin-top: 30vh;
+    margin-top: 30svh;
+  }
+
+  /* La citazione è alta tre schermi; la frase resta ferma al centro per un
+     tratto di due schermi: lì cambia il fondo */
   .csa-colonne .csa-citazione {
     display: block;
-    height: 250vh;
-    height: 250svh;
+    height: 300vh;
+    height: 300svh;
     min-height: 0;
   }
 
@@ -368,9 +415,13 @@
     height: calc(100svh - var(--nav-height));
   }
 
-  /* Più spazio prima della zona scura */
-  .csa-video {
-    margin-top: 25vh;
+  /* Prima della zona scura, quasi uno schermo vuoto (65% qui più il 30%
+     in fondo all'ultimo blocco): il fondo va al nero lì, dopo l'ultimo
+     blocco della zona rossa. (.csa davanti: la regola base di .csa-video
+     viene più giù nel file e altrimenti vincerebbe.) */
+  .csa .csa-video {
+    margin-top: 65vh;
+    margin-top: 65svh;
   }
 
   /* Gli elementi che lo script muove: solo transform e opacity */
@@ -382,28 +433,25 @@
   }
 }
 
-/* --- 3. Le colonne ferme (da 901px, con il movimento) --- */
+/* --- 3. Le colonne ferme nella zona bianca (da 901px, con il movimento) --- */
 @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
   .csa-colonne {
     grid-template-columns: 25% minmax(0, 1fr) 25%;
     grid-template-areas:
       "sx carta dx"
-      "sx cit   dx"
-      "sx rossa dx";
+      "sx cit   dx";
     column-gap: 0;
     max-width: none;
     padding: 25vh 0 0;
   }
 
-  .csa-foto--bianca.csa-foto--sx,
-  .csa-foto--rossa.csa-foto--sx { grid-area: sx; }
-  .csa-foto--bianca.csa-foto--dx,
-  .csa-foto--rossa.csa-foto--dx { grid-area: dx; }
+  .csa-foto--bianca.csa-foto--sx { grid-area: sx; }
+  .csa-foto--bianca.csa-foto--dx { grid-area: dx; }
 
   /* Ferme dalla barra al fondo dello schermo: il loro bordo basso è il
-     bordo dello schermo. La rossa viene dopo nell'HTML, quindi sta sopra
-     la bianca, e parte invisibile. */
-  .csa-foto {
+     bordo dello schermo. Si sganciano alla fine della citazione, quando lo
+     script le ha già dissolte. */
+  .csa-foto--bianca {
     position: sticky;
     top: var(--nav-height);
     align-self: start;
@@ -411,27 +459,16 @@
     aspect-ratio: auto;
   }
 
-  .csa-foto--rossa {
-    opacity: 0;
-  }
-
-  .csa-foto img {
-    will-change: transform;
-  }
-
-  /* Il bordo basso della foto bianca è il fondo dello schermo: niente
-     sfumatura */
+  /* Il bordo basso della foto è il fondo dello schermo: niente sfumatura */
   .csa-foto--bianca img {
+    will-change: transform;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  /* Ritagli fissi: testa sempre dentro (la cuffia compresa) e la mano
-     sulla camera; lo zoom parte dalla testa (vedi PROGRESS.md) */
+  /* Ritagli fissi: testa sempre dentro; lo zoom parte dalla testa */
   .csa-foto--bianca.csa-foto--sx img { object-position: 30% 0; transform-origin: 45% 20%; }
   .csa-foto--bianca.csa-foto--dx img { object-position: 24% 0; transform-origin: 45% 20%; }
-  .csa-foto--verona-1 img { object-position: 31% 50%; transform-origin: 40% 40%; }
-  .csa-foto--verona-3 img { object-position: 27% 50%; transform-origin: 45% 40%; }
 
   .csa-colonne .csa-zona,
   .csa-colonne .csa-citazione {
@@ -451,12 +488,6 @@
      colonna è metà pagina */
   .csa-colonne .csa-citazione p {
     font-size: clamp(1.9rem, 3.6vw, 3.4rem);
-  }
-
-  /* Uno schermo vuoto dopo l'ultimo blocco: il fondo va al nero e le foto
-     rosse si dissolvono prima che le colonne si sgancino */
-  .csa-colonne [data-zona="rossa"] {
-    padding-bottom: 100vh;
   }
 }
 
@@ -629,7 +660,8 @@
     padding-right: var(--space-sm);
   }
 
-  .csa-colonne {
+  .csa-colonne,
+  .csa-rossa {
     padding-left: var(--space-sm);
     padding-right: var(--space-sm);
   }

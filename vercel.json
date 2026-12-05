@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/video-matrimoni.html", "destination": "/video.html", "permanent": true },
+    { "source": "/video-matrimoni", "destination": "/video.html", "permanent": true }
+  ]
+}

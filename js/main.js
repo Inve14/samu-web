@@ -25,7 +25,6 @@ function initMobileMenu() {
     <a class="menu-sub" href="streaming.html">Streaming</a>
     <a class="menu-sub" href="video.html">Video</a>
     <a class="menu-sub menu-sub2" href="video-eventi.html">Eventi</a>
-    <a class="menu-sub menu-sub2" href="video-matrimoni.html">Matrimoni</a>
     <a class="menu-sub menu-sub2" href="video-sport.html">Sport</a>
     <a href="contattami.html">Contattami</a>
   `;
@@ -246,8 +245,8 @@ function initContactForm() {
 }
 
 /* ---------- Sezioni Streaming e Video ----------
-   Helper condivisi da streaming.html, dalle gallerie video (video-eventi,
-   video-matrimoni, video-sport) e dalle pagine `-watch.html`, che leggono
+   Helper condivisi da streaming.html, dalle due gallerie video
+   (video-eventi, video-sport) e dalle pagine `-watch.html`, che leggono
    STREAM_DATA / VIDEO_DATA (js/video-data.js).
    Ogni voce senza `src`/`poster` ricade sul segnaposto, così le pagine
    funzionano sia con i contenuti reali sia in attesa che arrivino. */
@@ -339,9 +338,9 @@ function videoPlayerHtml(v) {
     </div>`;
 }
 
-/* Galleria video di una categoria (video-eventi.html, video-matrimoni.html,
-   video-sport.html): i riquadri sono generati da VIDEO_DATA filtrato per il
-   `data-video-categoria` del contenitore, quindi un video aggiunto al dataset
+/* Galleria video di una categoria (video-eventi.html, video-sport.html): i
+   riquadri sono generati da VIDEO_DATA filtrato per il `data-video-categoria`
+   del contenitore, quindi un video aggiunto al dataset
    compare da solo. Stessa masonry delle gallerie fotografiche; la forma di
    ogni riquadro viene dal campo `verticale` (9:16 o 16:9, come il poster), da
    cui nasce l'impaginazione irregolare. Gli elementi sono link a
@@ -378,7 +377,7 @@ function initVideoGallery() {
   // Sport in Rugby/Calcio. Restano nella stessa pagina, separate da un
   // titoletto, senza aggiungere un livello di navigazione. I gruppi escono
   // nell'ordine in cui compaiono nel dataset; le voci senza `gruppo` (oggi
-  // Matrimoni) si elencano prima, senza intestazione.
+  // nessuna) si elencano prima, senza intestazione.
   const gruppi = [];
   const senzaGruppo = [];
   videos.forEach((v) => {

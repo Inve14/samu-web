@@ -50,10 +50,10 @@
     </div>
     <!-- Impaginazione editoriale, un racconto in quattro zone:
          1. CARTA: testata, poi il testo fra due colonne di foto ai bordi
-            dello schermo, in alto i ritratti in studio, il cui fondo bianco
-            si fonde con la carta (mix-blend-mode: multiply);
-         2. ROSSO: regia e camera; nelle colonne, sotto i ritratti, due
-            foto rosse di Verona;
+            dello schermo, i ritratti in studio, il cui fondo bianco si
+            fonde con la carta (mix-blend-mode: multiply);
+         2. ROSSO: regia e camera, senza colonne: le due foto rosse di
+            Verona, orizzontali e intere, ciascuna prima del suo testo;
          3. SCURO: il video dietro le quinte (MIAR);
          4. CONTATTI, sul nero, che si salda al footer.
          Il colore del foglio segue lo scorrimento: js/chi-sono.js. -->
@@ -82,17 +82,15 @@
       </div>
 
       <!-- Il racconto a scorrimento. Da 901px in su, se il movimento non è
-           ridotto, ai due bordi dello schermo due colonne di foto restano
-           ferme (sticky) per tutta la zona bianca e la zona rossa: la foto
-           bianca e la rossa di ogni colonna stanno nello stesso punto e si
-           scambiano in dissolvenza mentre il fondo passa dalla carta al
-           rosso; alla fine della zona rossa si dissolvono e si sganciano.
-           Ogni blocco di testo occupa quasi uno schermo ed entra in
-           dissolvenza. Tutto è legato allo scorrimento in js/chi-sono.js.
-           Sotto i 900px: le due foto bianche affiancate in cima alla zona
-           bianca, le due rosse in cima alla zona rossa, che entrano in
-           dissolvenza. Movimento ridotto: pagina normale, foto affiancate,
-           niente animazioni, colori che cambiano per sezione. -->
+           ridotto, ai due bordi dello schermo due colonne con i ritratti in
+           gessato restano ferme (sticky) per tutta la zona bianca; mentre il
+           fondo passa dalla carta al rosso si dissolvono, e finiscono con la
+           citazione, già invisibili. Ogni blocco di testo occupa quasi uno
+           schermo ed entra in dissolvenza. Tutto è legato allo scorrimento in
+           js/chi-sono.js. Sotto i 900px: le due foto bianche affiancate in
+           cima alla zona bianca, che entrano in dissolvenza. Movimento
+           ridotto: pagina normale, niente animazioni, colori che cambiano
+           per sezione. -->
       <div class="csa-colonne">
         <figure class="csa-foto csa-foto--bianca csa-foto--sx">
           <img src="assets/foto/chi-sono/ritratto-gessato-2.jpg" width="1201" height="1800" loading="lazy"
@@ -137,82 +135,88 @@
           </section>
         </div>
 
-        <!-- La citazione fa da cerniera: è alta due schermi e mezzo e la
-             frase resta ferma al centro (sticky) mentre la carta diventa
-             rossa e, nelle colonne, le foto bianche si dissolvono in quelle
-             rosse -->
+        <!-- La citazione fa da cerniera: è alta tre schermi e la frase resta
+             ferma al centro (sticky) mentre la carta diventa rossa e le
+             colonne bianche si dissolvono. Nel punto in cui le scritte
+             passano da scure a chiare la frase è in dissolvenza, così il
+             cambio non si vede -->
         <blockquote class="csa-citazione">
           <div class="csa-citazione-palco">
             <p>In diretta non esiste la seconda ripresa. È il motivo per cui mi piace.</p>
           </div>
         </blockquote>
+      </div>
 
-        <figure class="csa-foto csa-foto--rossa csa-foto--sx csa-foto--verona-1">
+      <!-- ===== 2. Zona rossa =====
+           Niente colonne: le due foto di Verona nel loro formato orizzontale
+           (3:2), intere, grandi e centrate (76% della pagina da 901px, ma mai
+           più alte dello schermo sotto la barra; sotto i 900px a tutta
+           larghezza della colonna). Ognuna sta subito prima del suo blocco
+           di testo, mai sotto: entra in dissolvenza ingrandendosi appena, e
+           il testo la segue. Molto spazio fra una foto e l'altra. -->
+      <div class="csa-zona csa-rossa" data-zona="rossa">
+        <section class="csa-riga">
+          <div class="csa-blocco">
+            <h2 class="csa-etichetta">In regia</h2>
+            <div class="csa-testo">
+              <p>
+                In regia si decide in tempo reale cosa va in onda: quale camera,
+                quando, per quanto. Ho firmato quella di
+                <a href="streaming.html#regia">Engage</a>, dei
+                <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
+                dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
+                <a href="streaming.html#regia">Pallavolo di Serie A</a>,
+                maschile e femminile.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <figure class="csa-foto csa-foto--rossa">
           <img src="assets/foto/chi-sono/verona-1.jpg" width="1800" height="1200" loading="lazy"
                alt="Samuele con le cuffie e gli occhiali, le mani su una camera broadcast su cavalletto, davanti a un muro illuminato di rosso">
         </figure>
-        <figure class="csa-foto csa-foto--rossa csa-foto--dx csa-foto--verona-3">
+        <section class="csa-riga csa-riga--dopo-foto">
+          <div class="csa-blocco">
+            <h2 class="csa-etichetta">Da operatore</h2>
+            <div class="csa-testo">
+              <p>
+                Quando la regia è di qualcun altro, sono uno dei suoi operatori.
+                Con la camera ho lavorato nello
+                <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
+                Al vMix ho seguito la
+                <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
+                PTZ, le camere comandate da remoto, ho lavorato per il
+                <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
+                <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
+                e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <figure class="csa-foto csa-foto--rossa">
           <img src="assets/foto/chi-sono/verona-3.jpg" width="1800" height="1200" loading="lazy"
                alt="Samuele con le cuffie e gli occhiali, le mani sul cavalletto di una camera broadcast, illuminato di rosso">
         </figure>
-
-        <!-- ===== 2. Zona rossa ===== -->
-        <div class="csa-zona" data-zona="rossa">
-          <section class="csa-riga">
-            <div class="csa-blocco">
-              <h2 class="csa-etichetta">In regia</h2>
-              <div class="csa-testo">
-                <p>
-                  In regia si decide in tempo reale cosa va in onda: quale camera,
-                  quando, per quanto. Ho firmato quella di
-                  <a href="streaming.html#regia">Engage</a>, dei
-                  <a href="streaming.html#regia">Webboh Awards</a>, degli eventi
-                  dell'<a href="streaming.html#regia">ODCEC di Milano</a> e della
-                  <a href="streaming.html#regia">Pallavolo di Serie A</a>,
-                  maschile e femminile.
-                </p>
-              </div>
+        <section class="csa-riga csa-riga--dopo-foto">
+          <div class="csa-blocco">
+            <h2 class="csa-etichetta">Al montaggio</h2>
+            <div class="csa-testo">
+              <p>
+                Poi ci sono i lavori che si montano con calma. Il video per i
+                <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
+                Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
+                e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
+                I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
+                e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
+                E una serie di montaggi per il rugby
+                dell'<a href="video-sport.html">Amatori Union</a>, una partita
+                dopo l'altra.
+              </p>
             </div>
-          </section>
-
-          <section class="csa-riga">
-            <div class="csa-blocco">
-              <h2 class="csa-etichetta">Da operatore</h2>
-              <div class="csa-testo">
-                <p>
-                  Quando la regia è di qualcun altro, sono uno dei suoi operatori.
-                  Con la camera ho lavorato nello
-                  <a href="streaming.html#operatore-video">studio della Champions League per Prime</a>.
-                  Al vMix ho seguito la
-                  <a href="streaming.html#operatore-vmix">Kings League</a>. Con le
-                  PTZ, le camere comandate da remoto, ho lavorato per il
-                  <a href="streaming.html#operatore-ptz">Corriere della Sera</a> e il
-                  <a href="streaming.html#operatore-ptz">Corriere della Salute</a>,
-                  e per un <a href="streaming.html#operatore-ptz">evento Bracco</a>.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section class="csa-riga">
-            <div class="csa-blocco">
-              <h2 class="csa-etichetta">Al montaggio</h2>
-              <div class="csa-testo">
-                <p>
-                  Poi ci sono i lavori che si montano con calma. Il video per i
-                  <a href="video-watch.html?v=1&amp;cat=eventi">50 anni di MIAR</a>.
-                  Il <a href="video-watch.html?v=14&amp;cat=eventi">recap del Mura Festival</a>
-                  e il <a href="video-watch.html?v=5&amp;cat=eventi">live di Lidia Cao</a>.
-                  I video per <a href="video-watch.html?v=3&amp;cat=eventi">Samec a Cremona</a>
-                  e per <a href="video-watch.html?v=4&amp;cat=eventi">SRT a Cuneo</a>.
-                  I <a href="video-matrimoni.html">matrimoni</a>. E una serie di
-                  montaggi per il rugby dell'<a href="video-sport.html">Amatori Union</a>,
-                  una partita dopo l'altra.
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
+          </div>
+        </section>
       </div>
 
       <div class="csa-dentro csa-dentro--coda">

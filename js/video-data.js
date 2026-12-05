@@ -1,7 +1,7 @@
 /* ==========================================================================
    video-data.js — dataset condiviso dalle pagine Streaming e Video
-   (streaming.html, streaming-watch.html, le gallerie video-eventi.html,
-   video-matrimoni.html, video-sport.html e video-watch.html).
+   (streaming.html, streaming-watch.html, le gallerie video-eventi.html e
+   video-sport.html, e video-watch.html).
 
    Le pagine leggono solo questi array: per aggiungere o togliere un
    contenuto non serve nessun'altra modifica a HTML o JS (un video nuovo
@@ -10,8 +10,11 @@
    Campi di ogni voce:
      id           numero univoco (dentro il proprio array), usato in ?v=ID
      titolo       titolo leggibile mostrato nella griglia e nel player
-     categoria    solo VIDEO_DATA: 'eventi' | 'matrimoni' | 'sport'
-                  (deve essere una chiave di VIDEO_CATEGORIE, in fondo al file)
+     categoria    solo VIDEO_DATA: 'eventi' | 'sport'
+                  (deve essere una chiave di VIDEO_CATEGORIE, in fondo al file).
+                  Non ci sono più video di matrimonio: la sezione Video è solo
+                  Eventi e Sport (decisione di Samuele, dicembre 2026). Le FOTO
+                  dei matrimoni restano, in celebrazioni-matrimoni.html
      canale       etichetta mostrata nei meta
      durata       'M:SS', letta dall'atomo mvhd del file MP4
      verticale    true se il file è girato in verticale (9:16): il player e la
@@ -155,10 +158,7 @@ const VIDEO_DATA = [
 
   // ---- Eventi / Pubblici ----
   { id: 5, titolo: 'Mura Festival — Lidia Cao', categoria: 'eventi', gruppo: 'Pubblici', canale: 'Samuele Casabianca', verticale: true, youtube: 'PhGkrl7YK8E', poster: 'https://i.ytimg.com/vi/PhGkrl7YK8E/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-  { id: 14, titolo: 'Mura Festival — Recap', categoria: 'eventi', gruppo: 'Pubblici', canale: 'Samuele Casabianca', verticale: false, youtube: 'LNJjocx08tE', poster: 'https://i.ytimg.com/vi/LNJjocx08tE/hqdefault.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
-
-  // ---- Matrimoni ----
-  { id: 6, titolo: 'Matrimonio Claudia & Ivan — 14 settembre 2024', categoria: 'matrimoni', canale: 'Samuele Casabianca', durata: '4:58', verticale: false, youtube: 'EWtwaJ0knOQ', poster: 'assets/video/poster/matrimonio-claudia-ivan-14-09-2024.jpg', descrizione: 'Video di matrimonio realizzato da Samuele Casabianca.' },
+  { id: 14, titolo: 'Mura Festival — Recap', categoria: 'eventi', gruppo: 'Pubblici', canale: 'Samuele Casabianca', verticale: false, youtube: 'LNJjocx08tE', poster: 'assets/video/poster/mura-festival-recap.jpg', descrizione: 'Video di evento realizzato da Samuele Casabianca.' },
 
   // ---- Sport / Rugby (tutti verticali) ----
   // Le voci 7, 9, 10, 12 e 13 sono visibili per scelta di Samuele anche se NON
@@ -200,6 +200,5 @@ const VIDEO_DATA = [
    chiave e un pannello in video.html. */
 const VIDEO_CATEGORIE = {
   eventi: { nome: 'Eventi', pagina: 'video-eventi.html' },
-  matrimoni: { nome: 'Matrimoni', pagina: 'video-matrimoni.html' },
   sport: { nome: 'Sport', pagina: 'video-sport.html' },
 };

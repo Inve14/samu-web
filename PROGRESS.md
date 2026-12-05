@@ -56,12 +56,14 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] `index.html` — landing con 3 pannelli + hero con nome
 - [x] Sitemap con `lavoro.html` come hub (Foto / Streaming / Video) e `foto.html`
   con le 4 categorie fotografiche (vedi albero sotto)
-- [x] Pagine di navigazione a pannelli: `index.html` (3), `lavoro.html` (3), `foto.html` (4), `celebrazioni.html` (2), `video.html` (3)
+- [x] Pagine di navigazione a pannelli: `index.html` (3), `lavoro.html` (3), `foto.html` (4), `celebrazioni.html` (2), `video.html` (2)
 - [x] **Video a pannelli di categoria** (richiesta del cliente): `video.html` non è
-  più una griglia unica con filtri a chip ma 3 pannelli Eventi / Matrimoni / Sport,
-  identici a `foto.html`, che portano a 3 gallerie masonry
-  (`video-eventi.html`, `video-matrimoni.html`, `video-sport.html`) — vedi
-  "Video: da griglia con filtri a pannelli di categoria"
+  più una griglia unica con filtri a chip ma pannelli di categoria, identici a
+  `foto.html`, che portano alle gallerie masonry — vedi "Video: da griglia con
+  filtri a pannelli di categoria". Dal 5 dicembre 2026 i pannelli sono **due,
+  Eventi e Sport** (`video-eventi.html`, `video-sport.html`): la categoria
+  Matrimoni dei video è stata tolta — vedi "Video: tolta la categoria
+  Matrimoni"
 - [x] ~~Storie video in stile Instagram al posto di Streaming/Video~~ — **valutate e
   accantonate su richiesta del cliente**: la versione resta nel branch
   `ristrutturazione-storie` — vedi "Storie in stile Instagram: valutate e accantonate"
@@ -127,6 +129,13 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Chi Sono in quattro zone** (carta con i ritratti in studio, rosso con
   le foto di Verona, scuro con il video MIAR, contatti sul nero) — vedi
   "Chi Sono: quattro zone, video e contatti"
+- [x] **Chi Sono: dissolvenze più morbide, foto rosse orizzontali** (5
+  dicembre 2026): colonne solo nella zona bianca, che si dissolvono nel
+  rosso; verona-1 e verona-3 intere, 3:2, grandi e centrate — vedi "Chi
+  Sono: dissolvenze più morbide e foto rosse orizzontali"
+- [x] **Video: tolta la categoria Matrimoni** (5 dicembre 2026), con il
+  rinvio permanente del vecchio indirizzo in `vercel.json` — vedi "Video:
+  tolta la categoria Matrimoni"
 - [ ] **Consenso degli ospiti nel video MIAR** di Chi Sono: due persone sono
   riconoscibili — vedi "Chi Sono: quattro zone, video e contatti"
 - [ ] **Testo di Chi Sono da far leggere a Samuele**: è una bozza scritta al
@@ -153,9 +162,8 @@ lavoro.html                     → 3 pannelli: Foto | Streaming | Video
 │   └── sport.html              → galleria diretta (come programmi-tv.html)
 ├── streaming.html               → i quattro ruoli, impaginazione cinematografica (ex variante B)
 │   └── streaming-watch.html     → non collegata da nessuna pagina, oggi rotta (vedi "Streaming: scelta la variante B")
-└── video.html                   → 3 pannelli: Eventi | Matrimoni | Sport (come foto.html)
+└── video.html                   → 2 pannelli: Eventi | Sport (come foto.html)
     ├── video-eventi.html        → galleria dei video 'eventi' (6)
-    ├── video-matrimoni.html     → galleria dei video 'matrimoni' (1)
     └── video-sport.html         → galleria dei video 'sport' (15)
         └── video-watch.html     → pagina di riproduzione (?v=ID&cat=CATEGORIA)
 ```
@@ -165,7 +173,7 @@ Ogni breadcrumb interno riflette questo albero (es. "Lavoro / Foto / Sport",
 `index.html` (il suo unico pannello) e `chi-sono.html` puntano a `lavoro.html` (invariato come
 punto d'ingresso del "Mio Lavoro"). Il menu hamburger (`js/main.js`) riflette lo
 stesso albero: Il Mio Lavoro → Foto (con le 4 categorie annidate) / Streaming /
-Video (con le 3 categorie annidate).
+Video (con le 2 categorie annidate).
 
 > Una versione alternativa senza Foto/Streaming/Video, con i video come storie
 > dentro le gallerie, è stata valutata e accantonata: vedi "Storie in stile
@@ -176,7 +184,7 @@ Video (con le 3 categorie annidate).
 | File | Descrizione |
 |---|---|
 | `index.html` | Landing: un solo pannello a tutto schermo, Il Mio Lavoro, con il collage a scorrimento continuo (`panel--scroll`, 3 colonne) e il nome sopra; nella barra logo, "Chi sono", "Contattami" e hamburger; social fissi in basso |
-| `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta), rosso (regia e camera, foto di Verona a lato), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
+| `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta, in colonne ferme ai bordi), rosso (regia e camera, due foto di Verona orizzontali, grandi e centrate), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
 | `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
 | `celebrazioni.html` | 2 pannelli con foto reali: Matrimoni / Feste Private |
@@ -187,9 +195,8 @@ Video (con le 3 categorie annidate).
 | `celebrazioni-feste-private.html` | Galleria — 28 foto reali |
 | `streaming.html` | I quattro ruoli di Streaming (Regia, Operatore Video, vMix, PTZ), impaginazione cinematografica: una fascia a tutto schermo per ruolo. Contenuti da `STREAM_DATA`, impaginati da `js/streaming.js`, stile in `css/streaming.css` |
 | `streaming-watch.html` | Vecchia pagina di riproduzione streaming: **nessuna pagina ci punta** e legge da `STREAM_DATA` campi che non esistono più (`id`, `canale`, `durata`) — mostra "undefined · undefined". Da decidere se toglierla |
-| `video.html` | 3 pannelli come `foto.html`: Eventi / Matrimoni / Sport, con i fotogrammi di copertina di ogni categoria |
+| `video.html` | 2 pannelli come `foto.html`: Eventi / Sport, con i fotogrammi di copertina di ogni categoria |
 | `video-eventi.html` | Galleria masonry video — 6 video (generata da `VIDEO_DATA`) |
-| `video-matrimoni.html` | Galleria masonry video — 1 video (generata da `VIDEO_DATA`) |
 | `video-sport.html` | Galleria masonry video — 15 video (generata da `VIDEO_DATA`) |
 | `video-watch.html` | Pagina di riproduzione video: **`<video controls>` reale** + correlati, legge `?v=ID&cat=CATEGORIA`; breadcrumb "Lavoro / Video / Categoria / Titolo" |
 | `contattami.html` | Form contatti (mailto:) + email/Instagram/LinkedIn. Modulo e collegamenti li inserisce `initContatti()` di `js/main.js`, gli stessi del fondo di `chi-sono.html` |
@@ -201,11 +208,12 @@ Video (con le 3 categorie annidate).
 | `js/panels.js` | `initVerticalPanels()`: crossfade slide solo-hover, collage `panel--scroll`, inquadratura per foto e `data-src` in `data-images`, transizioni animate tra pagine a pannelli |
 | `js/main.js` | Menu hamburger overlay, breadcrumb adattivo (`initBreadcrumb`), lightbox galleria, form mailto, gallerie video (`initVideoGallery`) — tutto in auto-init su DOMContentLoaded — + helper condivisi delle sezioni video (`escapeHtml`, `videoThumbHtml`, `videoPlayerHtml`) |
 | `js/splash.js` | Splash screen di benvenuto (incluso solo in `index.html`); anima il logo dallo splash alla nav (FLIP) all'uscita |
-| `js/video-data.js` | Dataset condiviso da `streaming.html`/`streaming-watch.html`, dalle 3 gallerie video e da `video-watch.html`: `VIDEO_DATA` con i 22 video reali, `VIDEO_CATEGORIE` (nome e pagina galleria di ogni categoria), `STREAM_DATA` ancora placeholder |
+| `js/video-data.js` | Dataset condiviso da `streaming.html`/`streaming-watch.html`, dalle 2 gallerie video e da `video-watch.html`: `VIDEO_DATA` con i 22 video reali, `VIDEO_CATEGORIE` (nome e pagina galleria di ogni categoria), `STREAM_DATA` ancora placeholder |
 | `assets/favicon/` | Favicon generate da `assets/logo-sc.png` (16, 32, apple-touch 180, 512) — vedi "Favicon" |
 | `assets/logo-sc.png` | Logo reale (ritagliato/ricolorato da `immagini/`), usato in nav/splash/footer |
 | `assets/foto/` | Foto reali ottimizzate per il web (ridimensionate/compresse dagli originali in `immagini/`), organizzate per categoria — vedi "Immagini reali inserite"; `contattami/` contiene le due immagini del pannello Contattami |
-| `assets/video/` | Video reali (`eventi/`, `matrimoni/`, `sport/`) + `poster/` con le miniature — vedi "Video reali inseriti" |
+| `assets/video/` | `poster/` con le miniature (nel repo) e il video breve di Chi Sono; i vecchi MP4 in `eventi/`, `matrimoni/`, `sport/` restano solo in locale, fuori dal repo — vedi "Video reali inseriti" |
+| `vercel.json` | Solo il rinvio permanente di `/video-matrimoni.html` e `/video-matrimoni` a `/video.html` — vedi "Video: tolta la categoria Matrimoni" |
 | `immagini/` | Cartella sorgente con gli originali a piena risoluzione ricevuti da Samuele (non referenziata direttamente dal sito, vedi sotto) |
 
 ## Immagini reali inserite
@@ -1286,6 +1294,11 @@ non hanno più etichetta; resta il bordo tratteggiato.
 
 ## Video: da griglia con filtri a pannelli di categoria
 
+> **5 dicembre 2026**: la categoria Matrimoni dei video è stata tolta, i
+> pannelli sono due (Eventi, Sport) e `video-matrimoni.html` non esiste più —
+> vedi "Video: tolta la categoria Matrimoni". Lo schema qui sotto è quello di
+> allora.
+
 **Richiesta del cliente**: la sezione Video deve avere la stessa struttura e lo
 stesso stile di Foto. Niente più griglia unica con i filtri a chip
 (Tutti / Eventi / Matrimoni / Sport): pannelli per categoria che portano a
@@ -1968,7 +1981,7 @@ sono collegamenti dentro le frasi, non un elenco in fondo.
 | 50 anni di MIAR | `video-watch.html?v=1&cat=eventi` |
 | Recap Mura Festival / live di Lidia Cao | `video-watch.html?v=14&cat=eventi` / `?v=5&cat=eventi` |
 | Samec a Cremona / SRT a Cuneo | `video-watch.html?v=3&cat=eventi` / `?v=4&cat=eventi` |
-| Matrimoni (video) / Amatori Union | `video-matrimoni.html` / `video-sport.html` |
+| Amatori Union | `video-sport.html` (il collegamento ai video dei matrimoni è stato tolto il 5 dicembre 2026, con la categoria) |
 | Matrimoni, feste private, eventi, sport, programmi TV (foto) | `celebrazioni-matrimoni.html`, `celebrazioni-feste-private.html`, `eventi.html`, `sport.html`, `programmi-tv.html` |
 
 Gli `#slug` di Streaming funzionano perché `js/streaming.js` dà a ogni fascia
@@ -2494,6 +2507,11 @@ eliminata).
 
 ### Chi Sono: racconto a scorrimento (26 novembre 2026)
 
+> **In parte superato** da "Chi Sono: dissolvenze più morbide e foto rosse
+> orizzontali" (5 dicembre 2026): la zona bianca resta com'è descritta qui,
+> ma le foto rosse non stanno più nelle colonne, e tratti di scorrimento e
+> lunghezze della pagina sono cambiati.
+
 Rifacimento del comportamento allo scorrimento, sul modello delle pagine
 prodotto di Apple. Prima le colonne salivano con la pagina: si vedevano le
 gambe tagliate delle foto bianche, lo spazio vuoto, poi le rosse.
@@ -2743,6 +2761,161 @@ no-store`, e con quell'intestazione Chrome **non usa la bfcache**: tornando
 indietro la home si ricarica e lo splash riparte. Non è un errore del sito
 (Vercel non la manda): il ritorno dalla bfcache è stato provato con un
 `python3 -m http.server` semplice sulla 8003.
+
+## Chi Sono: dissolvenze più morbide e foto rosse orizzontali (5 dicembre 2026)
+
+Branch `chi-sono-varianti`, poi unito in `home-lavoro`. Parte dalla versione
+"colonne ferme e foto in dissolvenza" (`a0ad783`), che per la zona bianca
+resta valida; zona rossa, tratti di scorrimento e lunghezze qui sotto la
+sostituiscono.
+
+### Cosa è cambiato
+
+- **Zona bianca invariata**: le due colonne con i ritratti in gessato restano
+  ferme ai bordi. Ora però le colonne (`.csa-colonne`) contengono solo il
+  testo della zona bianca e la citazione: **finiscono con la citazione**.
+  Mentre il fondo passa dalla carta al rosso i ritratti si dissolvono (e si
+  avvicinano appena, zoom da 1 a 1,05) con lo stesso avanzamento del colore;
+  quando le colonne si sganciano, alla fine della citazione, sono a opacità
+  zero.
+- **Zona rossa nuova** (`.csa-rossa`, fuori dalle colonne): "In regia", poi
+  `verona-1.jpg` seguita da "Da operatore", poi `verona-3.jpg` seguita da
+  "Al montaggio". Le foto sono **orizzontali (3:2) e intere**: niente
+  `object-fit: cover`, è l'immagine a dare l'altezza alla figura. Da 901px
+  sono larghe il **76% della pagina** e centrate, ma mai più alte dello
+  schermo sotto la barra meno il 6%: su uno schermo basso si stringono per
+  restare intere sullo schermo (a 1350×640 sono larghe 764px, il 57%).
+  Sotto i 900px sono a tutta larghezza della colonna (576px a 820, 343px a
+  375). Il testo resta nella colonna di lettura (36rem) e non va mai sopra
+  le foto: le foto scorrono con la pagina, niente sticky.
+- **Ingresso delle foto rosse**: legato allo scorrimento, entrando dal basso
+  compaiono in dissolvenza e crescono da 0,96 a 1 (la scala è sulla figura
+  intera, quindi la foto resta intera); uscendo in alto si dissolvono. Il
+  tratto è il 60% della foto, almeno il 35% dello schermo e al più metà
+  dello schermo sotto la barra. Il blocco di testo della foto la segue a
+  8vh e entra subito dopo; prima di ogni foto c'è almeno il 60% di schermo
+  vuoto (30% in fondo al blocco precedente più 30% sopra la foto), così ce
+  n'è una alla volta.
+- **Curve morbide**: tutti i passaggi usano la stessa curva ease-in-out
+  (`morbida()`, smoothstep: pendenza zero all'inizio e alla fine) sul
+  progresso dello scorrimento. I tratti sono più lunghi: la citazione è alta
+  **tre schermi** (prima due e mezzo), quindi il passaggio carta → rosso dura
+  due schermi più la barra; prima della zona scura c'è quasi uno schermo
+  vuoto (65vh più il 30% in fondo all'ultimo blocco, prima 30% e basta: il
+  margine di 25vh del giro precedente non si applicava, perché la regola base
+  di `.csa-video` veniva dopo nel file e vinceva), e il passaggio rosso →
+  nero comincia quando "Al montaggio" è al centro dello schermo e finisce
+  quando il video è a un terzo. Ingresso e uscita dei blocchi di testo su un
+  tratto del 35% di schermo (prima 25%), salendo di 40px (prima 48).
+- **Nessuno scatto nel testo**: nel punto in cui il fondo scende sotto la
+  luminanza 0,179 le scritte passano da scure a chiare in un colpo solo (è
+  l'unico modo di tenere 4,5:1 da entrambi i lati). Prima la frase della
+  citazione, ferma al centro, cambiava colore lì sotto gli occhi. Ora in quel
+  punto la frase è in dissolvenza: si attenua per circa un terzo di schermo,
+  è a opacità zero esattamente nel punto del cambio (calcolato dai colori,
+  `CAMBIO` in `js/chi-sono.js`) e ricompare chiara. Quando è piena il
+  contrasto è sempre almeno 4,5:1.
+- **Movimento ridotto**: nessuna animazione, niente colonne; foto bianche
+  affiancate, foto rosse intere prima del loro testo (grandi da 901px), il
+  fondo scatta per sezione.
+
+### Dove avvengono i cambi (px di scorrimento)
+
+| Finestra | Pagina | Carta → rosso | Frase a zero (cambio di lato) | Rosso → nero | Video (ingrandimento) |
+|---|---|---|---|---|---|
+| 1440×900 | 11806 | 2538 → 4430 (1892, 2,1 schermi) | 3606 | 8359 → 9511 (1152, 1,3 schermi) | 8911 → 9451 |
+| 1350×640 | 8941 | 1937 → 3309 (1372, 2,1 schermi) | 2713 | 6129 → 6971 (842, 1,3 schermi) | 6544 → 6928 |
+| 820×1100 | 12463 | 3078 → 5370 (2292, 2,1 schermi) | 4374 | 9060 → 10412 (1352, 1,2 schermi) | 9679 → 10339 |
+| 375×800 | 10069 | 2771 → 4463 (1692, 2,1 schermi) | 3727 | 7230 → 8289 (1059, 1,3 schermi) | 7756 → 8236 |
+
+Prima (`a0ad783`), a 1440×900: pagina 10325 px, carta → rosso 2538 → 3980
+(1442 px), rosso → nero 6680 → 7310 (630 px). Le colonne bianche si
+dissolvono sullo stesso tratto della carta → rosso e si sganciano alla sua
+fine.
+
+Foto rosse (compare → piena, piena → sparita):
+
+| Finestra | Misura | verona-1 | verona-3 |
+|---|---|---|---|
+| 1440×900 | 1094×730 | 5510 → 5914, 6644 → 7048 | 7053 → 7457, 8187 → 8591 |
+| 1350×640 | 764×510 | 4077 → 4351, 4861 → 5135 | 5213 → 5487, 5997 → 6271 |
+| 820×1100 | 576×384 | 6690 → 7075, 7697 → 8082 | 8006 → 8391, 9013 → 9398 |
+| 375×800 | 343×229 | 5423 → 5703, 6080 → 6360 | 6464 → 6744, 7121 → 7401 |
+
+Con il movimento ridotto la pagina è lunga 6895 px a 1440×900 e 5345 a
+375×800.
+
+### Verifiche fatte (Chrome headless via DevTools, server `python3` sulla 8001)
+
+A 1440×900, 1350×640, 820×1100 e 375×800, scorrendo a passi di 20px in giù
+e poi in su; movimento ridotto emulato a 1440 e 375.
+
+- **Contrasto** del testo pieno (opacità 1) contro il fondo di quel momento,
+  a ogni passo: minimo **4,63:1** (il saluto in oro sulla carta), nessun
+  valore sotto 4,5 nemmeno a metà dei passaggi.
+- **Morbidezza**: variazione massima di opacità in 20px di scorrimento, a
+  1440×900: strato rosso 0,016, strato nero 0,026, colonne bianche 0,016,
+  foto rosse 0,075, frase 0,095 (a 375×800: 0,018 / 0,028 / foto 0,107).
+- **Colonne bianche**: bordo basso visibile 0 volte (quando si sganciano sono
+  a opacità zero). **Foto rosse**: sempre 3:2, immagine uguale alla figura
+  (nessun ritaglio), mai fuori dallo schermo in larghezza. **Testo sopra una
+  foto**: 0 volte. **Scroll orizzontale**: nessuno.
+- **Reversibile**: fra andata e ritorno, alla stessa posizione, opacità
+  uguali entro 0,0005.
+- **Prestazioni**: scorrendo 12px per fotogramma su tutta la pagina a
+  1440×900, fotogrammi a 16,7ms (60 al secondo) anche al 95° percentile,
+  nessun task lungo. Durante lo scorrimento lo script scrive solo
+  `transform` e `opacity`.
+- **Console**: nessun errore.
+- **Non verificato**: Safari e un iPhone veri, il movimento ridotto
+  impostato davvero dal sistema (è stato emulato).
+
+## Video: tolta la categoria Matrimoni (5 dicembre 2026)
+
+Decisione di Samuele: nella sezione Video restano solo **Eventi e Sport**.
+Riguarda solo i video: le **foto** dei matrimoni
+(`celebrazioni-matrimoni.html`, il pannello in `celebrazioni.html`, il
+collegamento in Chi Sono nel blocco sulla fotografia) restano.
+
+- Tolta la pagina `video-matrimoni.html` (`git rm`).
+- `js/video-data.js`: tolta la voce 6, "Matrimonio Claudia & Ivan — 14
+  settembre 2024", e la categoria `matrimoni` da `VIDEO_CATEGORIE`;
+  aggiornati i commenti. L'id 6 resta libero: un vecchio link
+  `video-watch.html?v=6…` mostra "Video non trovato" con il collegamento a
+  `video.html` (comportamento già previsto per gli id che non esistono, che
+  lascia apposta un errore in console).
+- `js/main.js`: tolta la voce "Matrimoni" sotto Video nel menu, aggiornati i
+  commenti sulle gallerie. `css/style.css`: aggiornati due commenti.
+- `video.html`: due pannelli, Eventi e Sport. `js/panels.js` non dipende dal
+  numero di pannelli (`celebrazioni.html` ne ha già due): verificato
+  l'allargamento al passaggio del mouse (680 → 837px il pannello sotto il
+  cursore, 523 l'altro), il click che espande e apre la galleria, il ritorno
+  con il tasto indietro (pannelli di nuovo a riposo, click di nuovo attivi),
+  e su telefono i due pannelli impilati.
+- `lavoro.html`, pannello Video: al posto della copertina del matrimonio c'è
+  quella di **Mura Festival — Recap** (Eventi). Le due copertine locali di
+  Eventi erano già nel pannello, e le altre erano solo miniature di YouTube
+  4:3 con le bande nere, che nel pannello verticale si sarebbero viste:
+  scaricato il fotogramma grande da YouTube (`maxresdefault`, 1280×720, senza
+  bande) e salvato come `assets/video/poster/mura-festival-recap.jpg`
+  (JPEG q82, 93 KB). La stessa copertina è ora il `poster` della voce 14 in
+  `VIDEO_DATA`, al posto della miniatura remota.
+- `chi-sono.html`, blocco "Al montaggio": tolta la frase "I matrimoni." con
+  il collegamento alla galleria video.
+- Tolta `assets/video/poster/matrimonio-claudia-ivan-14-09-2024.jpg`: nessuna
+  pagina la usava più. Il vecchio MP4 in `assets/video/matrimoni/` è solo in
+  locale e fuori dal repo: non toccato.
+- **`vercel.json`** nuovo, con solo due rinvii permanenti (308):
+  `/video-matrimoni.html` e `/video-matrimoni` → `/video.html`. Il server
+  locale (`python3`) non lo legge: lì quell'indirizzo dà 404.
+- `README.md`: albero aggiornato.
+- **Ricerca finale**: `video-matrimoni` compare solo in `vercel.json` (il
+  rinvio) e in questo file (la storia); nessun `categoria: 'matrimoni'`,
+  `cat=matrimoni` o riferimento alla copertina tolta. Verificato anche nelle
+  pagine aperte (menu compreso): nessun collegamento a `video-matrimoni`, e
+  nessuna immagine o sfondo che non si carica su index, lavoro, video,
+  video-eventi, video-sport, video-watch, chi-sono, foto, celebrazioni e
+  celebrazioni-matrimoni, a 1440 e a 375.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 

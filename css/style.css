@@ -942,7 +942,7 @@ body.menu-open .site-nav {
    Sezioni Streaming e Video (stile piattaforma video)
    ========================================================================== */
 
-/* Gallerie video (video-eventi.html, video-matrimoni.html, video-sport.html):
+/* Gallerie video (video-eventi.html, video-sport.html):
    la stessa .masonry delle foto, con riquadri generati da initVideoGallery()
    in js/main.js. Ogni riquadro ha la proporzione del suo video (campo
    `verticale` → 9:16, altrimenti 16:9), uguale a quella del poster: la
@@ -1023,9 +1023,10 @@ body.menu-open .site-nav {
   color: var(--color-text);
 }
 
-/* Un solo video (oggi Matrimoni): una colonna, con un tetto di larghezza che
-   tiene il riquadro dentro lo schermo (più stretto se il video è verticale).
-   Selettore rafforzato: deve vincere anche sul numero di colonne responsive. */
+/* Un solo video in un gruppo (oggi nessuno): una colonna, con un tetto di
+   larghezza che tiene il riquadro dentro lo schermo (più stretto se il
+   video è verticale). Selettore rafforzato: deve vincere anche sul numero di
+   colonne responsive. */
 .masonry.masonry--video.is-single {
   columns: 1;
 }
