@@ -19,8 +19,8 @@ chi-sono.html       bio
 lavoro.html         hub: Foto / Streaming / Video
 ├── foto.html       Celebrazioni / Eventi / Programmi TV / Sport
 ├── streaming.html  i quattro ruoli (Regia, Operatore Video, vMix, PTZ)
-└── video.html      Eventi / Matrimoni / Sport
-    └── video-eventi.html, video-matrimoni.html, video-sport.html
+└── video.html      Eventi / Sport
+    └── video-eventi.html, video-sport.html
                     gallerie → video-watch.html
 
 css/style.css       tutto lo stile, variabili di tema in :root
