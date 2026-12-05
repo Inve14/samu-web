@@ -6,7 +6,8 @@
    allo stesso modo. Niente transition o animazioni a tempo, a parte le
    luci dello sfondo (sotto). Ogni passaggio segue una curva morbida
    (ease-in-out, `morbida()`): comincia piano, accelera a metà e si posa
-   piano.
+   piano. Il progresso delle animazioni non salta con lo scorrimento ma lo
+   insegue (5, sotto).
 
    1. IL FOGLIO CAMBIA COLORE. Tre stati: CARTA (testata, zona bianca) →
       BORDEAUX (citazione e zona rossa) → NERO (il video e i contatti,
@@ -34,11 +35,12 @@
 
    3. IL PALCO (da 900px, movimento non ridotto: classe .csa--palco).
       - Zona bianca: i testi fra le colonne di ritratti ferme ai bordi;
-        finito l'ultimo testo i ritratti si dissolvono nella carta, e le
-        colonne si sganciano quando sono a opacità zero. Mezzo schermo
-        vuoto.
-      - La scena: un palco fermo sotto la barra, in cui si succedono, in
-        schermi di scorrimento da quando si ferma (FASI): la citazione,
+        mentre esce l'ultimo testo i ritratti si dissolvono nella carta, e
+        le colonne si sganciano quando sono a opacità zero. Un quarto di
+        schermo vuoto.
+      - La scena: un palco fermo sotto la barra, in cui si succedono, con
+        durate in schermi di scorrimento (DURATE) e ogni fase che parte
+        quando la precedente è all'80%: la citazione,
         mentre il fondo passa dalla carta al bordeaux; verona-1 a tutto
         schermo, che si restringe verso sinistra; i testi della diretta a
         destra; una pausa; i testi escono e verona-3 prende il posto di
@@ -59,10 +61,25 @@
       Verona entra in dissolvenza a tutta larghezza, poi si riduce appena
       mentre sotto entra il suo testo, ed esce in dissolvenza.
 
-   Prestazioni: le misure (dove sta ogni elemento) si prendono solo quando
-   cambia l'impaginazione (resize, caricamento, font); durante lo
-   scorrimento ci sono solo conti e si scrivono solo transform e opacity,
-   e solo se il valore è cambiato.
+   5. L'INSEGUIMENTO. Tutte le animazioni (opacità, scale, restringimenti,
+      colori) seguono un progresso che a ogni fotogramma si avvicina allo
+      scorrimento vero del 16% della distanza: lo raggiunge in circa 300
+      ms, così i passi della rotellina (circa 100px) diventano un
+      movimento continuo. Oltre 0,15 schermi (almeno 150px) di distanza
+      accelera senza salti (scorrendo veloce recupera subito), e non va
+      mai oltre 0,4 schermi. Le fasi vicine a uno sgancio (colonne, palco)
+      finiscono più lontano di così, e una guardia sulla posizione vera
+      tiene comunque a zero ritratti e contenuto del palco quando si
+      sganciano (serve solo con i lanci): una foto o un testo non scorrono
+      mai via ancora visibili. La posizione della pagina e del palco resta
+      quella vera. Quando il progresso ha raggiunto lo scorrimento il ciclo
+      si ferma. Con il movimento ridotto niente inseguimento.
+
+   Prestazioni: le misure (dove sta ogni elemento, e le altezze della
+   riga vuota delle colonne e della scena, che lo script calcola) si
+   prendono solo quando cambia l'impaginazione (resize, caricamento,
+   font); durante lo scorrimento ci sono solo conti e si scrivono solo
+   transform e opacity, e solo se il valore è cambiato.
 
    Movimento ridotto: flusso senza animazioni né palco, luci ferme; i
    colori scattano da uno stato all'altro a metà di ogni passaggio, cioè
@@ -159,8 +176,9 @@
 
   // Quanto è larga, in frazione del passaggio carta → bordeaux, la
   // dissolvenza della citazione intorno al punto in cui le scritte cambiano
-  // lato: 0,18 per parte, cioè circa un terzo di schermo prima e uno dopo.
-  var BUCO = 0.18;
+  // lato: 0,12 per parte (un ottavo di schermo prima e uno dopo); prima e
+  // dopo la frase resta piena per circa mezzo schermo in tutto.
+  var BUCO = 0.12;
 
   // ---------- Colore ----------
   function rgb(hex) {
@@ -325,23 +343,62 @@
     return { el: el, su: suNellaPagina(el), h: el.offsetHeight };
   }
 
-  // Le fasi del palco, in schermi di scorrimento da quando il palco si
-  // ferma. Il passaggio carta → bordeaux va da -0,1 a 1,9 (due schermi):
-  // comincia mezzo schermo dopo che le colonne si sono sganciate.
-  var FASI = {
-    citazioneEntra: [0, 0.35],
-    citazioneEsce: [1.9, 2.3],
-    verona1Entra: [2.4, 3.0],
-    verona1Stringe: [3.3, 4.3],
-    testi1Entrano: 4.3,         // poi un blocco ogni 0,25 schermi
-    testi1Escono: [5.7, 6.05],
-    incrocio: [6.05, 6.85],     // verona-1 esce, verona-3 entra
-    verona3Stringe: [7.15, 8.15],
-    testi2Entrano: 8.15,
-    fine: [9.3, 9.9]            // verona-3 e il montaggio escono
+  // ---------- Le fasi del palco ----------
+  // Durate in schermi di scorrimento (altezze della finestra), così la
+  // sequenza scala con la finestra. Fasi vicine si sovrappongono: la
+  // successiva parte quando la precedente è all'80% (SOVRAPPOSIZIONE). Non
+  // si muove niente solo nelle due pause di lettura e nel respiro vuoto
+  // color carta. Dalla fine dell'ultimo testo bianco al video in posizione
+  // sono circa sei schermi.
+  var DURATE = {
+    dissolvenza: 0.5,      // i ritratti si dissolvono nella carta
+    respiro: 0.25,         // schermo vuoto, solo carta
+    passaggio: 1.0,        // carta → bordeaux, con la citazione
+    citazioneEntra: 0.15,
+    citazioneEsce: 0.2,    // parte al 90% del passaggio
+    verona1Entra: 0.35,
+    stringe: 0.5,          // ognuno dei due restringimenti
+    testo: 0.25,           // entrata di un blocco di testo
+    sfasati: 0.12,         // fra un blocco e il successivo dello stesso gruppo
+    pausa: 0.4,            // ognuna delle due pause di lettura
+    testiEscono: 0.16,     // poi l'incrocio: insieme fanno 0,6
+    incrocio: 0.44,        // verona-1 esce, verona-3 entra
+    fine: 0.26             // verona-3 e il montaggio escono (il fondo va al nero)
   };
-  var ENTRATA = 0.35;  // durata dell'entrata di un blocco di testo (schermi)
-  var SFASATI = 0.25;  // fra un blocco e il successivo dello stesso gruppo
+  var SOVRAPPOSIZIONE = 0.8;
+  // Entrata e uscita dei blocchi nel flusso e dei testi della zona bianca
+  // (rivela): il 35% di schermo
+  var RAMPA = 0.35;
+
+  // L'inseguimento: a ogni fotogramma (a 60 al secondo) il progresso delle
+  // animazioni copre il 16% della distanza dallo scorrimento vero, quindi
+  // lo raggiunge in circa 300 ms, anche se la rotellina scorre a scatti.
+  // Oltre una certa distanza (morbido(): 0,15 schermi, ma almeno 150px,
+  // più di un passo di rotellina) recupera anche il 35% dell'eccesso a ogni
+  // fotogramma: scorrendo veloce non resta indietro, e senza salti.
+  // RITARDO_MAX (0,4 schermi) è il limite rigido, che tocca solo con lanci
+  // velocissimi. Vale solo per il progresso delle animazioni, mai per la
+  // posizione della pagina o del palco.
+  var INSEGUE = 0.16;
+  var RECUPERA = 0.35;
+  var RITARDO_MAX = 0.4;
+  function morbido(vh) { return Math.max(0.15 * vh, 150); }
+  // La guardia agli sganci: ritratti e contenuto del palco sono a zero
+  // quando la posizione VERA arriva a uno sgancio, anche se l'animazione è
+  // indietro (si chiude negli ultimi GUARDIA px). Le fasi vicine a uno
+  // sgancio finiscono almeno m.margine prima: il ritardo normale
+  // (morbido()) più 60px. Così la guardia interviene solo con i lanci.
+  var GUARDIA = 30;
+
+  // L'inversa di morbida(): a che punto del tratto la curva vale v
+  function inversaMorbida(v) {
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 20; i++) {
+      var t = (lo + hi) / 2;
+      if (morbida(t) < v) lo = t; else hi = t;
+    }
+    return hi;
+  }
 
   var M = null;
   function misura() {
@@ -350,9 +407,7 @@
       vh: vh,
       // .csa ha padding-top uguale all'altezza della barra
       barra: parseFloat(window.getComputedStyle(radice).paddingTop) || 0,
-      max: document.documentElement.scrollHeight - vh,
       palco: radice.classList.contains('csa--palco'),
-      videoSu: suNellaPagina(cornice),
       uscitaCarta: 0
     };
     soloCarta.forEach(function (el) {
@@ -360,6 +415,9 @@
     });
     m.bianchi = blocchiBianchi.map(posto);
     if (m.palco) misuraPalco(m); else misuraFlusso(m);
+    // Dopo: misuraPalco dà alla scena l'altezza che serve
+    m.max = document.documentElement.scrollHeight - vh;
+    m.videoSu = suNellaPagina(cornice);
     m.b2 = Math.min(m.videoSu - vh / 3, m.max);
     if (m.b2 < m.a2 + 150) m.b2 = Math.min(m.max, m.a2 + 150);
     if (m.b2 <= m.a2) m.b2 = m.a2 + 1;
@@ -370,46 +428,18 @@
     m.chiaro = CHIARO;
     M = m;
     window.__csaMisure = m; // per le verifiche dalla console
+    window.__csaProgresso = function () { return yAnim; };
   }
 
   function misuraPalco(m) {
-    var vh = m.vh;
-    var ultimo = m.bianchi[m.bianchi.length - 1];
-    // Le colonne si sganciano quando la griglia finisce in fondo allo
-    // schermo; i ritratti si dissolvono da quando l'ultimo testo è uscito
-    // dall'alto fino a lì (almeno un terzo di schermo)
-    m.sgancio = suNellaPagina(colonne) + colonne.offsetHeight - vh;
-    m.dissolvenza = Math.min(ultimo.su + ultimo.h - m.barra, m.sgancio - 0.3 * vh);
-    // Il palco si ferma quando la scena arriva sotto la barra
-    m.ferma = suNellaPagina(scena) - m.barra;
-    m.riparte = suNellaPagina(scena) + scena.offsetHeight - vh;
-    var y = function (schermi) { return m.ferma + schermi * vh; };
-    var f = function (fase) { return [y(fase[0]), y(fase[1])]; };
-    m.a1 = y(-0.1);
-    m.b1 = y(1.9);
-    m.fasi = {
-      citazioneEntra: f(FASI.citazioneEntra),
-      citazioneEsce: f(FASI.citazioneEsce),
-      verona1Entra: f(FASI.verona1Entra),
-      verona1Stringe: f(FASI.verona1Stringe),
-      testi1Escono: f(FASI.testi1Escono),
-      incrocio: f(FASI.incrocio),
-      verona3Stringe: f(FASI.verona3Stringe),
-      fine: f(FASI.fine)
-    };
-    // Entrata di ogni blocco della scena, e il punto in cui è pieno (per
-    // portarci la pagina quando ci arriva la tastiera)
-    var uscite = [m.fasi.testi1Escono, m.fasi.fine];
-    m.entrate = [];
-    m.momenti = [];
-    [FASI.testi1Entrano, FASI.testi2Entrano].forEach(function (inizio, g) {
-      gruppi[g].forEach(function (el, j) {
-        var a = y(inizio + j * SFASATI);
-        m.entrate.push([a, a + ENTRATA * vh]);
-        m.momenti.push(Math.round((a + ENTRATA * vh + uscite[g][0]) / 2));
-      });
-    });
-    m.a2 = m.fasi.fine[0];
+    var vh = m.vh, D = DURATE;
+    var rit = m.margine = morbido(vh) + 60;
+    function s(schermi) { return schermi * vh; }
+    function da(inizio, durata) { return [inizio, inizio + s(durata)]; }
+    // La fase che parte quando la precedente è all'80%
+    function poi(prima, durata) {
+      return da(prima[0] + SOVRAPPOSIZIONE * (prima[1] - prima[0]), durata);
+    }
 
     // Geometria delle foto. La foto ha la misura che copre il palco (cw ×
     // ch); la cornice alla fine del restringimento è `fine` (x0 y0 x1 y1),
@@ -439,6 +469,82 @@
       img.style.height = n(ch, 1) + 'px';
       return { el: q, img: img, cw: cw, ch: ch, b: b, fine: fine, sFine: Math.max(copre, Math.min(1.05, adatta)) };
     });
+
+    // I testi entrano mentre il restringimento finisce: dal momento in cui
+    // la cornice ha lasciato libero il loro spazio (con 12px d'aria), e non
+    // prima del 75% del restringimento. `libera` è la frazione di
+    // restringimento a cui succede.
+    var p0 = palco.getBoundingClientRect().left;
+    function bordi(blocchi) {
+      return blocchi.reduce(function (r, el) {
+        var b = el.getBoundingClientRect();
+        return [Math.min(r[0], b.left - p0), Math.max(r[1], b.right - p0)];
+      }, [Infinity, -Infinity]);
+    }
+    var destra = bordi(gruppi[0]), sinistra = bordi(gruppi[1]);
+    var q1 = m.quadri[0], q3 = m.quadri[1];
+    var libera = [
+      limita((W - (destra[0] - 12)) / (W - q1.fine[2])),
+      limita((sinistra[1] + 12) / q3.fine[0])
+    ];
+    function testi(stringe, gruppo) {
+      var inizio = stringe[0] + Math.max(0.75, inversaMorbida(libera[gruppo])) * (stringe[1] - stringe[0]);
+      return gruppi[gruppo].map(function (el, j) { return da(inizio + j * s(D.sfasati), D.testo); });
+    }
+
+    // I ritratti si dissolvono quando l'uscita dell'ultimo testo bianco è
+    // all'80%. Le colonne si sganciano m.margine dopo la fine della
+    // dissolvenza. Lo sgancio avviene quando la griglia finisce in fondo
+    // allo schermo, quindi la sua riga vuota (--coda) è alta quanto serve.
+    var ultimo = m.bianchi[m.bianchi.length - 1];
+    var uscito = ultimo.su + ultimo.h - m.barra;
+    var inizio = uscito - (1 - SOVRAPPOSIZIONE) * RAMPA * vh;
+    m.dissolvenza = da(inizio, D.dissolvenza);
+    var zona = colonne.querySelector('.csa-zona--carta-testo');
+    var rigaGiu = suNellaPagina(zona) + zona.offsetHeight;
+    colonne.style.setProperty('--coda', n(m.dissolvenza[1] + rit + vh - rigaGiu, 1) + 'px');
+    var giuColonne = suNellaPagina(colonne) + colonne.offsetHeight;
+    m.sgancio = giuColonne - vh;
+    // Il respiro, poi carta → bordeaux. Il palco deve essere fermo da
+    // m.margine quando entra la citazione (tornando su, la citazione è già
+    // sparita quando il palco si sgancia): la scena sale sulle colonne
+    // (margin-top negativo) quanto serve, ma mai sui testi bianchi. Il
+    // palco può fermarsi prima che le colonne si sgancino: è vuoto.
+    m.a1 = m.dissolvenza[1] + s(D.respiro);
+    var suScena = Math.max(m.a1 - rit + m.barra, rigaGiu);
+    scena.style.marginTop = n(suScena - giuColonne, 1) + 'px';
+    m.ferma = suNellaPagina(scena) - m.barra;
+    m.a1 = Math.max(m.a1, m.ferma + rit);
+    m.b1 = m.a1 + s(D.passaggio);
+
+    var F = {};
+    F.citazioneEntra = da(m.a1, D.citazioneEntra);
+    F.citazioneEsce = da(m.a1 + 0.9 * s(D.passaggio), D.citazioneEsce);
+    // verona-1 entra quando la citazione è uscita: il testo non sta mai
+    // sopra una foto. Così anche fra i testi che escono e verona-3.
+    F.verona1Entra = da(F.citazioneEsce[1], D.verona1Entra);
+    F.verona1Stringe = poi(F.verona1Entra, D.stringe);
+    var testi1 = testi(F.verona1Stringe, 0);
+    F.testi1Escono = da(testi1[testi1.length - 1][1] + s(D.pausa), D.testiEscono);
+    F.incrocio = da(F.testi1Escono[1], D.incrocio);
+    F.verona3Stringe = poi(F.incrocio, D.stringe);
+    var testi2 = testi(F.verona3Stringe, 1);
+    F.fine = da(testi2[testi2.length - 1][1] + s(D.pausa), D.fine);
+    m.fasi = F;
+    m.entrate = testi1.concat(testi2);
+    m.a2 = F.fine[0];
+
+    // Il punto in cui ogni testo è pieno, a metà della sua pausa (per
+    // portarci la pagina quando ci arriva la tastiera)
+    var uscite = [F.testi1Escono[0], F.fine[0]];
+    m.momenti = m.entrate.map(function (e, k) {
+      return Math.round((e[1] + uscite[k < testi1.length ? 0 : 1]) / 2);
+    });
+
+    // La scena è alta quanto serve: il palco riparte m.margine dopo che
+    // tutto è uscito
+    m.riparte = F.fine[1] + rit;
+    scena.style.height = n(m.riparte - m.ferma + H, 1) + 'px';
   }
 
   function misuraFlusso(m) {
@@ -459,7 +565,7 @@
     // dello schermo, al più metà schermo) e il primo testo che le segue
     m.quadri = quadri.map(function (q, i) {
       var p = posto(q);
-      p.rampa = Math.min(0.5 * (vh - m.barra), Math.max(0.6 * p.h, 0.35 * vh));
+      p.rampa = Math.min(0.5 * (vh - m.barra), Math.max(0.6 * p.h, RAMPA * vh));
       p.testo = posto(gruppi[i][0]);
       return p;
     });
@@ -478,13 +584,14 @@
   }
 
   var tutteLeFoto = fotoBianche.concat(quadri);
-  var gestiti = [stratoRosso, stratoNero, luci, cornice, frase].concat(blocchiBianchi, blocchiRossi,
+  var gestiti = [stratoRosso, stratoNero, luci, cornice, frase, scena].concat(blocchiBianchi, blocchiRossi,
     tutteLeFoto, tutteLeFoto.map(function (f) { return f.querySelector('img'); }));
 
   function pulisci() {
+    colonne.style.removeProperty('--coda');
     gestiti.forEach(function (el) {
       if (!el) return;
-      ['opacity', 'transform', 'width', 'height', 'pointerEvents'].forEach(function (p) {
+      ['opacity', 'transform', 'width', 'height', 'marginTop', 'pointerEvents'].forEach(function (p) {
         el.style[p] = '';
         el['__csa_' + p] = undefined;
       });
@@ -501,8 +608,8 @@
   // del 35% di schermo sotto la barra. Fuori da lì sfuma; entrando sale di
   // 40px, uscendo sale ancora di 20px. `k` moltiplica l'opacità.
   function rivela(el, su, giu, m, k) {
-    var dentro = morbida((m.vh - su) / (0.35 * m.vh));
-    var fuori = morbida((giu - m.barra) / (0.35 * m.vh));
+    var dentro = morbida((m.vh - su) / (RAMPA * m.vh));
+    var fuori = morbida((giu - m.barra) / (RAMPA * m.vh));
     var o = Math.min(dentro, fuori) * (k === undefined ? 1 : k);
     var dy = (1 - dentro) * 40 - (1 - fuori) * 20;
     opacita(el, o);
@@ -510,9 +617,10 @@
   }
 
   // Un blocco di testo nel palco: entra salendo di 24px, esce salendo di
-  // 12px. Prende i click solo quando si vede.
-  function testo(el, dentro, fuori) {
-    var o = dentro * (1 - fuori);
+  // 12px. Prende i click solo quando si vede. `guardia` moltiplica
+  // l'opacità.
+  function testo(el, dentro, fuori, guardia) {
+    var o = dentro * (1 - fuori) * guardia;
     opacita(el, o);
     scrivi(el, 'transform', 'translate3d(0,' + n((1 - dentro) * 24 - fuori * 12, 1) + 'px,0)');
     scrivi(el, 'pointerEvents', o > 0.5 ? 'auto' : 'none');
@@ -551,13 +659,36 @@
   var ultima = -1;
   var luciAccese = null;
   var inCoda = false;
+  // Il progresso delle animazioni (in px di scorrimento) e l'ora del
+  // fotogramma precedente, mentre insegue lo scorrimento
+  var yAnim = null;
+  var tPrima = 0;
 
-  function aggiorna() {
+  function aggiorna(ora) {
     inCoda = false;
     if (!M) misura();
     var m = M;
-    var y = window.pageYOffset;
+    var vero = window.pageYOffset;
     var anima = !ridotto.matches;
+
+    // 0. L'inseguimento. Con il movimento ridotto (e al primo giro) niente:
+    // il progresso è lo scorrimento. Il fattore tiene conto del tempo
+    // passato, così la velocità non dipende dalla frequenza dello schermo.
+    if (!anima || yAnim === null || !ora) {
+      yAnim = vero;
+    } else if (yAnim !== vero) {
+      var f = (tPrima ? fra(ora - tPrima, 1, 100) : 1000 / 60) * 60 / 1000;
+      var gap = vero - yAnim;
+      var eccesso = Math.max(0, Math.abs(gap) - morbido(m.vh));
+      var passo = gap * (1 - Math.pow(1 - INSEGUE, f)) +
+        (gap > 0 ? 1 : -1) * eccesso * (1 - Math.pow(1 - RECUPERA, f));
+      yAnim += Math.abs(passo) > Math.abs(gap) ? gap : passo;
+      var lim = Math.max(RITARDO_MAX * m.vh, 1.6 * morbido(m.vh));
+      yAnim = fra(yAnim, vero - lim, vero + lim);
+      if (Math.abs(vero - yAnim) < 0.5) yAnim = vero;
+    }
+    tPrima = yAnim === vero ? 0 : ora;
+    var y = yAnim;
 
     // 1. Colore e luci
     var t1 = tratto(y, m.a1, m.b1);
@@ -600,45 +731,54 @@
     // La citazione si dissolve e ricompare intorno al cambio di lato
     var buco = morbida(Math.abs(t1 - CAMBIO) / BUCO);
 
-    if (m.palco) aggiornaPalco(m, y, buco);
+    if (m.palco) aggiornaPalco(m, y, buco, vero);
     else aggiornaFlusso(m, y, buco);
+
+    // Finché non ha raggiunto lo scorrimento, un altro fotogramma; poi il
+    // ciclo si ferma: a pagina ferma lo script non lavora
+    if (yAnim !== vero) chiedi();
   }
 
-  function aggiornaPalco(m, y, buco) {
+  function aggiornaPalco(m, y, buco, vero) {
     var F = m.fasi;
     function fase(a) { return morbida(tratto(y, a[0], a[1])); }
     var i;
+    // Le guardie, sulla posizione vera: a zero allo sgancio delle colonne,
+    // e prima che il palco si fermi o dopo che è ripartito
+    var g = GUARDIA;
+    var guardiaColonne = morbida((m.sgancio - vero) / g);
+    var guardiaPalco = Math.min(morbida((vero - m.ferma) / g), morbida((m.riparte - vero) / g));
 
     // I ritratti si dissolvono nella carta, avvicinandosi appena
-    var d = morbida(tratto(y, m.dissolvenza, m.sgancio));
+    var d = fase(m.dissolvenza);
     for (i = 0; i < fotoBianche.length; i++) {
-      opacita(fotoBianche[i], 1 - d);
+      opacita(fotoBianche[i], Math.min(1 - d, guardiaColonne));
       scrivi(fotoBianche[i].querySelector('img'), 'transform', 'scale(' + n(1 + 0.04 * d, 4) + ')');
     }
 
     // La citazione, da sola al centro del palco
     var ci = fase(F.citazioneEntra), ce = fase(F.citazioneEsce);
-    opacita(frase, ci * (1 - ce) * buco);
+    opacita(frase, ci * (1 - ce) * buco * guardiaPalco);
     scrivi(frase, 'transform', 'translate3d(0,' + n((1 - ci) * 30 - ce * 20, 1) + 'px,0)');
 
     // verona-1: entra a tutto schermo posandosi (da 1,04 a 1), si
     // restringe a sinistra, esce mentre entra verona-3
     var v1 = fase(F.verona1Entra), r1 = fase(F.verona1Stringe), x = fase(F.incrocio);
     var q1 = m.quadri[0];
-    quadro(q1, r1, 1.04 - 0.04 * v1 + (q1.sFine - 1) * r1, v1 * (1 - x), m);
+    quadro(q1, r1, 1.04 - 0.04 * v1 + (q1.sFine - 1) * r1, v1 * (1 - x) * guardiaPalco, m);
 
     // verona-3: entra a tutto schermo al posto di verona-1, si restringe a
     // destra, esce alla fine
     var r3 = fase(F.verona3Stringe), fine = fase(F.fine);
     var q3 = m.quadri[1];
-    quadro(q3, r3, 1.04 - 0.04 * x + (q3.sFine - 1) * r3, x * (1 - fine), m);
+    quadro(q3, r3, 1.04 - 0.04 * x + (q3.sFine - 1) * r3, x * (1 - fine) * guardiaPalco, m);
 
     // I testi accanto alle foto ristrette
     var uscite = [fase(F.testi1Escono), fine];
     var k = 0;
-    for (var g = 0; g < gruppi.length; g++) {
-      for (var j = 0; j < gruppi[g].length; j++, k++) {
-        testo(gruppi[g][j], fase(m.entrate[k]), uscite[g]);
+    for (var gr = 0; gr < gruppi.length; gr++) {
+      for (var j = 0; j < gruppi[gr].length; j++, k++) {
+        testo(gruppi[gr][j], fase(m.entrate[k]), uscite[gr], guardiaPalco);
       }
     }
   }
@@ -667,7 +807,7 @@
       var su = q.su - y;
       var entra = morbida((m.vh - su) / q.rampa);
       var esce = morbida((su + q.h - m.barra) / q.rampa);
-      var riduce = morbida((m.vh - (q.testo.su - y)) / (0.35 * m.vh));
+      var riduce = morbida((m.vh - (q.testo.su - y)) / (RAMPA * m.vh));
       opacita(q.el, Math.min(entra, esce));
       var s = 1 - 0.08 * riduce;
       scrivi(q.el, 'transform', s >= 0.9999 ? 'none' : 'scale(' + n(s, 4) + ')');
