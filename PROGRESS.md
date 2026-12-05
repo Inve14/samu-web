@@ -135,7 +135,9 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
   ritratti si dissolvono nella carta, mezzo schermo vuoto, la citazione nel
   passaggio al bordeaux, poi verona-1 e verona-3 a tutto schermo che si
   restringono e lasciano posto ai testi, su uno sfondo di luci fuori fuoco
-  — vedi "Chi Sono: la zona rossa come sequenza su un palco fermo"
+  — vedi "Chi Sono: la zona rossa come sequenza su un palco fermo"; poi
+  resa lunga circa la metà e con l'animazione che insegue lo scorrimento
+  — vedi "Chi Sono: la sequenza più corta e più scorrevole"
 - [x] **Video: tolta la categoria Matrimoni** (5 dicembre 2026), con il
   rinvio permanente del vecchio indirizzo in `vercel.json` — vedi "Video:
   tolta la categoria Matrimoni"
@@ -2844,6 +2846,11 @@ collegamento in Chi Sono nel blocco sulla fotografia) restano.
 
 ## Chi Sono: la zona rossa come sequenza su un palco fermo (5 dicembre 2026)
 
+> **Tempi superati** da "Chi Sono: la sequenza più corta e più scorrevole"
+> (stesso giorno): contenuto e ordine delle fasi restano questi, ma
+> durate, punti di scorrimento e lunghezze della pagina qui sotto non
+> valgono più.
+
 Branch `chi-sono-varianti`, poi unito in `home-lavoro`. Riscrive la fine
 della zona bianca e tutta la zona rossa; sostituisce le foto rosse
 orizzontali centrate del giro precedente (il loro codice è stato tolto,
@@ -3011,6 +3018,147 @@ ridotto emulato a 1440 e 375.
 - **Non verificato**: Safari e un iPhone veri (in particolare il costo
   delle luci sulla GPU del telefono), il movimento ridotto impostato dal
   sistema (è stato emulato).
+
+## Chi Sono: la sequenza più corta e più scorrevole (5 dicembre 2026)
+
+Stessa sequenza del giro precedente (foto, testi, sfondo e ordine delle
+fasi invariati), resa circa della metà e legata allo scorrimento con un
+leggero inseguimento. Le fasi e le lunghezze della sezione precedente non
+valgono più.
+
+### Le durate, in schermi
+
+Definite in `DURATE` (`js/chi-sono.js`) in altezze della finestra, quindi
+la sequenza scala con la finestra. Ogni fase parte quando la precedente è
+all'80% (`SOVRAPPOSIZIONE`); non si muove niente solo nel respiro color
+carta e nelle due pause di lettura.
+
+| Fase | Schermi |
+|---|---|
+| Ritratti che si dissolvono (partono all'80% dell'uscita dell'ultimo testo bianco) | 0,5 |
+| Respiro vuoto color carta | 0,25 |
+| Carta → bordeaux con la citazione (piena per circa mezzo schermo: 0,25 scura + 0,26 chiara) | 1,0 |
+| verona-1 entra a tutto schermo | 0,35 |
+| Restringimento verso sinistra; i testi entrano appena la cornice libera il loro spazio (calcolato, circa all'80%) | 0,5 |
+| Testi della diretta: un blocco ogni 0,12 schermi, 0,25 ciascuno | |
+| Pausa di lettura | 0,4 |
+| Testi che escono (0,16) e verona-1 → verona-3 (0,44) | 0,6 |
+| Restringimento verso destra; il montaggio entra mentre finisce | 0,5 |
+| Pausa di lettura | 0,4 |
+| verona-3 e il montaggio escono; il fondo va al nero e il video entra | circa 1,1 |
+
+Il testo non va mai sopra una foto, quindi due passaggi restano in fila
+invece di sovrapporsi: verona-1 entra quando la citazione è uscita, e
+verona-3 quando i testi della diretta sono usciti.
+
+### Le fasi a 1440×900 (px di scorrimento)
+
+| Fase | Da → a |
+|---|---|
+| L'ultimo testo della zona bianca finisce di uscire | 2186 |
+| I ritratti si dissolvono nella carta | 2123 → 2573 |
+| Respiro vuoto, solo carta | 2573 → 2798 |
+| Palco fermo | 2588 → 6930 |
+| Le colonne si sganciano (ritratti a zero) | 2783 |
+| Carta → bordeaux | 2798 → 3698 |
+| Citazione: entra, a zero al cambio di lato (3268 ±108), esce | 2798 → 3788 |
+| verona-1 entra a tutto schermo | 3788 → 4103 |
+| verona-1 si restringe a sinistra | 4040 → 4490 |
+| In regia entra / Da operatore entra | 4394 → 4619 / 4502 → 4727 |
+| Pausa di lettura | 4727 → 5087 |
+| Testi della diretta escono | 5087 → 5231 |
+| verona-1 esce, verona-3 entra a tutto schermo | 5231 → 5627 |
+| verona-3 si restringe a destra | 5548 → 5998 |
+| Il montaggio entra | 5901 → 6126 |
+| Pausa di lettura | 6126 → 6486 |
+| verona-3 e il montaggio escono | 6486 → 6720 |
+| Bordeaux → nero | 6486 → 7530 |
+| Video (entra ingrandendosi) | 6930 → 7470 |
+
+Dalla fine dell'ultimo testo bianco all'inizio del video: 4744 px, **5,3
+schermi** (prima circa 11.400 px, quasi 13 schermi); al video in
+posizione, 5,9 schermi.
+
+**Lunghezza della pagina**: 9825 px a 1440×900 (prima 15917), 7560 a
+1350×640 (prima 11790), 11571 a 820×1100 (prima 13617), 9260 a 375×800
+(prima 10716). Con il movimento ridotto invariata (6831 a 1440×900, 5416 a
+375×800).
+
+### Due altezze calcolate dallo script
+
+- **La riga vuota delle colonne** (`--coda`): alta quanto serve perché le
+  colonne si sgancino poco dopo la fine della dissolvenza dei ritratti,
+  che dipende da dove finisce l'ultimo testo. Prima era fissa in CSS e
+  lasciava tratti vuoti.
+- **La scena**: altezza (la durata delle fasi) e margine in alto (quanto
+  sale sulle colonne, perché il palco sia fermo poco prima che entri la
+  citazione; può fermarsi mentre le colonne sono ancora ferme: è vuoto).
+  Nel palco niente spazio prima del video: arriva subito sotto il palco
+  che si svuota.
+- Il CSS tiene valori di partenza, usati finché lo script non misura;
+  cambiando modo (sotto i 900px, movimento ridotto) lo script li toglie.
+
+### L'inseguimento
+
+- Tutte le animazioni (opacità, scale, restringimenti, colore, luci)
+  seguono un progresso che a ogni fotogramma copre il 16% della distanza
+  dallo scorrimento vero (corretto per il tempo fra un fotogramma e
+  l'altro, quindi uguale a 60 o 120 Hz). Un passo di rotellina di 100px si
+  distribuisce su circa 20 fotogrammi: misurato a metà dell'entrata di
+  verona-1, l'opacità sale da 0,34 a 0,72 in passi da 0,06, 0,05, 0,05,
+  0,04… invece di un salto unico.
+- Oltre 0,15 schermi di distanza (almeno 150px, più di un passo di
+  rotellina) recupera anche il 35% dell'eccesso a ogni fotogramma, senza
+  salti; il limite rigido, toccato solo con i lanci, è 0,4 schermi.
+- La posizione della pagina e lo sticky del palco restano quelli veri.
+  Le fasi vicine a uno sgancio (colonne che si sganciano, palco che si
+  ferma o riparte) finiscono almeno 210px prima (il ritardo normale più
+  60px), e una guardia sulla posizione vera azzera ritratti e contenuto del
+  palco negli ultimi 30px prima di uno sgancio: serve solo con i lanci.
+- Il ciclo si ferma quando il progresso ha raggiunto lo scorrimento: circa
+  mezzo secondo dopo l'ultimo scatto, poi nessun fotogramma richiesto.
+- Con il movimento ridotto niente inseguimento.
+
+### Sotto i 900px
+
+Stesso comportamento, più corto: la citazione è alta due schermi (prima
+tre: il passaggio al bordeaux dura uno schermo più la barra, come sul
+palco), meno aria fra i testi rossi (righe da 70vh con 22vh sopra e sotto,
+prima 90 e 30), 20vh prima di ogni foto (prima 30), 35vh prima del video
+(prima 65). La zona bianca è invariata. Dalla fine dell'ultimo testo bianco
+al video: 5,9 schermi a 375×800 e a 820×1100 (prima circa 7,7).
+
+### Verifiche fatte (Chrome headless via DevTools, server sulla 8001)
+
+Un pilota dentro la pagina scorre e, a ogni fotogramma disegnato, controlla
+lo stato: rotellina lenta (100px ogni 250 ms) e veloce (100px ogni 90 ms),
+trackpad (10px a fotogramma) e lancio (300px a fotogramma), in giù e in su,
+a 1440×900, 1350×640, 820×1100 e 375×800; movimento ridotto a 1440 e 375.
+
+- **Testo sopra una foto, bordo di un ritratto visibile, palco che si
+  muove con qualcosa di visibile dentro, testa di Samuele fuori dalla
+  cornice, cornice scoperta, scroll orizzontale, errori in console**: 0 in
+  tutte le 32 corse.
+- **Contrasto** del testo pieno contro il fondo più scuro e il più chiaro
+  possibile: minimo 4,63:1 in ogni fotogramma.
+- **Scatti**: con il trackpad la variazione massima di opacità in un
+  fotogramma è 0,10-0,20; con la rotellina lenta 0,17-0,33, con quella
+  veloce 0,24-0,38. Le variazioni
+  più grandi sono tutte della citazione nel punto del cambio di colore,
+  la dissolvenza più corta della sequenza (±0,12 schermi), e crescono con
+  la velocità di scorrimento, non per salti dell'inseguimento.
+- **Ritardo** dell'animazione: al massimo 0,05-0,08 schermi con il
+  trackpad, 0,08-0,14 con la rotellina lenta, 0,12-0,2 con quella veloce,
+  0,4 (il limite) solo con i lanci.
+- **Tratti morti** (cercati sulla curva registrata con il trackpad, a
+  passi di 10px): fra la fine dell'ultimo testo bianco e il video solo il
+  respiro (230px) e le due pause di lettura (360px ciascuna) a 1440×900;
+  lo stesso a 1350×640 (170, 251, 251).
+- **A pagina ferma**: nessun fotogramma richiesto dallo script e 0ms di
+  script in 4 secondi; con le luci accese 4ms di lavoro in 4 secondi (le
+  anima il compositore).
+- **Non verificato**: Safari e un iPhone veri, una rotellina e un trackpad
+  veri (sono stati simulati), il movimento ridotto impostato dal sistema.
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 
