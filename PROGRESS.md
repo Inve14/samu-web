@@ -129,10 +129,14 @@ Nessun build step, nessuna dipendenza (eccetto Google Fonts caricati via CDN):
 - [x] **Chi Sono in quattro zone** (carta con i ritratti in studio, rosso con
   le foto di Verona, scuro con il video MIAR, contatti sul nero) — vedi
   "Chi Sono: quattro zone, video e contatti"
-- [x] **Chi Sono: dissolvenze più morbide, foto rosse orizzontali** (5
-  dicembre 2026): colonne solo nella zona bianca, che si dissolvono nel
-  rosso; verona-1 e verona-3 intere, 3:2, grandi e centrate — vedi "Chi
-  Sono: dissolvenze più morbide e foto rosse orizzontali"
+- [x] **Chi Sono: dissolvenze più morbide** (5 dicembre 2026) — vedi "Chi
+  Sono: dissolvenze più morbide e foto rosse orizzontali"; le foto rosse
+  orizzontali centrate sono state poi sostituite dal palco (sotto)
+- [x] **Chi Sono: la zona rossa su un palco fermo** (5 dicembre 2026): i
+  ritratti si dissolvono nella carta, mezzo schermo vuoto, la citazione nel
+  passaggio al bordeaux, poi verona-1 e verona-3 a tutto schermo che si
+  restringono e lasciano posto ai testi, su uno sfondo di luci fuori fuoco
+  — vedi "Chi Sono: la zona rossa come sequenza su un palco fermo"
 - [x] **Video: tolta la categoria Matrimoni** (5 dicembre 2026), con il
   rinvio permanente del vecchio indirizzo in `vercel.json` — vedi "Video:
   tolta la categoria Matrimoni"
@@ -184,7 +188,7 @@ Video (con le 2 categorie annidate).
 | File | Descrizione |
 |---|---|
 | `index.html` | Landing: un solo pannello a tutto schermo, Il Mio Lavoro, con il collage a scorrimento continuo (`panel--scroll`, 3 colonne) e il nome sopra; nella barra logo, "Chi sono", "Contattami" e hamburger; social fissi in basso |
-| `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta, in colonne ferme ai bordi), rosso (regia e camera, due foto di Verona orizzontali, grandi e centrate), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
+| `chi-sono.html` | Bio editoriale in quattro zone: carta (testata e due ritratti in gessato fusi con la carta, in colonne ferme ai bordi), rosso (la citazione, poi regia e camera: da 900px un palco fermo in cui le due foto di Verona a tutto schermo si restringono e lasciano posto ai testi, su un fondo bordeaux di luci fuori fuoco), scuro (video dietro le quinte MIAR), contatti sul nero. Il foglio cambia colore scorrendo. Stile in `css/chi-sono.css`, colore e video in `js/chi-sono.js` |
 | `lavoro.html` | Hub, 3 pannelli tutti con crossfade: Foto (foto reali) / Streaming (foto di lavorazione dei ruoli) / Video (fotogrammi reali, si apre su AU vs Settimo Torinese) |
 | `foto.html` | 4 pannelli, tutti con foto reali: Programmi TV / Celebrazioni / Eventi / Sport |
 | `celebrazioni.html` | 2 pannelli con foto reali: Matrimoni / Feste Private |
@@ -203,7 +207,7 @@ Video (con le 2 categorie annidate).
 | `css/style.css` | Tutto lo stile; variabili tema in `:root` in cima al file |
 | `css/streaming.css` | Stile della sola pagina `streaming.html` (fasce dei ruoli, mirino, striscia di foto) |
 | `css/chi-sono.css` | Stile della sola pagina `chi-sono.html`; i colori passano da sei variabili (`--fondo`, `--testo`, …) |
-| `js/chi-sono.js` | Il cambio di colore di `chi-sono.html` legato allo scorrimento, con il contrasto garantito a ogni fotogramma; avvio e pausa del video |
+| `js/chi-sono.js` | Il racconto di `chi-sono.html` legato allo scorrimento: cambio di colore con il contrasto garantito a ogni fotogramma, luci della zona rossa, fasi del palco e restringimento delle foto; avvio e pausa del video |
 | `js/streaming.js` | Impaginazione di `streaming.html` a partire da `STREAM_DATA` e `STREAM_INTRO` |
 | `js/panels.js` | `initVerticalPanels()`: crossfade slide solo-hover, collage `panel--scroll`, inquadratura per foto e `data-src` in `data-images`, transizioni animate tra pagine a pannelli |
 | `js/main.js` | Menu hamburger overlay, breadcrumb adattivo (`initBreadcrumb`), lightbox galleria, form mailto, gallerie video (`initVideoGallery`) — tutto in auto-init su DOMContentLoaded — + helper condivisi delle sezioni video (`escapeHtml`, `videoThumbHtml`, `videoPlayerHtml`) |
@@ -2764,6 +2768,12 @@ indietro la home si ricarica e lo splash riparte. Non è un errore del sito
 
 ## Chi Sono: dissolvenze più morbide e foto rosse orizzontali (5 dicembre 2026)
 
+> **Superato** per la fine della zona bianca e per la zona rossa da "Chi
+> Sono: la zona rossa come sequenza su un palco fermo" (stesso giorno): le
+> foto rosse orizzontali centrate non ci sono più. Restano valide le curve
+> morbide, lo spazio prima del video e la dissolvenza della citazione al
+> cambio di lato. Misure e punti di scorrimento qui sotto non valgono più.
+
 Branch `chi-sono-varianti`, poi unito in `home-lavoro`. Parte dalla versione
 "colonne ferme e foto in dissolvenza" (`a0ad783`), che per la zona bianca
 resta valida; zona rossa, tratti di scorrimento e lunghezze qui sotto la
@@ -2916,6 +2926,176 @@ collegamento in Chi Sono nel blocco sulla fotografia) restano.
   nessuna immagine o sfondo che non si carica su index, lavoro, video,
   video-eventi, video-sport, video-watch, chi-sono, foto, celebrazioni e
   celebrazioni-matrimoni, a 1440 e a 375.
+
+## Chi Sono: la zona rossa come sequenza su un palco fermo (5 dicembre 2026)
+
+Branch `chi-sono-varianti`, poi unito in `home-lavoro`. Riscrive la fine
+della zona bianca e tutta la zona rossa; sostituisce le foto rosse
+orizzontali centrate del giro precedente (il loro codice è stato tolto,
+senza interruttori né varianti). Restano le curve ease-in-out, lo spazio
+prima del video e la rimozione dei video dei matrimoni.
+
+### Da 900px (movimento non ridotto): il palco
+
+La classe `.csa--palco` sul foglio la mette `js/chi-sono.js` quando vale
+`(min-width: 900px) and (prefers-reduced-motion: no-preference)`: senza
+JavaScript resta la pagina in colonna. Le fasi, in ordine:
+
+1. I testi della zona bianca fra le due colonne di ritratti in gessato,
+   ferme ai bordi, come prima.
+2. Finito l'ultimo testo, i ritratti si **dissolvono nella carta** (zoom da
+   1 a 1,04). La griglia delle colonne ha una seconda riga vuota alta
+   `150vh` meno la barra: lì avviene la dissolvenza, e le colonne si
+   sganciano quando la griglia finisce, a opacità zero.
+3. **Mezzo schermo vuoto**, solo carta.
+4. **Carta → bordeaux** in due schermi; il palco si ferma subito dopo
+   l'inizio e la citazione compare da sola al centro. Nel punto in cui le
+   scritte passano da scure a chiare è a opacità zero e ricompare chiara;
+   a passaggio finito sfuma.
+5. **La scena** (`.csa-scena`): una sezione alta `1090vh` meno la barra,
+   con dentro il palco (`.csa-palco`), sticky a tutta altezza sotto la
+   barra. La scena sale di `40vh` meno la barra sulle colonne (nella loro
+   riga vuota), così il palco si ferma mezzo schermo dopo lo sgancio.
+   Dentro, sovrapposti: la citazione, verona-1, i testi della diretta (In
+   regia, Da operatore), verona-3, il montaggio. verona-1 entra in
+   dissolvenza a tutto schermo; si restringe verso sinistra fino a metà
+   schermo (con un margine intorno, dove si vede lo sfondo); a destra
+   entrano In regia e poi Da operatore; pausa; i testi escono e verona-3
+   entra a tutto schermo al posto di verona-1; si restringe verso destra;
+   a sinistra entra il montaggio; pausa; poi foto e testo si dissolvono
+   mentre il fondo va al nero, il palco riparte vuoto e arriva il video.
+   Il testo entra solo a restringimento finito ed esce prima che entri
+   l'altra foto: non sta mai sopra una foto.
+6. **Restringere senza clip-path**: la cornice (`.csa-quadro`, overflow
+   hidden) si restringe con `translate` + `scale` non uniforme, e la foto
+   dentro ha la scala inversa, quindi non si deforma. Solo transform.
+7. **Samuele sempre inquadrato**: ogni foto ha `data-soggetto`, il riquadro
+   con testa e mani in frazioni della foto (verona-1 `0.2 0.32 0.6 0.86`,
+   verona-3 `0.21 0.13 0.68 0.84`), e `data-verso`. A ogni fotogramma lo
+   script sposta la foto dentro la cornice perché il riquadro stia al
+   centro della parte visibile; se non ci sta tutto, tiene dentro la testa
+   (il lato sinistro e alto del riquadro); e non lascia mai scoperto un
+   bordo della cornice. La foto ha la misura che copre il palco (scritta
+   dallo script alle misure, non durante lo scorrimento). Alla fine del
+   restringimento la scala della foto è quella che fa stare il riquadro con
+   l'8% d'aria, al più 1,05.
+
+### Le fasi a 1440×900 (px di scorrimento)
+
+| Fase | Da | A |
+|---|---|---|
+| Testi della zona bianca (l'ultimo esce) | | 2186 |
+| Ritratti che si dissolvono nella carta (poi le colonne si sganciano) | 2186 | 2988 |
+| Respiro vuoto, solo carta | 2988 | 3438 |
+| Carta → bordeaux | 3438 | 5238 |
+| Palco fermo | 3528 | 12438 |
+| Citazione: entra / a zero al cambio di lato / esce | 3528 → 3843 | 4377 (±324) / 5238 → 5598 |
+| verona-1 entra a tutto schermo | 5688 | 6228 |
+| verona-1 si restringe a sinistra | 6498 | 7398 |
+| In regia entra / Da operatore entra | 7398 → 7713 | 7623 → 7938 |
+| Pausa di lettura | 7938 | 8658 |
+| Testi della diretta escono | 8658 | 8973 |
+| verona-1 esce, verona-3 entra a tutto schermo | 8973 | 9693 |
+| verona-3 si restringe a destra | 9963 | 10863 |
+| Il montaggio entra | 10863 | 11178 |
+| Pausa di lettura | 11178 | 11898 |
+| verona-3 e il montaggio escono | 11898 | 12438 |
+| Bordeaux → nero | 11898 | 13623 |
+| Video (ingrandimento) | 13023 | 13563 |
+
+**Lunghezza della pagina**: 15917 px a 1440×900 (prima 11806); 11790 a
+1350×640, 13617 a 820×1100, 10716 a 375×800. Con il movimento ridotto 6831
+a 1440×900 e 5416 a 375×800.
+
+### Sotto i 900px: in colonna
+
+Zona bianca: i testi, poi i due ritratti affiancati, che entrano e si
+dissolvono nella carta uscendo in alto; un breve tratto vuoto (la
+citazione ha 75vh sopra di sé: circa un quarto di schermo vuoto); la
+citazione alta tre schermi, ferma al centro mentre il fondo passa al
+bordeaux, con lo stesso passaggio da scura a chiara. Zona rossa: verona-1
+nel suo formato 3:2 a tutta larghezza dello schermo, che entra in
+dissolvenza e si riduce appena (fino a 0,92) mentre sotto entra In regia;
+poi Da operatore; verona-3 allo stesso modo con il montaggio. Stesso
+sfondo. Niente palco.
+
+### Lo sfondo della zona rossa
+
+- **Base**: `#240b10` (lo strato `.csa-sfondo-rosso`), al posto del rosso a
+  tinta unita `#5a1813`.
+- **Luci** (`.csa-luci`, dentro lo strato): 12 macchie, definite in `LUCI`
+  in `js/chi-sono.js` (colore, opacità, centro, diametro, movimento,
+  durata, ritardo). Sei masse grandi (80-115vmax) nelle ombre e nei rossi
+  vino e mattone (`#2d121d`, `#400c11`, `#571a22`, `#6a2926`, `#7c3a36`,
+  `#982429`, opacità 0,35-0,9); tre macchie corallo (`#ad5456`, `#bd6154`,
+  `#e6604e`, 32-50vmax, opacità 0,08-0,16); tre punti pesca (`#fdd6c2`,
+  `#e0bcaf`, 4-7vmax, opacità 0,04-0,06).
+- **Come sono fatte**: ogni macchia è una piccola immagine (128px, un
+  gradiente radiale quasi gaussiano che arriva a zero sul bordo) disegnata
+  dallo script su un canvas una volta sola e messa in un `<img>`; il
+  browser la ingrandisce, quindi la sfocatura non costa niente (nessun
+  `filter: blur`) e in memoria resta piccola. Si muovono con tre
+  `@keyframes` (`csa-deriva-1/2/3`: spostamento di 4-8vmax e scala fra 0,9
+  e 1,12), avanti e indietro, con durate da 21 a 38 secondi e ritardi
+  negativi diversi, quindi sfasate. Solo transform.
+- **Opacità legata allo scorrimento**: lo strato bordeaux segue il
+  passaggio dalla carta; le luci restano a zero fino al cambio di lato
+  delle scritte e sono piene a fine passaggio; nel passaggio finale le
+  copre il nero. **In pausa** (`.is-ferma`: `animation-play-state: paused`
+  e `visibility: hidden`) quando non si vedono: prima del bordeaux e sotto
+  il nero pieno. Con il movimento ridotto sono ferme (`animation: none`,
+  esplicito perché la regola generale di `style.css` le accorcerebbe a
+  0,01ms ripetute all'infinito), con gli stessi colori.
+- **Contrasto**: `CHIARO` è il colore più chiaro che le luci possono dare
+  in un punto, con tutte le macchie al loro massimo sovrapposte (canale per
+  canale, un limite superiore): `rgb(158, 79, 74)`. Le scritte chiare sono
+  calcolate contro quello, quindi reggono anche se una macchia passa
+  dietro al testo: in quel caso peggiore il testo crema è a 5,0:1. Le
+  opacità delle macchie sono state tarate per questo.
+
+### Altre cose
+
+- **Tastiera**: se il fuoco arriva con il Tab su un collegamento di un testo
+  del palco, la pagina scorre fino al punto in cui quel testo è pieno. Solo
+  con la tastiera (`:focus-visible`): un clic del mouse non fa saltare la
+  pagina. Nel palco i livelli non prendono i click; i blocchi di testo li
+  riprendono quando sono visibili.
+- **Finestre molto basse** (sotto i 560px di altezza): il testo del palco
+  scende a 1rem, perché i due testi della diretta stiano insieme.
+- Tolti: le regole `.csa-rossa` e `.csa-foto--rossa`, le misure del 76% e la
+  funzione `fotoRossa()`; tolta anche la vecchia rientranza a sinistra della
+  citazione (`padding-left` di 13rem), che non serviva più. La soglia del
+  palco è ora 900px (prima 901).
+
+### Verifiche fatte (Chrome headless via DevTools, server sulla 8001)
+
+A 1440×900, 1350×640, 820×1100 e 375×800 scorrendo a passi di 20px in giù e
+in su; anche 1920×1080, 900×600 e 1100×520 (passi di 40px); movimento
+ridotto emulato a 1440 e 375.
+
+- **Ordine delle fasi** controllato con le schermate a ogni larghezza.
+- **Contrasto** del testo pieno contro il fondo più scuro e contro il più
+  chiaro possibile (con `CHIARO`): minimo 4,63:1 (il saluto sulla carta),
+  nessun valore sotto 4,5 in nessun punto. In più, **sui pixel veri**:
+  nascosto il testo, luci portate in 10 posizioni casuali per punto,
+  misurato lo sfondo più chiaro dietro ogni blocco pieno: minimo 7,5:1
+  (1350×640), 8,9 (1440×900), 9,8 (375), 12,1 (820).
+- **Testo sopra una foto**: 0 volte. **Bordo dei ritratti visibile**: 0
+  volte. **Cornice scoperta**: 0 volte. **Testa di Samuele fuori dalla
+  cornice**: 0 volte; il riquadro testa+mani è sempre intero a 1440, 820,
+  375, 1920 e 900×600, al minimo al 79% a 1350×640 e al 76% a 1100×520
+  (verona-3 a tutto schermo: su uno schermo così largo e basso la mano
+  destra in fondo resta tagliata).
+- **Luci**: in pausa esattamente quando non si vedono (0 incoerenze). A
+  pagina ferma, con le luci accese il thread principale lavora 5ms in 4
+  secondi (le anima il compositore); con le luci in pausa 0,5ms.
+- **Fluidità**: scorrendo 12px per fotogramma su tutta la pagina a
+  1440×900, fotogrammi a 16,7ms anche al 95° percentile, nessun task lungo.
+- **Reversibile**: fra andata e ritorno opacità uguali entro 0,0005.
+- **Scroll orizzontale**: nessuno. **Console**: nessun errore.
+- **Non verificato**: Safari e un iPhone veri (in particolare il costo
+  delle luci sulla GPU del telefono), il movimento ridotto impostato dal
+  sistema (è stato emulato).
 
 ## Video e ruoli: verifica sul documento del cliente (4 novembre 2026)
 
